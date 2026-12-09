@@ -1,0 +1,155 @@
+{
+  "chosen_prompt": "vanilla",
+  "results": {
+    "qwen3-4b": {
+      "ok": true,
+      "crashes": [],
+      "summary": {
+        "vanilla": {
+          "n_calls": 700,
+          "n_pairs_complete": 350,
+          "n_pairs_expected": 350,
+          "parse_rate_first_pass": 1.0,
+          "parse_rate_final": 1.0,
+          "continuation_rate": 0.0,
+          "truncated_first_pass_rate": 0.0,
+          "mean_out_tokens": 5.0,
+          "median_out_tokens": 5,
+          "max_out_tokens": 5,
+          "gpu_seconds_amortized": 1568.698536515236,
+          "gpu_seconds_per_call": 2.2409979093074797,
+          "backends": {
+            "vllm": 700
+          },
+          "two_order": {
+            "correct": 160,
+            "inconsistent": 108,
+            "wrong": 82
+          },
+          "two_order_by_category": {
+            "knowledge": {
+              "correct": 71,
+              "inconsistent": 51,
+              "wrong": 32
+            },
+            "math": {
+              "correct": 36,
+              "inconsistent": 13,
+              "wrong": 7
+            },
+            "reasoning": {
+              "inconsistent": 32,
+              "wrong": 30,
+              "correct": 36
+            },
+            "coding": {
+              "inconsistent": 12,
+              "correct": 17,
+              "wrong": 13
+            }
+          },
+          "verdict_counts_by_order": {
+            "correct_first": {
+              "A": 188,
+              "B": 162
+            },
+            "correct_second": {
+              "B": 240,
+              "A": 110
+            }
+          }
+        }
+      },
+      "timing": [
+        {
+          "tag": "stage1_vanilla",
+          "backend": "vllm-latest",
+          "n": 660,
+          "wall_s": 688.8439083099365,
+          "ok": true
+        }
+      ]
+    },
+    "qwen3-0.6b": {
+      "ok": true,
+      "crashes": [],
+      "summary": {
+        "vanilla": {
+          "n_calls": 700,
+          "n_pairs_complete": 350,
+          "n_pairs_expected": 350,
+          "parse_rate_first_pass": 1.0,
+          "parse_rate_final": 1.0,
+          "continuation_rate": 0.0,
+          "truncated_first_pass_rate": 0.0,
+          "mean_out_tokens": 5.0,
+          "median_out_tokens": 5,
+          "max_out_tokens": 5,
+          "gpu_seconds_amortized": 383.47983598709106,
+          "gpu_seconds_per_call": 0.5478283371244158,
+          "backends": {
+            "vllm": 700
+          },
+          "two_order": {
+            "inconsistent": 204,
+            "correct": 96,
+            "wrong": 50
+          },
+          "two_order_by_category": {
+            "knowledge": {
+              "inconsistent": 87,
+              "correct": 47,
+              "wrong": 20
+            },
+            "math": {
+              "inconsistent": 35,
+              "wrong": 5,
+              "correct": 16
+            },
+            "reasoning": {
+              "correct": 31,
+              "wrong": 23,
+              "inconsistent": 44
+            },
+            "coding": {
+              "inconsistent": 38,
+              "wrong": 2,
+              "correct": 2
+            }
+          },
+          "verdict_counts_by_order": {
+            "correct_first": {
+              "A": 212,
+              "B": 138
+            },
+            "correct_second": {
+              "A": 166,
+              "B": 184
+            }
+          }
+        }
+      },
+      "timing": [
+        {
+          "tag": "stage1_vanilla",
+          "backend": "vllm-latest",
+          "n": 700,
+          "wall_s": 251.11142778396606,
+          "ok": true
+        }
+      ]
+    }
+  },
+  "meta": {
+    "t_start": 1796827174.3383482,
+    "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+    "env": {
+      "torch": "2.11.0+cu130",
+      "transformers": "5.20.2"
+    },
+    "gpus": [
+      "Tesla T4",
+      "Tesla T4"
+    ]
+  }
+}

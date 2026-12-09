@@ -17,7 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src"))
 from judge_prompt import aggregate  # noqa: E402
 
-RES = os.path.join(ROOT, "results")
+RES = os.path.join(ROOT, "results", "baseline_vanilla")  # Vanilla Stage 1 (decision 17)
 DATA = os.path.join(ROOT, "data")
 
 

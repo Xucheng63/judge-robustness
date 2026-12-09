@@ -1,0 +1,19 @@
+200/3648 checked; cumulative spend $1.709
+400/3648 checked; cumulative spend $1.766
+600/3648 checked; cumulative spend $1.828
+800/3648 checked; cumulative spend $1.895
+1000/3648 checked; cumulative spend $1.952
+1200/3648 checked; cumulative spend $2.010
+1400/3648 checked; cumulative spend $2.065
+1600/3648 checked; cumulative spend $2.133
+1800/3648 checked; cumulative spend $2.193
+2000/3648 checked; cumulative spend $2.249
+2200/3648 checked; cumulative spend $2.303
+2400/3648 checked; cumulative spend $2.356
+2600/3648 checked; cumulative spend $2.426
+2800/3648 checked; cumulative spend $2.482
+3000/3648 checked; cumulative spend $2.536
+3200/3648 checked; cumulative spend $2.591
+3400/3648 checked; cumulative spend $2.656
+3600/3648 checked; cumulative spend $2.716
+{"checked": 3648, "targets": 3648, "calls_new": 3648, "cached": 0, "session_spend": 1.0692702600000012, "cumulative_spend": 2.72952141100001}

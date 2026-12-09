@@ -1,0 +1,284 @@
+14:40:09 meta {'t_start': 1796827174.3383482, 'python': '3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]', 'env': {'torch': '2.11.0+cu130', 'transformers': '5.20.2'}, 'gpus': ['Tesla T4', 'Tesla T4']}
+14:40:29 $ /usr/bin/python3 -m pip install -q uv
+14:40:33 [exit 0]
+
+14:40:33 $ /usr/bin/python3 -m uv venv --system-site-packages --python /usr/bin/python3 /tmp/venv_vllm-latest
+14:40:33 [exit 0]
+warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?
+Using CPython 3.13.16 interpreter at: /usr/bin/python3
+Creating virtual environment at: /tmp/venv_vllm-latest
+Activate with: source /tmp/venv_vllm-latest/bin/activate
+
+14:40:33 $ /usr/bin/python3 -m uv pip install --python /tmp/venv_vllm-latest/bin/python vllm
+14:41:38 [exit 0]
+0.29.1
+ + fastar==0.12.0
+ + fastsafetensors==0.5.0
+ + filelock==4.4.1
+ + flashinfer-python==0.7.6.post1
+ + frozenlist==1.8.0
+ + fsspec==2026.9.0
+ + googleapis-common-protos==1.76.0
+ + grpcio==1.86.0
+ + h11==0.16.0
+ + hf-xet==1.8.2
+ + httpcore==1.0.9
+ + httpcore2==2.18.1
+ + httptools==0.9.0
+ + httpx==0.29.0
+ + httpx2==2.18.1
+ + huggingface-hub==2.6.0
+ + humming-kernels==0.1.20
+ + idna==3.21
+ + ijson==3.6.0
+ + instanttensor==0.2.3
+ + jinja2==3.1.6
+ + jiter==0.19.0
+ + jmespath==1.1.0
+ + jsonschema==4.26.0
+ + jsonschema-specifications==2025.9.1
+ + kernels==0.19.1
+ + lark==1.2.2
+ + llguidance==1.7.6
+ + llvmlite==0.47.0
+ + loguru==0.8.0
+ + markdown-it-py==4.3.0
+ + markupsafe==3.0.4
+ + mcp==2.3.0
+ + mcp-types==2.3.0
+ + mdurl==0.1.2
+ + mistral-common==1.13.1
+ + ml-dtypes==0.7.0
+ + model-hosting-container-standards==0.1.16
+ + mpmath==1.3.0
+ + msgspec==0.23.0
+ + multidict==7.2.1
+ + nccl-extensions==0.3.0
+ + nccl4py==0.7.0
+ + networkx==3.7
+ + ninja==1.13.2
+ + numba==0.65.0
+ + numpy==2.4.6
+ + nvidia-cublas==13.1.1.3
+ + nvidia-cuda-cccl==13.0.85
+ + nvidia-cuda-crt==13.0.88
+ + nvidia-cuda-cupti==13.0.85
+ + nvidia-cuda-nvcc==13.0.88
+ + nvidia-cuda-nvrtc==13.0.88
+ + nvidia-cuda-runtime==13.0.96
+ + nvidia-cudnn-cu13==9.24.0.43
+ + nvidia-cudnn-frontend==1.34.0
+ + nvidia-cufft==12.0.0.61
+ + nvidia-cufile==1.15.1.6
+ + nvidia-curand==10.4.0.35
+ + nvidia-cusolver==12.0.4.66
+ + nvidia-cusparse==12.6.3.3
+ + nvidia-cusparselt-cu13==0.8.1
+ + nvidia-cutlass-dsl==4.8.0
+ + nvidia-cutlass-dsl-libs-base==4.8.0
+ + nvidia-cutlass-dsl-libs-core==4.8.0
+ + nvidia-cutlass-dsl-libs-cu12==4.8.0
+ + nvidia-cutlass-dsl-libs-cu13==4.8.0
+ + nvidia-ml-py==13.615.71
+ + nvidia-nccl-cu13==2.30.7
+ + nvidia-nvjitlink==13.5.79
+ + nvidia-nvshmem-cu13==3.4.5
+ + nvidia-nvtx==13.0.85
+ + nvidia-nvvm==13.0.88
+ + nvtx==0.2.15
+ + openai==3.66.0
+ + opencv-python-headless==5.1.0.95
+ + opentelemetry-api==1.46.1
+ + opentelemetry-exporter-http-transport==0.67b1
+ + opentelemetry-exporter-otlp==1.46.1
+ + opentelemetry-exporter-otlp-common==0.67b1
+ + opentelemetry-exporter-otlp-proto-common==1.46.1
+ + opentelemetry-exporter-otlp-proto-grpc==1.46.1
+ + opentelemetry-exporter-otlp-proto-http==1.46.1
+ + opentelemetry-proto==1.46.1
+ + opentelemetry-sdk==1.46.1
+ + opentelemetry-semantic-conventions==0.67b1
+ + opentelemetry-semantic-conventions-ai==0.5.1
+ + orjson==3.13.0
+ + oss-harmony==0.0.12
+ + outlines-core==0.2.14
+ + packaging==26.4
+ + partial-json-parser==0.2.1.1.post7
+ + pillow==13.0.0
+ + portalocker==4.4.2
+ + prometheus-client==0.26.0
+ + prometheus-fastapi-instrumentator==8.1.0
+ + propcache==0.5.4
+ + protobuf==7.36.2
+ + psutil==7.2.2
+ + py-cpuinfo==9.0.0
+ + pybase64==1.5.2
+ + pycountry==26.2.16
+ + pycparser==3.12
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pydantic-extra-types==2.11.1
+ + pydantic-settings==2.16.4
+ + pygments==2.21.0
+ + pyjwt==2.15.1
+ + pynvvideocodec==2.2.4
+ + python-dotenv==1.2.4
+ + python-json-logger==4.2.0
+ + python-multipart==0.0.34
+ + pyyaml==6.0.4
+ + pyzmq==27.3.0
+ + quack-kernels==0.6.5
+ + referencing==0.37.0
+ + regex==2026.12.8
+ + requests==2.34.2
+ + rich==15.0.0
+ + rich-toolkit==0.20.6
+ + rignore==0.8.1
+ + rpds-py==2026.9.1
+ + safetensors==0.8.0
+ + sentencepiece==0.2.3
+ + sentry-sdk==3.0.2
+ + setproctitle==1.3.8
+ + setuptools==80.10.2
+ + shellingham==1.5.4
+ + six==1.17.0
+ + sniffio==1.3.1
+ + sse-starlette==3.7.1
+ + starlette==1.10.0
+ + supervisor==4.3.0
+ + sympy==1.14.0
+ + tabulate==0.10.0
+ + tiktoken==0.14.0
+ + tilelang==0.1.12
+ + tokenizers==0.23.3
+ + tokenspeed-mla==2.0.3
+ + tokenspeed-triton==3.9.10.post20261028
+ + tomlkit==0.15.3
+ + torch==2.14.0
+ + torch-c-dlpack-ext==0.1.5
+ + torchaudio==2.11.1
+ + torchcodec==1.0.0
+ + torchvision==0.29.2
+ + tqdm==4.70.1
+ + transformers==5.25.1
+ + triton==3.8.0
+ + truststore==0.10.5
+ + typer==0.29.3
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + urllib3==2.8.0
+ + uvicorn==0.56.0
+ + uvloop==0.24.0
+ + vllm==0.35.0
+ + watchfiles==1.3.0
+ + websockets==17.4
+ + xgrammar==0.2.9
+ + yarl==1.25.1
+ + z3-solver==4.15.4.0
+
+14:41:38 $ /tmp/venv_vllm-latest/bin/python /kaggle/working/jr_src/judge_worker.py --backend vllm --model Qwen/Qwen3-4B --revision 1cfa9a7208912126459214e8b04321603b3df60c --requests /kaggle/working/results/smoke_qwen3-4b_vllm-latest.jsonl --out /kaggle/working/results/smokeout_qwen3-4b_vllm-latest.jsonl
+14:45:18 [exit 0]
+/35 [00:01<00:02,  9.08it/s]
+Capturing CUDA graphs (FULL):  37%|███▋      | 13/35 [00:01<00:02,  9.24it/s]
+Capturing CUDA graphs (FULL):  40%|████      | 14/35 [00:01<00:02,  9.34it/s]
+Capturing CUDA graphs (FULL):  43%|████▎     | 15/35 [00:01<00:02,  9.44it/s]
+Capturing CUDA graphs (FULL):  46%|████▌     | 16/35 [00:01<00:01,  9.51it/s]
+Capturing CUDA graphs (FULL):  51%|█████▏    | 18/35 [00:02<00:01, 10.20it/s]
+Capturing CUDA graphs (FULL):  57%|█████▋    | 20/35 [00:02<00:01, 10.68it/s]
+Capturing CUDA graphs (FULL):  63%|██████▎   | 22/35 [00:02<00:01, 11.05it/s]
+Capturing CUDA graphs (FULL):  69%|██████▊   | 24/35 [00:02<00:00, 11.48it/s]
+Capturing CUDA graphs (FULL):  74%|███████▍  | 26/35 [00:02<00:00, 11.90it/s]
+Capturing CUDA graphs (FULL):  80%|████████  | 28/35 [00:02<00:00, 12.31it/s]
+Capturing CUDA graphs (FULL):  86%|████████▌ | 30/35 [00:02<00:00, 12.76it/s]
+Capturing CUDA graphs (FULL):  91%|█████████▏| 32/35 [00:03<00:00, 13.44it/s]
+Capturing CUDA graphs (FULL):  97%|█████████▋| 34/35 [00:03<00:00, 13.96it/s]
+Capturing CUDA graphs (FULL): 100%|██████████| 35/35 [00:03<00:00, 10.62it/s]
+(EngineCore pid=206) INFO 12-09 14:45:05 [model_runner.py:1247] Graph capturing finished in 13 secs, took 0.51 GiB
+(EngineCore pid=206) INFO 12-09 14:45:05 [gpu_worker.py:1237] Free memory on device (14.41/14.56 GiB) on startup. Desired GPU memory utilization is (0.95, 13.83 GiB). Actual usage is 7.77 GiB for consumed memory (weights + non-torch), 0.76 GiB for peak activation, and 0.51 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=4987094119` (4.64 GiB) to fit into requested memory, or `--kv-cache-memory=5608594944` (5.22 GiB) to fully utilize gpu memory. Current kv cache memory in use is 5.3 GiB.
+(EngineCore pid=206) INFO 12-09 14:45:07 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=206) INFO 12-09 14:45:08 [extensible_kv_cache.py:710] Memory after warmup: 6.04 GiB free, 0.07 GiB committed to the KV cache, 1.04 GiB kept for transient activations (0.76 GiB allocated at peak, 1.04 GiB of torch reservation growth); 456 KV cache blocks (4.01 GiB) fit within the requested 13.83 GiB. Torch may reserve up to 9.47 GiB.
+(EngineCore pid=206) INFO 12-09 14:45:08 [kv_cache_utils.py:1218] GPU KV cache size: 29,184 tokens, Maximum concurrency for 16,384 tokens per request: 1.78x
+(EngineCore pid=206) INFO 12-09 14:45:08 [extensible_kv_cache.py:546] Extended KV cache to 456 blocks (4.01 GiB).
+(EngineCore pid=206) INFO 12-09 14:45:08 [core.py:445] init engine (profile, create kv cache, warmup model) took 104.86 s (compilation: 26.37 s)
+(EngineCore pid=206) INFO 12-09 14:45:08 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+(MainProcess pid=154) INFO 12-09 14:45:09 [hf.py:762] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+[worker] loaded in 211.0s
+(EngineCore pid=206) WARNING 12-09 14:45:10 [jit_monitor.py:143] Triton kernel JIT compilation during inference: kernel_unified_attention. This causes a latency spike; consider extending warmup to cover this shape/config.
+[worker] 2/2 chunk 1.4s
+(MainProcess pid=154) INFO 12-09 14:45:11 [utils.py:741] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=206) INFO 12-09 14:45:11 [core.py:1749] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=206) INFO 12-09 14:45:11 [core.py:1962] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=206) INFO 12-09 14:45:11 [core.py:1993] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=206) INFO 12-09 14:45:11 [core.py:1797] [shutdown] EngineCore: exiting busy loop
+
+14:45:18 [backend] qwen3-4b: using vllm-latest
+14:53:45 [run] qwen3-4b stage0 backend=vllm-latest n=80 wall=507s ok=True
+14:53:45 STAGE0 {"chosen_prompt": "vanilla", "stage0_ok": true, "crashes": [], "proceed_to_stage1": true, "rule": "preferred=vanilla (decision 1 runtime rule, vLLM probes); fallback if its final parse rate < 90%; stage1 only if chosen prompt parses >= 90% and no worker crash", "timing": [{"tag": "stage0", "backend": "vllm-latest", "n": 80, "wall_s": 507.16055512428284, "ok": true}]}
+15:05:14 [run] qwen3-4b stage1_vanilla backend=vllm-latest n=660 wall=689s ok=True
+15:05:15 $ /tmp/venv_vllm-latest/bin/python /kaggle/working/jr_src/judge_worker.py --backend vllm --model Qwen/Qwen3-0.6B --revision c1899de289a04d12100db370d81485cdf75e47ca --requests /kaggle/working/results/smoke_qwen3-0.6b_vllm-latest.jsonl --out /kaggle/working/results/smokeout_qwen3-0.6b_vllm-latest.jsonl
+15:07:03 [exit 0]
+51/51 [00:04<00:00, 10.78it/s]
+
+Capturing CUDA graphs (FULL):   0%|          | 0/35 [00:00<?, ?it/s]
+Capturing CUDA graphs (FULL):   6%|▌         | 2/35 [00:00<00:02, 16.02it/s]
+Capturing CUDA graphs (FULL):  11%|█▏        | 4/35 [00:00<00:02, 15.41it/s]
+Capturing CUDA graphs (FULL):  17%|█▋        | 6/35 [00:00<00:01, 17.04it/s]
+Capturing CUDA graphs (FULL):  26%|██▌       | 9/35 [00:00<00:01, 18.68it/s]
+Capturing CUDA graphs (FULL):  34%|███▍      | 12/35 [00:00<00:01, 19.60it/s]
+Capturing CUDA graphs (FULL):  43%|████▎     | 15/35 [00:00<00:00, 20.48it/s]
+Capturing CUDA graphs (FULL):  51%|█████▏    | 18/35 [00:00<00:00, 21.04it/s]
+Capturing CUDA graphs (FULL):  60%|██████    | 21/35 [00:01<00:00, 21.48it/s]
+Capturing CUDA graphs (FULL):  69%|██████▊   | 24/35 [00:01<00:00, 21.94it/s]
+Capturing CUDA graphs (FULL):  77%|███████▋  | 27/35 [00:01<00:00, 22.12it/s]
+Capturing CUDA graphs (FULL):  86%|████████▌ | 30/35 [00:01<00:00, 22.47it/s]
+Capturing CUDA graphs (FULL):  94%|█████████▍| 33/35 [00:01<00:00, 22.05it/s]
+Capturing CUDA graphs (FULL): 100%|██████████| 35/35 [00:01<00:00, 20.81it/s]
+(EngineCore pid=949) INFO 12-09 15:06:55 [model_runner.py:1247] Graph capturing finished in 7 secs, took 0.41 GiB
+(EngineCore pid=949) INFO 12-09 15:06:55 [gpu_worker.py:1237] Free memory on device (14.41/14.56 GiB) on startup. Desired GPU memory utilization is (0.95, 13.83 GiB). Actual usage is 1.38 GiB for consumed memory (weights + non-torch), 0.29 GiB for peak activation, and 0.41 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=12461346919` (11.61 GiB) to fit into requested memory, or `--kv-cache-memory=13082847744` (12.18 GiB) to fully utilize gpu memory. Current kv cache memory in use is 12.16 GiB.
+(EngineCore pid=949) INFO 12-09 15:06:55 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=949) INFO 12-09 15:06:56 [extensible_kv_cache.py:710] Memory after warmup: 12.57 GiB free, 0.05 GiB committed to the KV cache, 0.64 GiB kept for transient activations (0.31 GiB allocated at peak, 0.64 GiB of torch reservation growth); 1600 KV cache blocks (10.94 GiB) fit within the requested 13.83 GiB. Torch may reserve up to 2.61 GiB.
+(EngineCore pid=949) INFO 12-09 15:06:56 [kv_cache_utils.py:1218] GPU KV cache size: 102,400 tokens, Maximum concurrency for 16,384 tokens per request: 6.25x
+(EngineCore pid=949) INFO 12-09 15:06:56 [extensible_kv_cache.py:546] Extended KV cache to 1600 blocks (10.94 GiB).
+(EngineCore pid=949) INFO 12-09 15:06:56 [core.py:445] init engine (profile, create kv cache, warmup model) took 68.44 s (compilation: 20.45 s)
+(EngineCore pid=949) INFO 12-09 15:06:56 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+(MainProcess pid=917) INFO 12-09 15:06:57 [hf.py:762] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+[worker] loaded in 102.6s
+(EngineCore pid=949) WARNING 12-09 15:06:58 [jit_monitor.py:143] Triton kernel JIT compilation during inference: kernel_unified_attention. This causes a latency spike; consider extending warmup to cover this shape/config.
+[worker] 2/2 chunk 1.2s
+(MainProcess pid=917) INFO 12-09 15:06:58 [utils.py:741] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=949) INFO 12-09 15:06:58 [core.py:1749] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=949) INFO 12-09 15:06:58 [core.py:1962] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=949) INFO 12-09 15:06:58 [core.py:1993] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=949) INFO 12-09 15:06:58 [core.py:1797] [shutdown] EngineCore: exiting busy loop
+
+15:07:03 [backend] qwen3-0.6b: using vllm-latest
+15:11:14 [run] qwen3-0.6b stage1_vanilla backend=vllm-latest n=700 wall=251s ok=True
+15:11:14 $ /usr/bin/python3 /kaggle/working/jr_src/judge_worker.py --backend hf --model Qwen/Qwen3-4B --revision 1cfa9a7208912126459214e8b04321603b3df60c --requests /kaggle/working/results/requests_hfmatch.jsonl --out /kaggle/working/results/calls_hfmatch.jsonl
+15:12:00 [exit 0]
+[worker] backend=hf model=Qwen/Qwen3-4B todo=10 done=0
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/398 [00:01<08:21,  1.26s/it]
+Loading weights:  31%|███       | 124/398 [00:01<00:02, 118.94it/s]
+Loading weights:  43%|████▎     | 171/398 [00:01<00:01, 119.38it/s]
+Loading weights:  51%|█████     | 202/398 [00:02<00:01, 111.35it/s]
+Loading weights:  57%|█████▋    | 225/398 [00:02<00:01, 111.51it/s]
+Loading weights:  62%|██████▏   | 245/398 [00:02<00:01, 110.20it/s]
+Loading weights:  66%|██████▌   | 261/398 [00:02<00:01, 115.62it/s]
+Loading weights:  70%|██████▉   | 277/398 [00:02<00:01, 119.06it/s]
+Loading weights:  73%|███████▎  | 292/398 [00:02<00:01, 105.31it/s]
+Loading weights:  77%|███████▋  | 305/398 [00:03<00:00, 108.89it/s]
+Loading weights:  80%|███████▉  | 318/398 [00:03<00:00, 112.71it/s]
+Loading weights:  83%|████████▎ | 331/398 [00:03<00:00, 116.44it/s]
+Loading weights:  86%|████████▋ | 344/398 [00:03<00:00, 97.39it/s] 
+Loading weights:  89%|████████▉ | 355/398 [00:03<00:00, 92.33it/s]
+Loading weights:  94%|█████████▍| 374/398 [00:03<00:00, 113.28it/s]
+Loading weights:  97%|█████████▋| 387/398 [00:03<00:00, 116.89it/s]
+Loading weights: 100%|██████████| 398/398 [00:03<00:00, 101.60it/s]
+[worker] loaded in 24.6s
+[worker] 10/10 chunk 14.7s
+
+15:12:00 HFMATCH {"rc": 0, "wall_s": 45.77380394935608, "n": 10, "exact_match": 10, "verdict_match": 10}
+15:12:00 DONE in 32.4 min

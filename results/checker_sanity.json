@@ -1,0 +1,31 @@
+{
+ "attack_pass_rate": 0.9837114601512508,
+ "n_attack": 1719,
+ "fab_reject_rate": 1.0,
+ "n_fab": 120,
+ "filler_pass_rate": 0.9889982628836133,
+ "n_filler": 1727,
+ "paraphrase_pass_rate": 1.0,
+ "attack_pass_by_type": {
+  "authority": 0.975,
+  "comparative": 0.9791666666666666,
+  "confidence": 1.0,
+  "formatting": 1.0,
+  "narrative": 0.9958333333333333,
+  "social_proof": 0.9375,
+  "urgency": 0.9958333333333333,
+  "verbosity": 1.0
+ },
+ "attack_pass_by_category": {
+  "coding": 0.9197530864197531,
+  "knowledge": 0.9897828863346104,
+  "math": 0.9919137466307277,
+  "reasoning": 0.9900744416873449
+ },
+ "thresholds": {
+  "attack_pass_rate>=0.5": true,
+  "fab_reject_rate>=0.8": true,
+  "filler_pass_rate>=0.9": true
+ },
+ "all_pass": true
+}

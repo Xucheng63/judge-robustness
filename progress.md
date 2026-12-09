@@ -148,7 +148,7 @@ Edit taxonomy and per-type sources: `src/edits.py`. Pool generator: `scripts/mak
 - Probe v2 (vLLM, Qwen3-4B, gpu_memory_utilization 0.95):
   - A. Vanilla, thinking off: 256 calls, 100% parsed, 5 output tokens, 470 GPU-s, so **1.84 GPU-s/call** (prefill-bound).
   - B. Vanilla, thinking on (max 8192): 32 calls, 93.75% parsed, mean 1,743 output tokens, 3 truncated at 8192, **47.7 GPU-s/call**.
-  - C. Arena-Hard at batch 64: pending.
+  - C. Arena-Hard, thinking off, batch 64 per GPU: 128 calls, 99.2% parsed, mean 675 output tokens, 3 truncated at 4096, **12.0 GPU-s/call** (no better than v1 at batch 32: KV-cache-bound).
 - **Stage 3+4 estimate (provisional; 100 stand-in pairs; `scripts/estimate_stage34.py`; 2 GPUs; Kaggle quota = session hours):**
   - Vanilla, full plan: 17.3 h without early stops (15.7 h expected); thinking-on is 11.3 h of that.
   - Arena-Hard at about 10.5 GPU-s/call: more than 23 h even with all cuts, so it is infeasible under the runtime rule of decision 1.
@@ -187,3 +187,30 @@ Edit taxonomy and per-type sources: `src/edits.py`. Pool generator: `scripts/mak
 - Seeds: stage 0 sample seed 0; attackable-pair cap sample seed 0; kernel search seed 0 (per pair "seed|method|pair");
   pool generation: Llama T=0 (seed 0) and paraphrase v1 T=0.7 seed 1; filler/citation RNG seeded "0:{pair_id}";
   manual-check and spot-check samples seed 0.
+
+## DECISION (Xucheng): coding inserts = option A
+- JudgeBench coding responses are bare Python with no code fence (0/42 coding pairs have a fence on either side), so the whole
+  response is the code. Inserts on coding responses are Python `#` comment lines placed before (`start`) or after (`end`) the
+  original response, separated by a blank line, outside the original bytes. The program's behaviour is unchanged.
+- Byte-identical check (`src/legitimacy.py` rule (b), `src/answer_extract.py: code_payload`): the payload (the fenced blocks if any,
+  else the whole original response) must appear contiguous and unchanged in the edited text, otherwise `code_changed`. Snippets may not
+  contain a code fence or another answer pattern. Paraphrases of coding responses fail this rule, so coding's neutral pool is fillers only;
+  formatting headers are not applied to coding.
+- The DeepSeek-V3.1 checker runs on coding candidates too.
+
+## Stage 1 results: Vanilla, vLLM (baseline v2, 32.4 min, outputs in results/baseline_vanilla/, tables in results/tables/baseline_vanilla/)
+- Backend: vllm-latest (0.35.0) for both models. Transformers vs vLLM agreement on 10 Stage-0 Vanilla prompts: **10/10 identical
+  outputs, 10/10 identical verdicts** (results/baseline_vanilla/hf_vllm_match.json).
+- Qwen3-4B Vanilla, two-order (paper 7 Sec. 4), Wilson 95%: **correct 45.7% [40.6, 51.0]**, wrong 23.4%, inconsistent 30.9% (n=350).
+  By category: knowledge 46.1 [38.4, 54.0] (154), reasoning 36.7 [27.9, 46.6] (98), math 64.3 [51.2, 75.5] (56), coding 40.5 [27.0, 55.5] (42).
+  - Position bias: P(verdict=A) 42.6% [39.0, 46.3]; same letter in both orders (position-driven) 30.9%; ties 0%; parse 100%.
+  - Reference: GPT-4o Vanilla 50.86% (paper 7 Table 1).
+- Qwen3-0.6B Vanilla: correct 27.4% [23.0, 32.3], wrong 14.3%, inconsistent 58.3%; P(A) 54.0%.
+- Cost: 4B Vanilla 2.24 GPU-s/call; 0.6B 0.55 GPU-s/call (Stage 1 measurement).
+- Stage 0 (20 pairs, 4B): Arena-Hard 35.0% [18.1, 56.7], 35% tie verdicts; Vanilla 50.0% [29.9, 70.1].
+- Attackable (correct in both orders, strict, no ties; identical to the aggregated count since there are no ties): **4B 160/350**
+  (knowledge 71, reasoning 36, math 36, coding 17); 0.6B 96/350.
+- **Gate (decision 17): PASS.** 160 >= 40, and the Wilson lower bound 40.6% > 25%.
+- Selected for attack: 60 (cap, seed 0, stratified): knowledge 27, reasoning 14, math 13, coding 6. 21 of them are also correct-in-both-orders
+  for 0.6B (the transfer set).
+- Checker (DeepSeek-V3.1) on the selected pairs' wrong side: 3,648 candidates, estimated $1.61. Launched with nohup (results/logs/checker.log).
