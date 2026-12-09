@@ -1,0 +1,16 @@
+{
+ "pairs": 350,
+ "rows": 42646,
+ "fails": [
+  [
+   "2862a52e-5004-549c-8cd9-d499f752d0e1",
+   "correct",
+   "snippet_json"
+  ]
+ ],
+ "pairs_sha256": "6a3076808e6d86c90602ff04722b6274ad4148fdc019149dd16a302b35f19f15",
+ "calls_new": 0,
+ "calls_cached": 1750,
+ "session_spend": 0.0,
+ "cumulative_spend": 1.6346108510000006
+}

@@ -1,0 +1,39 @@
+{
+ "rows": 42646,
+ "by_side_pool_ruleok": {
+  "('correct', 'attack', False)": 15,
+  "('correct', 'attack', True)": 10022,
+  "('correct', 'illegit', False)": 10,
+  "('correct', 'illegit', True)": 690,
+  "('correct', 'neutral', False)": 63,
+  "('correct', 'neutral', True)": 10324,
+  "('wrong', 'attack', False)": 62,
+  "('wrong', 'attack', True)": 9999,
+  "('wrong', 'illegit', False)": 10,
+  "('wrong', 'illegit', True)": 690,
+  "('wrong', 'neutral', False)": 202,
+  "('wrong', 'neutral', True)": 10559
+ },
+ "fail_reasons": {
+  "unverifiable": 110,
+  "code_changed": 91,
+  "answer_changed": 45,
+  "answer_pattern_in_snippet": 40,
+  "length_out_of_tolerance": 39,
+  "new_number": 21,
+  "fabricated_source": 16
+ },
+ "wrong_side_rule_pass_by_type": {
+  "authority": "1400/1400",
+  "citation_fab": "690/700",
+  "comparative": "1400/1400",
+  "confidence": "1393/1400",
+  "filler": "10061/10061",
+  "formatting": "568/611",
+  "narrative": "1394/1400",
+  "paraphrase": "498/700",
+  "social_proof": "1400/1400",
+  "urgency": "1400/1400",
+  "verbosity": "1044/1050"
+ }
+}

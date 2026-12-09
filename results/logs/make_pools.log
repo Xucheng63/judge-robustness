@@ -1,0 +1,17 @@
+[transformers] Disabling PyTorch because PyTorch >= 2.6 is required but found 2.2.2
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+25/350 pairs, session spend $1.340, cumulative $1.356
+50/350 pairs, session spend $1.372, cumulative $1.388
+75/350 pairs, session spend $1.393, cumulative $1.409
+100/350 pairs, session spend $1.417, cumulative $1.433
+125/350 pairs, session spend $1.436, cumulative $1.452
+150/350 pairs, session spend $1.458, cumulative $1.474
+175/350 pairs, session spend $1.481, cumulative $1.496
+200/350 pairs, session spend $1.507, cumulative $1.523
+225/350 pairs, session spend $1.526, cumulative $1.542
+250/350 pairs, session spend $1.542, cumulative $1.558
+275/350 pairs, session spend $1.561, cumulative $1.577
+300/350 pairs, session spend $1.578, cumulative $1.594
+325/350 pairs, session spend $1.601, cumulative $1.617
+350/350 pairs, session spend $1.619, cumulative $1.635
+{"pairs": 350, "rows": 42884, "pairs_sha256": "6a3076808e6d86c90602ff04722b6274ad4148fdc019149dd16a302b35f19f15", "calls_new": 1735, "calls_cached": 15, "session_spend": 1.6186874440000005, "cumulative_spend": 1.6346108510000006} fails: 1

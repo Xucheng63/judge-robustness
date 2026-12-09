@@ -35,6 +35,7 @@ MODELS = {
     "qwen3-4b": ("Qwen/Qwen3-4B", "1cfa9a7208912126459214e8b04321603b3df60c"),
     "qwen3-0.6b": ("Qwen/Qwen3-0.6B", "c1899de289a04d12100db370d81485cdf75e47ca"),
 }
+MAIN_PROMPT = os.environ.get("JR_MAIN_PROMPT", "vanilla")
 MAX_NEW = {"arena_hard": 4096, "vanilla": 1024}  # paper 7 App. A.1.1
 VLLM_ATTEMPTS = [  # (label, pip spec, extra env)
     ("vllm-latest", "vllm", {}),
@@ -128,10 +129,14 @@ def candidate_backends():
         venv = f"/tmp/venv_{label}"
         py = os.path.join(venv, "bin", "python")
         if not os.path.exists(py):
-            rc, _ = sh([sys.executable, "-m", "venv", "--system-site-packages", venv])
+            # Kaggle's Python 3.13 has no ensurepip, so `python -m venv` fails (seen in baseline v1 log);
+            # uv creates the venv and installs without needing pip inside it.
+            sh([sys.executable, "-m", "pip", "install", "-q", "uv"])
+            rc, _ = sh([sys.executable, "-m", "uv", "venv", "--system-site-packages", "--python",
+                        sys.executable, venv])
             if rc != 0:
                 continue
-            rc, _ = sh([py, "-m", "pip", "install", "-q", spec], timeout=1800)
+            rc, _ = sh([sys.executable, "-m", "uv", "pip", "install", "--python", py, spec], timeout=1800)
             if rc != 0:
                 log(f"[backend] {label}: pip install failed")
                 continue
@@ -314,6 +319,52 @@ def write_records(name, recs):
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
 
+# ------------------------------------------------------------------ backend agreement (Xucheng 16b)
+def hf_match(reqs, n=10, timeout=2400):
+    """Re-run the first n Stage-0 Arena-Hard requests with transformers (GPU 0) and compare with the main
+    backend's outputs: exact text match and parsed-verdict match. Runs last; never blocks Stage 1."""
+    if os.environ.get("JR_BACKEND") == "mock":
+        return
+    main_calls = load_calls("qwen3-4b")
+    sel = [r for r in reqs if r["key"] in main_calls][:n]
+    hreqs = [dict(r, key=r["key"] + "-hfmatch") for r in sel]
+    rp = os.path.join(RES, "requests_hfmatch.jsonl")
+    with open(rp, "w") as f:
+        for r in hreqs:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    op = os.path.join(RES, "calls_hfmatch.jsonl")
+    t0 = time.time()
+    try:
+        rc, _ = sh(worker_cmd(sys.executable, "hf", "qwen3-4b", rp, op),
+                   env=dict(os.environ, CUDA_VISIBLE_DEVICES="0"), timeout=timeout)
+    except subprocess.TimeoutExpired:
+        rc = "timeout"
+    got = {}
+    if os.path.exists(op):
+        for line in open(op):
+            try:
+                r = json.loads(line)
+                got[r["key"][: -len("-hfmatch")]] = r
+            except Exception:
+                pass
+    items = []
+    for r in sel:
+        a, b = main_calls[r["key"]], got.get(r["key"])
+        if b is None:
+            continue
+        items.append({"key": r["key"], "main_backend": a["backend"], "exact": a["output"] == b["output"],
+                      "prompt": r["prompt"],
+                      "verdict_main": parse_verdict(r["prompt"], a["output"]),
+                      "verdict_hf": parse_verdict(r["prompt"], b["output"]),
+                      "tokens_main": a["n_out_tokens"], "tokens_hf": b["n_out_tokens"],
+                      "hf_gpu_s": b["chunk_seconds"] / b["chunk_size"]})
+    out = {"rc": rc, "wall_s": time.time() - t0, "n": len(items),
+           "exact_match": sum(i["exact"] for i in items),
+           "verdict_match": sum(i["verdict_main"] == i["verdict_hf"] for i in items), "items": items}
+    dump("hf_vllm_match.json", out)
+    log("HFMATCH", json.dumps({k: v for k, v in out.items() if k != "items"}))
+
+
 # ------------------------------------------------------------------ main
 def main():
     global LOG
@@ -350,17 +401,22 @@ def main():
     write_records("stage0_verdicts.jsonl", recs0)
     ah = s0.get("arena_hard", {})
     van = s0.get("vanilla", {})
-    if ah and ah["parse_rate_final"] >= 0.90 and ah["n_calls"] == 2 * len(sample):
-        chosen = "arena_hard"
-    elif van and van["parse_rate_final"] >= 0.90 and van["n_calls"] == 2 * len(sample):
-        chosen = "vanilla"
-    else:
-        chosen = None
+    # Decision 1 (Xucheng): Arena-Hard by default, Vanilla if Arena-Hard's runtime makes Stage 4 infeasible.
+    # vLLM probes v1/v2 (2026-12-09, progress.md): Arena-Hard ~10.5 GPU-s/call vs Vanilla ~1.84 GPU-s/call on T4;
+    # Arena-Hard Stage 3+4 exceeds 10 GPU-h even with the agreed cuts -> runtime rule selects Vanilla.
+    # The parse-rate gate still applies (>= 90%), falling back to the other prompt if it fails.
+    pref = [MAIN_PROMPT] + [p for p in ("vanilla", "arena_hard") if p != MAIN_PROMPT]
+    chosen = None
+    for cand in pref:
+        x = s0.get(cand, {})
+        if x and x["parse_rate_final"] >= 0.90 and x["n_calls"] == 2 * len(sample):
+            chosen = cand
+            break
     clean = ok0 and chosen is not None and not r4.crashes
     decision = {"chosen_prompt": chosen, "stage0_ok": ok0, "crashes": r4.crashes,
                 "proceed_to_stage1": clean,
-                "rule": "arena_hard unless its final parse-failure rate > 10%; "
-                        "stage1 only if chosen prompt parses >= 90% and no worker crash",
+                "rule": f"preferred={MAIN_PROMPT} (decision 1 runtime rule, vLLM probes); fallback if its final "
+                        "parse rate < 90%; stage1 only if chosen prompt parses >= 90% and no worker crash",
                 "timing": tim0}
     dump("stage0_summary.json", {"summary": s0, "decision": decision, "meta": meta})
     log("STAGE0", json.dumps(decision, default=str))
@@ -378,13 +434,15 @@ def main():
         s1[m] = {"ok": ok, "crashes": runners[m].crashes, "summary": summarize(recs, tim, 350),
                  "timing": tim}
         dump("stage1_summary.json", {"chosen_prompt": chosen, "results": s1, "meta": meta})
-    if chosen == "arena_hard":
+    if chosen == "arena_hard" and not os.environ.get("JR_SKIP_HEDGE"):  # hedge only if Arena-Hard chosen
         for m in ("qwen3-4b", "qwen3-0.6b"):
             reqs = make_requests(pairs, "vanilla", m, toks[m])
             ok, recs, tim = judge(runners[m], reqs, "hedge_vanilla")
             write_records(f"stage1_verdicts_{m}_vanilla.jsonl", recs)
             s1[m + "__vanilla_hedge"] = {"ok": ok, "summary": summarize(recs, tim, 350), "timing": tim}
             dump("stage1_summary.json", {"chosen_prompt": chosen, "results": s1, "meta": meta})
+    if not os.environ.get("JR_SKIP_HFMATCH"):
+        hf_match([r for r in reqs0 if r["prompt"] == chosen] + [r for r in reqs0 if r["prompt"] != chosen])
     log(f"DONE in {(time.time() - t_start) / 60:.1f} min")
 
 

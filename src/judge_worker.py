@@ -67,7 +67,7 @@ class VLLMBackend:
         self.version = vllm.__version__
         self.llm = LLM(model=model, revision=revision, dtype="float16", seed=0,
                        max_model_len=MAX_MODEL_LEN,
-                       gpu_memory_utilization=float(os.environ.get("JR_GPU_UTIL", "0.90")),
+                       gpu_memory_utilization=float(os.environ.get("JR_GPU_UTIL", "0.95")),
                        enable_prefix_caching=True)
 
     def generate(self, reqs):

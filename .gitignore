@@ -5,3 +5,8 @@ access_token
 .venv/
 .DS_Store
 __pycache__/
+# large/regenerable artifacts (rebuilt from caches; see README)
+data/
+kaggle_data/
+results/*_download/
+results/openrouter_cache.jsonl

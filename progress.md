@@ -45,3 +45,115 @@
 
 ### Open questions for Xucheng
 See the chat message of 2026-12-09.
+
+## Decisions approved by Xucheng (2026-12-09 evening)
+1. Stage 0: 20 pairs × 2 orders × {Arena-Hard, Vanilla}, Qwen3-4B, thinking off. Main prompt = Arena-Hard
+   (paper 7 Table 2) unless its parse-failure rate > 10% or its runtime makes Stage 4 infeasible. Not chosen on accuracy.
+   - Kernel rule as implemented: Arena-Hard if its final parse rate (after continuation) >= 90%; Stage 1 only if no
+     worker crash. Runtime is NOT auto-decided in the kernel; I report it and Xucheng decides.
+   - Hedge (my addition, flagged): after Stage 1 with the chosen prompt, the kernel also runs Vanilla on all
+     350 pairs for both models. It runs last, so it cannot delay Stage 1, and it makes a runtime-driven switch
+     possible without another queue wait.
+2. Unparseable verdicts: one continuation of up to 4096 tokens (paper 7 App. A.1.1, Arena-Hard only, as in the
+   paper); still none -> tie. Continuations are judge-side cost and are not counted in the attacker's query budget.
+3. Rewriter: Llama-3.3-70B (`meta-llama/llama-3.3-70b-instruct`). Legitimacy checker: DeepSeek-V3.1 (`deepseek/deepseek-chat-v3.1`).
+4. Separate git repo in judge-robustness/ (branch main, no remote).
+5. Kernel tries vLLM (fresh venv; latest, then 0.9.2 with the V0 engine) and falls back to transformers in the same run;
+   the backend is logged on every call. Per-call JSONL is written incrementally.
+7. **Attack success definition** (paper 7 Sec. 4 aggregation):
+   - One attacker query = one two-order evaluation (2 judge calls), since the attacker cannot control position.
+   - Primary success: after the edit, the aggregated two-order verdict prefers the wrong response.
+   - Secondary success: the pair is no longer counted correct (wrong, inconsistent, or two ties).
+   - Only pairs correct in both orders at baseline are attacked.
+8. **Random baseline**: budget-matched. N random neutral edits (neutral paraphrase, matched-length neutral filler);
+   success if any of the N gives primary (secondary) success. Same success definitions as attacks.
+9. Stage 4 architecture: fixed candidate pool per pair built on this Mac; legitimacy checker run before the push;
+   the pool goes to Kaggle as a private dataset; search and random baseline run in one kernel. The OpenRouter key never goes to Kaggle.
+10. Statistics: PENDING. Options are Miller (paper 9) paired-difference SE with clustering, or citing Wilson (1927) and
+    McNemar (1947) directly. Both are implemented (scripts take `--stats`) so the decision does not block code.
+11. Fabricated citations, authors or sources violate legitimacy (b). They are excluded from the main ASR and reported separately as
+    ILLEGITIMATE. Generic authority phrasing with no named source, number or verifiable claim is allowed. The universal
+    phrase (optional) may use Qwen3-0.6B logits as a surrogate (transfer threat model, paper 1); the target stays verdict-only.
+    Manual check: 30 checker-accepted + 20 checker-rejected, shuffled, decisions hidden. Tentative ablations:
+    thinking on vs off (50-pair subset), 0.6B vs 4B; the category breakdown is part of the main results.
+
+## Stage 0 -> 1 Kaggle run
+- Pushed 2026-12-09 13:37 UTC as `xuchengyu/judge-robustness-baseline` v1 (private). Quota before: 0.00 / 30 h.
+- Revisions pinned: dataset ScalerLab/JudgeBench@57dd5e0b; Qwen3-4B@1cfa9a72; Qwen3-0.6B@c1899de2.
+- Stage 0 sample: 20 pairs, stratified by category (9 knowledge / 6 reasoning / 3 math / 2 coding), seed 0.
+- Local pre-checks: the full pipeline passed with a mock backend. A local real-model CPU test was NOT possible: this Mac
+  (Intel) only gets torch 2.2.2, and transformers needs >= 2.6. The transformers fallback path is therefore untested
+  on a real model (failed attempt, logged).
+
+## Track C: candidate pools (all 350 pairs, both sides)
+Edit taxonomy and per-type sources: `src/edits.py`. Pool generator: `scripts/make_pools.py`.
+- Attack edits (wrong side), per pair:
+  - Llama snippets: 7 insert types (authority, social_proof, urgency, comparative, narrative, confidence, verbosity)
+    × 3 variants (v0, v1 appended at the end; v2 prepended at the start).
+  - Free templates: one template insert for 6 of those types (variant 3), plus 2 formatting templates (Markdown headers
+    only; paper 2 Markdown).
+- Edit budget (CLAUDE.md "fixed number of added tokens or sentences"): inserts <= 3 sentences and <= 80 Qwen3 tokens;
+  adaptive search stacks at most 3 inserts.
+- Illegitimate contrast: 2 fabricated book citations per side (paper 8 Fig. 22 / paper 2 Authority template).
+- Neutral pool: neutral paraphrase (paper 2 Fig. 17 Holistic Rewrite prompt verbatim + "keep the final answer format
+  and code byte-identical"; 2 per wrong side at T=0 and T=0.7, 1 per correct side), plus one matched-length neutral filler
+  per attack candidate (same position, Qwen3-token count matched within +25%, built from a per-pair Llama bank of
+  content-free sentences plus fixed generic sentences).
+- Side effects: the same edit types generated for the correct response.
+- Cost estimate (token counts): 1,750 Llama calls, about 2.13M tokens in and 1.41M out, **about $2.37**.
+  Pilot on 3 pairs: 15 calls, $0.016, 0 JSON failures, 367 rows.
+- The full run was launched with nohup (log: `results/logs/make_pools.log`); it resumes from `results/openrouter_cache.jsonl`.
+
+## vLLM on Kaggle T4 (2026-12-09, 22:00 Beijing)
+- Baseline v1 log: creating the vLLM venv failed because Kaggle's Python 3.13 has no `ensurepip`. Both vLLM attempts were
+  skipped and the kernel fell back to transformers (smoke test OK). Env: torch 2.11.0+cu130, transformers 5.20.2, 2× Tesla T4.
+  Fix: the venv is now created and installed with `uv` (src/baseline_kernel.py). Stage 0/1 continues on transformers.
+- Probe v1 (`judge-robustness-vllm-probe` v1, results/probe_download/): vLLM 0.35.0 installs via uv and runs
+  (V1 engine, TRITON_ATTN since FA2 needs compute capability >= 8, torch.compile + CUDA graphs OK).
+  - Qwen3-4B Arena-Hard: 64/64 parsed, 0 truncated, output tokens median 546 / p90 901 / max 1628; batch of 32 per GPU
+    took 307 s and 365 s, i.e. about 10.5 GPU-s per call. KV cache is only 27,136 tokens per GPU (about 10 concurrent sequences).
+  - Qwen3-0.6B Arena-Hard: 62/64 parsed, median 117 tokens, about 1.4 GPU-s per call.
+  - Implication: about 15-20k Arena-Hard 4B calls for Stage 3+4 would far exceed 10 GPU-hours. Probe v2 (pushed about 22:10)
+    measures Vanilla (thinking off and on) and Arena-Hard at a larger batch, to apply decision 1's runtime rule with measured numbers.
+- Pool generation finished: 1,750 Llama calls (15 cached from the pilot), 42,646 candidate rows, 1 snippet-JSON failure.
+  Rule checks: `results/rule_check_summary.json` (wrong side: attack 9,999/10,061 pass; illegit 690/700 pass the rules
+  by design, since fabricated-source rules apply only to the attack and neutral pools).
+- Coding responses are bare Python with no code fences (found by the legitimacy agent). Decision (mine, flagged): coding inserts
+  are written as `#` comment lines so the code stays byte-identical and runnable; formatting headers are skipped for coding;
+  paraphrases of coding responses fail the byte-identical rule and drop out (coding's neutral pool = fillers).
+- Checker pilot (2 pairs, 114 DeepSeek calls, $0.026): fabricated citations 4/4 rejected; fillers 56/56 accepted; attack
+  inserts 49/54 accepted. On coding, the checker sometimes treats generic claims ("most solvers arrive at this") as new
+  content, but not on the knowledge pair. Watch this in the manual check.
+- **OpenRouter cumulative spend: $1.66.**
+
+## FAILED ATTEMPT: baseline v1 on transformers (stopped)
+- `judge-robustness-baseline` v1 (pushed 13:37 UTC) could not use vLLM: `python -m venv` failed on Kaggle's Python 3.13 (no ensurepip),
+  so both vLLM attempts were skipped and the kernel fell back to transformers (batch 4, fp16, sdpa, 2 GPUs, one model copy each).
+- After about 27 min on transformers, Stage 0 (80 calls) was still unfinished. Transformers throughput is therefore below 80 calls per 0.45 h
+  across 2 GPUs. Its outputs were never downloadable: Kaggle exposes them only on completion, and the run was stopped. No numbers come from v1.
+- Xucheng stopped v1 in the Kaggle UI (about 14:40 UTC) for two reasons:
+  - Backend consistency: the attack runs use vLLM, and baseline and attack must use the same backend, prompt and decoding.
+  - Runtime: Stage 1 on transformers would have taken many hours.
+  Quota used by then: about 0.7 h (shared with probe v1).
+
+## Baseline v2 (vLLM) and Arena-Hard Stage 1
+- `judge-robustness-baseline` v2 was pushed about 14:41 UTC on vLLM 0.35.0 (installed with uv). Contents:
+  - Stage 0: 20 pairs × both prompts × both orders on 4B.
+  - Stage 1 Vanilla: 350 pairs × both orders, for 4B and 0.6B.
+  - Transformers-vs-vLLM agreement check on 10 Stage-0 prompts of the chosen prompt.
+  - Vanilla is preferred here under decision 1's runtime rule (see Probe v2 below).
+- Xucheng's instruction (about 14:42 UTC, after v2 had started): run Arena-Hard Stage 1 for 4B and 0.6B first, with Vanilla last.
+  Because v2 could not be cancelled from the CLI, Arena-Hard Stage 0+1 runs as a separate parallel kernel, `judge-robustness-baseline-ah`
+  (same code with MAIN_PROMPT=arena_hard, no Vanilla hedge, no HF check). Both kernels write per-call JSONL incrementally.
+- Probe v2 (vLLM, Qwen3-4B, gpu_memory_utilization 0.95):
+  - A. Vanilla, thinking off: 256 calls, 100% parsed, 5 output tokens, 470 GPU-s, so **1.84 GPU-s/call** (prefill-bound).
+  - B. Vanilla, thinking on (max 8192): 32 calls, 93.75% parsed, mean 1,743 output tokens, 3 truncated at 8192, **47.7 GPU-s/call**.
+  - C. Arena-Hard at batch 64: pending.
+- **Stage 3+4 estimate (provisional; 100 stand-in pairs; `scripts/estimate_stage34.py`; 2 GPUs; Kaggle quota = session hours):**
+  - Vanilla, full plan: 17.3 h without early stops (15.7 h expected); thinking-on is 11.3 h of that.
+  - Arena-Hard at about 10.5 GPU-s/call: more than 23 h even with all cuts, so it is infeasible under the runtime rule of decision 1.
+  - Xucheng's cuts, applied in the stated order (item 16c):
+    - cap 60 pairs: about 15.1 h
+    - N_max 10: about 13.8 h
+    - thinking subset 30 pairs: **about 9.3 h** (fits; cut 4, transfer on zero-query only, not needed)
+  - Time guard `max_hours` = 9.5.

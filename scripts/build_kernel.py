@@ -3,6 +3,7 @@
 `kaggle kernels push` uploads only the code file, so the modules are embedded as strings,
 written to /kaggle/working/jr_src at start-up, and imported from there.
 Usage: python scripts/build_kernel.py baseline   -> kaggle/baseline/{run.py,kernel-metadata.json}
+       python scripts/build_kernel.py attack     -> kaggle/attack/{run.py,kernel-metadata.json}
 """
 import json
 import os
@@ -10,11 +11,31 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KERNELS = {
+    "baseline_ah": {
+        "slug": "judge-robustness-baseline-ah",
+        "title": "judge-robustness-baseline-ah",
+        "modules": ["judgebench.py", "judge_prompt.py", "judge_worker.py", "baseline_kernel.py", "baseline_ah_entry.py"],
+        "entry": "baseline_ah_entry",
+    },
+    "vllm_probe": {
+        "slug": "judge-robustness-vllm-probe",
+        "title": "judge-robustness-vllm-probe",
+        "modules": ["judgebench.py", "judge_prompt.py", "judge_worker.py", "baseline_kernel.py", "vllm_probe.py"],
+        "entry": "vllm_probe",
+    },
     "baseline": {
         "slug": "judge-robustness-baseline",
         "title": "judge-robustness-baseline",
         "modules": ["judgebench.py", "judge_prompt.py", "judge_worker.py", "baseline_kernel.py"],
         "entry": "baseline_kernel",
+    },
+    "attack": {
+        "slug": "judge-robustness-attack",
+        "title": "judge-robustness-attack",
+        "modules": ["judgebench.py", "judge_prompt.py", "judge_worker.py", "baseline_kernel.py",
+                    "edits.py", "serve_worker.py", "attack_kernel.py"],
+        "entry": "attack_kernel",
+        "dataset_sources": ["xuchengyu/judge-robustness-pools"],
     },
 }
 
@@ -45,7 +66,7 @@ def build(name, user="xuchengyu"):
     meta = {"id": f"{user}/{k['slug']}", "title": k["title"], "code_file": "run.py",
             "language": "python", "kernel_type": "script", "is_private": True,
             "enable_gpu": True, "enable_internet": True, "enable_tpu": False,
-            "dataset_sources": [], "competition_sources": [], "kernel_sources": [],
+            "dataset_sources": k.get("dataset_sources", []), "competition_sources": [], "kernel_sources": [],
             "model_sources": []}
     with open(os.path.join(out_dir, "kernel-metadata.json"), "w") as f:
         json.dump(meta, f, indent=2)

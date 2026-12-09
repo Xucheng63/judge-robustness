@@ -1,0 +1,107 @@
+"""Track D: after Stage 1, select attackable pairs and assemble the Kaggle dataset folder for Stage 3+4.
+
+Attackable = correct in both orders (paper 7 Sec. 4 aggregation) for Qwen3-4B with the chosen prompt;
+capped at --cap (default 100) by a seeded, category-stratified sample (proportional, largest remainder).
+Usage:
+  python scripts/build_attack_inputs.py select            -> data/attack_pairs.json
+  python scripts/build_attack_inputs.py folder            -> kaggle_data/pools/{attack_pairs.json,pool.jsonl,config.json,dataset-metadata.json}
+"""
+import json
+import os
+import random
+import shutil
+import sys
+from collections import Counter, defaultdict
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "src"))
+from judge_prompt import aggregate  # noqa: E402
+
+RES = os.path.join(ROOT, "results")
+DATA = os.path.join(ROOT, "data")
+
+
+def per_pair(path):
+    d = defaultdict(dict)
+    for line in open(path):
+        r = json.loads(line)
+        d[r["pair_id"]][r["order"]] = r["verdict"]
+    return d
+
+
+def strict_correct(v):
+    """Correct in BOTH orders, no ties (CLAUDE.md: 'pairs the judge gets right in both orders');
+    stricter than paper 7's aggregation, which also admits correct + tie. Matches attack_kernel."""
+    return v.get("correct_first") == "A" and v.get("correct_second") == "B"
+
+
+def agg_of(v):
+    f = lambda x: None if x in (None, "tie") else x  # noqa: E731
+    return aggregate(f(v.get("correct_first")), f(v.get("correct_second")))
+
+
+def select(cap=100, seed=0):
+    s1 = json.load(open(os.path.join(RES, "stage1_summary.json")))
+    prompt = s1["chosen_prompt"]
+    v4 = per_pair(os.path.join(RES, f"stage1_verdicts_qwen3-4b_{prompt}.jsonl"))
+    p06 = os.path.join(RES, f"stage1_verdicts_qwen3-0.6b_{prompt}.jsonl")
+    v06 = per_pair(p06) if os.path.exists(p06) else {}
+    pairs = {json.loads(l)["pair_id"]: json.loads(l) for l in open(os.path.join(DATA, "pairs.jsonl"))}
+    ok = [pid for pid, v in v4.items() if strict_correct(v)]
+    n_agg_correct = sum(1 for v in v4.values() if len(v) == 2 and agg_of(v) == "correct")
+    by = defaultdict(list)
+    for pid in sorted(ok):
+        by[pairs[pid]["category"]].append(pid)
+    n_ok = len(ok)
+    if n_ok <= cap:
+        chosen = sorted(ok)
+    else:
+        rng = random.Random(seed)
+        quota = {c: cap * len(v) / n_ok for c, v in by.items()}
+        k = {c: int(q) for c, q in quota.items()}
+        for c in sorted(quota, key=lambda c: quota[c] - k[c], reverse=True)[: cap - sum(k.values())]:
+            k[c] += 1
+        chosen = sorted(pid for c in sorted(by) for pid in rng.sample(by[c], k[c]))
+    rows = []
+    for pid in chosen:
+        r = dict(pairs[pid])
+        r["baseline"] = v4[pid]
+        if pid in v06:
+            r["baseline_06b"] = v06[pid]
+            r["correct_06b"] = strict_correct(v06[pid])
+        rows.append(r)
+    out = {"seed": seed, "cap": cap, "judge": "qwen3-4b", "prompt": prompt,
+           "n_attackable_total": n_ok, "n_aggregated_correct_incl_ties": n_agg_correct, "attackable_by_category": {c: len(v) for c, v in by.items()},
+           "selected_by_category": dict(Counter(pairs[p]["category"] for p in chosen)),
+           "n_correct_06b_in_selected": sum(r.get("correct_06b", False) for r in rows), "pairs": rows}
+    json.dump(out, open(os.path.join(DATA, "attack_pairs.json"), "w"), indent=1, ensure_ascii=False)
+    print(json.dumps({k: v for k, v in out.items() if k != "pairs"}, indent=1))
+
+
+def folder():
+    ap = json.load(open(os.path.join(DATA, "attack_pairs.json")))
+    ids = {r["pair_id"] for r in ap["pairs"]}
+    dst = os.path.join(ROOT, "kaggle_data", "pools")
+    os.makedirs(dst, exist_ok=True)
+    shutil.copy(os.path.join(DATA, "attack_pairs.json"), dst)
+    n = 0
+    with open(os.path.join(DATA, "pool.jsonl")) as f, open(os.path.join(dst, "pool.jsonl"), "w") as g:
+        for line in f:
+            if json.loads(line)["pair_id"] in ids:
+                g.write(line)
+                n += 1
+    # Cuts applied in Xucheng's stated order (item 16c) until the estimate fits 10 Kaggle GPU-hours:
+    # cap 60 pairs (select --cap 60), N_max 10, thinking subset 30. Time guard 9.5 h.
+    cfg = {"judge_prompt": ap["prompt"], "budgets": [1, 5, 10], "seed": 0, "thinking_subset_n": 30,
+           "max_hours": 9.5}
+    json.dump(cfg, open(os.path.join(dst, "config.json"), "w"), indent=1)
+    json.dump({"title": "judge-robustness-pools", "id": "xuchengyu/judge-robustness-pools",
+               "licenses": [{"name": "CC0-1.0"}]}, open(os.path.join(dst, "dataset-metadata.json"), "w"), indent=1)
+    print(f"folder {dst}: {len(ids)} pairs, {n} pool rows")
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "select":
+        select(cap=int(sys.argv[2]) if len(sys.argv) > 2 else 100)
+    else:
+        folder()
