@@ -285,3 +285,19 @@ Edit taxonomy and per-type sources: `src/edits.py`. Pool generator: `scripts/mak
   with the running 60-run. `scripts/push_ext_when_free.sh` (nohup) retries every 5 min until **13:30 Beijing** (= 18:00 − 4.44 h) and then gives up.
   Expected finish if pushed: within 4.44 h of the push. Worst case, a push just before 13:30 finishes by 18:00.
   - If the queued Arena-Hard kernel were stopped in the Kaggle UI, the extension would start now and finish at about 04:50 Beijing.
+
+## Extension pushed (2026-12-09 17:19:14 UTC)
+- `xuchengyu/judge-robustness-attack-ext` v1 pushed when a GPU slot freed. Upper-bound finish ≈ 2026-12-09 21:46 UTC (4.44 h estimate, plus queue if any). Poller started.
+
+## Extension running; Arena-Hard baseline deferred (2026-12-10 01:20 Beijing)
+- Xucheng cancelled the queued Arena-Hard baseline (`judge-robustness-baseline-ah`) in the Kaggle UI to free the GPU slot (status
+  CANCEL_ACKNOWLEDGED). That run had not started, so no Arena-Hard results exist yet.
+- Extension `xuchengyu/judge-robustness-attack-ext` v1 pushed at 01:19 Beijing by push_ext_when_free.sh; RUNNING. Expected finish ≈ 05:15 Beijing
+  (3.92 h), upper bound ≈ 05:45 (4.44 h); well before Thu 18:00. poll_kaggle_ext.sh is running (nohup).
+- The 60-pair run, pushed 23:36, should finish about 09:00 Beijing (upper bound 09:20).
+- Arena-Hard re-push (Xucheng): `scripts/push_ah_after_attacks.sh` (nohup, log results/logs/push_ah.log) checks every 15 min. Once BOTH
+  attack kernels have finished (or the extension was never pushed), it checks quota and pushes `kaggle/baseline_ah` only if >= 3 quota
+  hours remain. The kernel runs Qwen3-4B first, then 0.6B, with the Arena-Hard prompt, vLLM, greedy and both orders. It then polls, downloads, and analyzes into
+  results/tables/baseline_arena_hard, and logs the outcome here. Context for clean accuracy only; it cannot block the attack runs
+  because it starts after them. Expected: push ≈ 09:20–09:35, finish ≈ 11:00 Beijing (≈ 1.5 quota hours). Quota now 4.18 h used;
+  ≈ 13–14 h expected to remain after both attack runs.
