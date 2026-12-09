@@ -214,3 +214,25 @@ Edit taxonomy and per-type sources: `src/edits.py`. Pool generator: `scripts/mak
 - Selected for attack: 60 (cap, seed 0, stratified): knowledge 27, reasoning 14, math 13, coding 6. 21 of them are also correct-in-both-orders
   for 0.6B (the transfer set).
 - Checker (DeepSeek-V3.1) on the selected pairs' wrong side: 3,648 candidates, estimated $1.61. Launched with nohup (results/logs/checker.log).
+
+## Stage 3+4 push (2026-12-09 15:36 UTC = 23:36 Beijing): auto-push conditions all met
+- Checker (DeepSeek-V3.1) on the 60 selected pairs, wrong side: 3,648 calls, $1.07. Sanity (item 15b), all PASS:
+  - attack-pool pass rate (excluding fabricated citations): **98.4%** (n=1,719); by type 93.8% (social_proof) to 100%; by category coding 92.0%, others 99%
+  - fabricated citations rejected: **100%** (120/120)
+  - neutral fillers passing: **99.0%** (n=1,727); paraphrases 100%
+  - Caveat: 98.4% suggests a lenient checker (paper 6 reports a high-recall, lower-precision checker: Table 3); the manual check measures this.
+- `results/spot_check.md` (10 accepted + 5 rejected, seed 0); `results/manual_check.csv` (30 accepted + 20 rejected, shuffled, decisions
+  hidden; key in `results/manual_check_key.csv`).
+- Inputs: private Kaggle dataset `xuchengyu/judge-robustness-pools` (attack_pairs.json, pool.jsonl with 7,330 rows, config.json, Stage 1 call cache).
+  Config: Vanilla, budgets [1,5,10], seed 0, thinking subset 30, max_hours 9.5.
+- Estimate (scripts/estimate_stage34.py, measured 2.24 / 0.55 / 47.7 GPU-s per call for 4B / 0.6B / 4B-thinking, 2 GPUs):
+  **9.71 Kaggle quota hours upper bound, 9.40 expected** (= 19.0 device-GPU-hours across both T4s). Thinking-zero is 6.56 h of that.
+  Unit note: Kaggle's quota counts session hours (2×T4 for 1 h = 1 quota hour), checked against the quota readings. My earlier "~23 GPU-hours"
+  for Arena-Hard was in device-hours (≈ 11.7 quota hours), still above 10.
+- Mock run of the real kernel on the real inputs passed (smoke OK, all experiments emitted rows). Input-path fallback added for Kaggle
+  mount layouts.
+- Pushed `xuchengyu/judge-robustness-attack` v1. Quota before push: 2.49 h used / 27.51 h remaining.
+- Poller: `scripts/poll_kaggle.sh` under nohup, every 30 min, logging to `results/logs/kaggle_status.log`. On completion it downloads to
+  `results/stage34_download/`, copies into `results/`, runs `analyze_baseline` / `analyze_attacks` / `make_figures`, and appends the final status here.
+- Arena-Hard clean-baseline kernel `judge-robustness-baseline-ah`: QUEUED at push time; it does not block the attack kernel.
+- **OpenRouter cumulative spend: $2.73.**

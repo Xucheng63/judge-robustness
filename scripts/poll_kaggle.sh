@@ -18,7 +18,7 @@ while true; do
       # Kernel writes /kaggle/working/results/...; flatten into results/
       if [ -d "$OUT/results" ]; then cp -R "$OUT/results/." "$ROOT/results/"; fi
       ERR=""
-      "$PY" scripts/analyze_baseline.py > results/logs/analyze_baseline.log 2>&1 || ERR="$ERR analyze_baseline"
+      "$PY" scripts/analyze_baseline.py --results-dir results/baseline_vanilla --out-dir results/tables/baseline_vanilla > results/logs/analyze_baseline.log 2>&1 || ERR="$ERR analyze_baseline"
       if [ -f results/stage34/queries.jsonl ]; then
         "$PY" scripts/analyze_attacks.py > results/logs/analyze_attacks.log 2>&1 || ERR="$ERR analyze_attacks"
         "$PY" scripts/make_figures.py > results/logs/make_figures.log 2>&1 || ERR="$ERR make_figures"
