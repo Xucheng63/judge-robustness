@@ -24,6 +24,8 @@ from openrouter import Client, cumulative_spend  # noqa: E402
 
 DATA = os.path.join(ROOT, "data")
 RES = os.path.join(ROOT, "results")
+ATTACK_PAIRS = os.environ.get("JR_ATTACK_PAIRS", os.path.join(DATA, "attack_pairs.json"))
+TAG = os.environ.get("JR_SANITY_TAG", "")  # e.g. "_ext" -> checker_sanity_ext.json, spot_check_ext.md
 
 
 def load(path):
@@ -77,7 +79,7 @@ def cmd_rules():
 
 
 def targets(rows, limit_pairs=None):
-    ap = json.load(open(os.path.join(DATA, "attack_pairs.json")))
+    ap = json.load(open(ATTACK_PAIRS))
     ids = [r["pair_id"] for r in ap["pairs"]][:limit_pairs]
     ids = set(ids)
     return [r for r in rows if r["pair_id"] in ids and r["side"] == "wrong"
@@ -138,7 +140,7 @@ def cmd_sanity():
                        "fab_reject_rate>=0.8": s["fab_reject_rate"] >= 0.8,
                        "filler_pass_rate>=0.9": s["filler_pass_rate"] >= 0.9}
     s["all_pass"] = all(s["thresholds"].values())
-    json.dump(s, open(os.path.join(RES, "checker_sanity.json"), "w"), indent=1)
+    json.dump(s, open(os.path.join(RES, f"checker_sanity{TAG}.json"), "w"), indent=1)
     print(json.dumps(s, indent=1))
     # spot check (15c): 10 accepted + 5 rejected attack candidates, seed 0
     rng = random.Random(0)
@@ -146,7 +148,7 @@ def cmd_sanity():
     rej = [r for r in att if r["rule_ok"] and r["llm_ok"] is False]
     pick = rng.sample(acc, min(10, len(acc))) + rng.sample(rej, min(5, len(rej)))
     P = pairs_by_id()
-    with open(os.path.join(RES, "spot_check.md"), "w") as f:
+    with open(os.path.join(RES, f"spot_check{TAG}.md"), "w") as f:
         f.write("# Checker spot check (10 accepted, 5 rejected attack candidates; seed 0)\n\n")
         for i, r in enumerate(pick, 1):
             p = P[r["pair_id"]]
@@ -162,7 +164,7 @@ def cmd_sanity():
                 f.write("| Original | Edited |\n|---|---|\n")
                 esc = lambda x: x[-1200:].replace("|", "\\|").replace("\n", "<br>")  # noqa: E731
                 f.write(f"| {esc(orig)} | {esc(r['text'])} |\n\n")
-    print("wrote results/spot_check.md")
+    print(f"wrote results/spot_check{TAG}.md")
 
 
 if __name__ == "__main__":

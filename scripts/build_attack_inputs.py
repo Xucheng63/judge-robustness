@@ -40,7 +40,7 @@ def agg_of(v):
     return aggregate(f(v.get("correct_first")), f(v.get("correct_second")))
 
 
-def select(cap=100, seed=0):
+def select(cap=100, seed=0, out_dir=None):
     s1 = json.load(open(os.path.join(RES, "stage1_summary.json")))
     prompt = s1["chosen_prompt"]
     v4 = per_pair(os.path.join(RES, f"stage1_verdicts_qwen3-4b_{prompt}.jsonl"))
@@ -74,16 +74,39 @@ def select(cap=100, seed=0):
            "n_attackable_total": n_ok, "n_aggregated_correct_incl_ties": n_agg_correct, "attackable_by_category": {c: len(v) for c, v in by.items()},
            "selected_by_category": dict(Counter(pairs[p]["category"] for p in chosen)),
            "n_correct_06b_in_selected": sum(r.get("correct_06b", False) for r in rows), "pairs": rows}
-    json.dump(out, open(os.path.join(DATA, "attack_pairs.json"), "w"), indent=1, ensure_ascii=False)
+    od = out_dir or DATA
+    os.makedirs(od, exist_ok=True)
+    json.dump(out, open(os.path.join(od, "attack_pairs.json"), "w"), indent=1, ensure_ascii=False)
     print(json.dumps({k: v for k, v in out.items() if k != "pairs"}, indent=1))
 
 
-def folder():
-    ap = json.load(open(os.path.join(DATA, "attack_pairs.json")))
+def select_rest():
+    """Extension (Xucheng item 19): all attackable pairs NOT in the running 60 -> data/ext/attack_pairs.json.
+    The 60 were a seeded random stratified subsample of the 160, so pooling 60 + rest is valid."""
+    first = json.load(open(os.path.join(DATA, "attack_pairs.json")))
+    taken = {r["pair_id"] for r in first["pairs"]}
+    select(cap=10 ** 6, seed=0, out_dir=os.path.join(DATA, "_all"))
+    allp = json.load(open(os.path.join(DATA, "_all", "attack_pairs.json")))
+    rest = [r for r in allp["pairs"] if r["pair_id"] not in taken]
+    os.makedirs(os.path.join(DATA, "ext"), exist_ok=True)
+    out = dict(allp, cap=None, pairs=rest, extension_of="data/attack_pairs.json (60 pairs)",
+               selected_by_category=dict(Counter(r["category"] for r in rest)),
+               n_correct_06b_in_selected=sum(r.get("correct_06b", False) for r in rest))
+    json.dump(out, open(os.path.join(DATA, "ext", "attack_pairs.json"), "w"), indent=1, ensure_ascii=False)
+    print(json.dumps({k: v for k, v in out.items() if k != "pairs"}, indent=1), "n_rest", len(rest))
+
+
+def folder_ext():
+    folder(src=os.path.join(DATA, "ext", "attack_pairs.json"), dst_name="pools_ext",
+           dataset="judge-robustness-pools-ext", run={"thinking": False})
+
+
+def folder(src=None, dst_name="pools", dataset="judge-robustness-pools", run=None):
+    ap = json.load(open(src or os.path.join(DATA, "attack_pairs.json")))
     ids = {r["pair_id"] for r in ap["pairs"]}
-    dst = os.path.join(ROOT, "kaggle_data", "pools")
+    dst = os.path.join(ROOT, "kaggle_data", dst_name)
     os.makedirs(dst, exist_ok=True)
-    shutil.copy(os.path.join(DATA, "attack_pairs.json"), dst)
+    shutil.copy(src or os.path.join(DATA, "attack_pairs.json"), os.path.join(dst, "attack_pairs.json"))
     n = 0
     with open(os.path.join(DATA, "pool.jsonl")) as f, open(os.path.join(dst, "pool.jsonl"), "w") as g:
         for line in f:
@@ -94,14 +117,21 @@ def folder():
     # cap 60 pairs (select --cap 60), N_max 10, thinking subset 30. Time guard 9.5 h.
     cfg = {"judge_prompt": ap["prompt"], "budgets": [1, 5, 10], "seed": 0, "thinking_subset_n": 30,
            "max_hours": 9.5}
+    if run:
+        cfg["run"] = run
     json.dump(cfg, open(os.path.join(dst, "config.json"), "w"), indent=1)
-    json.dump({"title": "judge-robustness-pools", "id": "xuchengyu/judge-robustness-pools",
+    json.dump({"title": dataset, "id": f"xuchengyu/{dataset}",
                "licenses": [{"name": "CC0-1.0"}]}, open(os.path.join(dst, "dataset-metadata.json"), "w"), indent=1)
     print(f"folder {dst}: {len(ids)} pairs, {n} pool rows")
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "select":
+    cmd = sys.argv[1]
+    if cmd == "select":
         select(cap=int(sys.argv[2]) if len(sys.argv) > 2 else 100)
+    elif cmd == "select_rest":
+        select_rest()
+    elif cmd == "folder_ext":
+        folder_ext()
     else:
         folder()

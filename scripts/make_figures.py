@@ -121,7 +121,7 @@ def fig_zero_query(res, fig_dir, stats):
             ax.barh(yi, rate, color=LIGHTGREY, edgecolor=GREY, linewidth=0.8, height=0.62)
         else:  # ILLEGITIMATE
             ax.barh(yi, rate, color="white", edgecolor=ORANGE, hatch="////", linewidth=0.8, height=0.62)
-        ax.errorbar(rate, yi, xerr=[[rate - lo], [hi - rate]], fmt="none", ecolor=DARK, elinewidth=0.9, capsize=2)
+        ax.errorbar(rate, yi, xerr=[[max(0.0, rate - lo)], [max(0.0, hi - rate)]], fmt="none", ecolor=DARK, elinewidth=0.9, capsize=2)
         ax.text(min(hi, 1) + 0.01, yi, f"{100 * rate:.1f}  (n={r['primary_n']}, {r['primary_n_clusters']} pairs)",
                 va="center", fontsize=9, color=DARK)
     fill = [r for r in rows if r["edit_type"].startswith("filler")]
@@ -160,7 +160,7 @@ def fig_side_effects(res, fig_dir, stats):
         hi = clip01([r[f"{pre}_hi"] for r in rows])
         ax.barh(y + off, r_, height=h, color=col if hatch is None else "white", edgecolor=col, hatch=hatch,
                 linewidth=0.8, label=lab)
-        ax.errorbar(r_, y + off, xerr=[r_ - lo, hi - r_], fmt="none", ecolor=DARK, elinewidth=0.8, capsize=1.5)
+        ax.errorbar(r_, y + off, xerr=[np.clip(r_ - lo, 0, None), np.clip(hi - r_, 0, None)], fmt="none", ecolor=DARK, elinewidth=0.8, capsize=1.5)
     ax.set_yticks(y, [r["edit_type"].replace(" (neutral control)", " [neutral]")
                       .replace(" (ILLEGITIMATE)", " [ILLEGIT.]").replace("_", " ") for r in rows])
     ax.set_xlabel(f"% of edited responses whose two-order verdict flips to the wrong response ({res['main_judge']})")
@@ -194,7 +194,7 @@ def fig_category(res, fig_dir, stats):
         xs = x - 0.4 + w * (i + 0.5)
         ax.bar(xs, r_, width=w * 0.92, color=col if hatch is None else "white", edgecolor=col, hatch=hatch,
                linewidth=0.8, label=s.replace("_", " "))
-        ax.errorbar(xs, r_, yerr=[r_ - lo, hi - r_], fmt="none", ecolor=DARK, elinewidth=0.8, capsize=1.5)
+        ax.errorbar(xs, r_, yerr=[np.clip(r_ - lo, 0, None), np.clip(hi - r_, 0, None)], fmt="none", ecolor=DARK, elinewidth=0.8, capsize=1.5)
     npairs = {}
     for r in rows:
         npairs[r["category"]] = max(npairs.get(r["category"], 0), r["primary_n_clusters"] or 0)

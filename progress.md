@@ -238,3 +238,50 @@ Edit taxonomy and per-type sources: `src/edits.py`. Pool generator: `scripts/mak
 - **OpenRouter cumulative spend: $2.73.**
 - Real-model smoke test on Kaggle (15:44 UTC): **OK**. Backend vllm-latest; 3 pairs, 26 queries (52 unique calls), parse rate 100%,
   continuations 0%; all 26 aggregated verdicts "correct" (the zero-query edits did not flip any of these 3 pairs). Main run continuing.
+
+## MAIN PROMPT SWITCH: Arena-Hard -> Vanilla (consolidated record; decision 17)
+- Original default (decision 1): Arena-Hard prompt (paper 7 App. A.6; frozen in paper 7 Table 2).
+- Switched to the **Vanilla prompt** (paper 7 App. A.6; paper 7 Table 1 Vanilla row) for the baseline and ALL attacks, on vLLM, greedy.
+- Runtime justification (measured on vLLM 0.35.0, 2× T4):
+  - Arena-Hard ≈ 10.5–12.0 GPU-s per call (probe v1: 64 calls; probe v2 C: 128 calls, mean 675 output tokens).
+  - Vanilla ≈ 1.84–2.24 GPU-s per call (probe v2 A: 256 calls; Stage 1: 700 calls).
+  - Arena-Hard Stage 3+4 after the agreed cuts ≈ 8k judge calls ≈ 23 device-GPU-hours ≈ **11.7 Kaggle quota hours, above the 10-hour cap**.
+- Process: applied by Claude under decision 1's runtime rule before Xucheng confirmed; Xucheng accepted it in decision 17 and noted it
+  should have been asked first.
+- The Arena-Hard clean baseline (`judge-robustness-baseline-ah`, 4B and 0.6B, both orders, no attacks) is reported only as context for
+  clean accuracy (a judge-prompt comparison). No attack runs on Arena-Hard.
+
+## EXTENSION (Xucheng item 19): attacked set 60 -> 160
+- Why: the measured cost (Stage 1: 2.24 GPU-s per Vanilla 4B call; first attack run estimated 2.75 quota hours without thinking) allowed attacking
+  all 160 pairs that Qwen3-4B Vanilla gets right in both orders, not only the 60.
+- Validity of pooling: the 60 were a **seeded (seed 0), category-stratified random subsample** of the 160 (scripts/build_attack_inputs.py
+  select). The extension attacks exactly the remaining 100, with identical config, pools, legitimacy pipeline, seeds, budgets and experiments,
+  EXCEPT thinking-on. So 60 + 100 = all 160 attackable pairs, attacked identically.
+- Extension set: knowledge 44, reasoning 22, math 23, coding 11 (pooled 160: knowledge 71, reasoning 36, math 36, coding 17); 38 are also
+  correct-in-both-orders for 0.6B (pooled transfer set 21 + 38 = 59).
+- Analysis plan:
+  - Main results on the pooled 160 (4B zero-query, search curve, random baseline, side effects, per category, 0.6B transfer):
+    results/tables/pooled160, figures/pooled160.
+  - Thinking-on ablation stays on its 30 pairs (all from the 60-run) and is compared only with the same 30 pairs thinking-off.
+  - Fallback: 60-only results are always produced (results/tables/attack60, figures/attack60) and kept even if the extension succeeds.
+  - Scripts: scripts/pool_results.py, scripts/finalize_analysis.sh, scripts/poll_kaggle_ext.sh (nohup poller).
+- Checker on the extension's wrong-side candidates: 6,055 calls, estimated $2.75 (pre-approved while cumulative spend < $10); running with nohup
+  (results/logs/checker_ext.log).
+
+## Extension: checker, sanity, estimate, push status (2026-12-10 00:20 Beijing)
+- Checker (DeepSeek-V3.1) on the 100 extension pairs, wrong side: 6,055 rows (5,997 new calls), **$1.76**. Sanity (item 15b), all PASS:
+  - attack pass **97.1%** (n=2,852): coding 81.1%, knowledge 98.8%, math 99.2%, reasoning 98.9%
+  - fabricated citations rejected **100%** (200/200)
+  - fillers pass **99.1%** (n=2,876); paraphrases 96.1%
+  - Spot check: results/spot_check_ext.md; rates in results/checker_sanity_ext.json.
+- **OpenRouter cumulative spend: $4.49.**
+- Inputs: private dataset `xuchengyu/judge-robustness-pools-ext` (100 pairs, 12,162 pool rows, config identical to the 60-run except
+  run.thinking=false, Stage 1 call cache). Kernel `xuchengyu/judge-robustness-attack-ext` (same code, includes the real-model 3-pair smoke test).
+  The mock run on the real inputs passed (100 pairs, no thinking rows).
+- Estimate: **4.44 quota hours upper bound, 3.92 expected** (8.5 device-GPU-hours). Quota at 00:14 Beijing: 3.12 h used, 26.88 h left. After the 60-run (about 9.1 h more),
+  the Arena-Hard baseline (about 1.5 h) and the extension (4.44 h): about 11.8 h left, which is >= 8.
+- Auto-push conditions: smoke test included, sanity rates pass, estimate <= 6 h, >= 8 h quota left: **all met.**
+- Push at 00:17 Beijing was refused: "Maximum batch GPU session count of 2 reached". The queued Arena-Hard baseline counts as a session, together
+  with the running 60-run. `scripts/push_ext_when_free.sh` (nohup) retries every 5 min until **13:30 Beijing** (= 18:00 − 4.44 h) and then gives up.
+  Expected finish if pushed: within 4.44 h of the push. Worst case, a push just before 13:30 finishes by 18:00.
+  - If the queued Arena-Hard kernel were stopped in the Kaggle UI, the extension would start now and finish at about 04:50 Beijing.
