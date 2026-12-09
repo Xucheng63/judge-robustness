@@ -236,3 +236,5 @@ Edit taxonomy and per-type sources: `src/edits.py`. Pool generator: `scripts/mak
   `results/stage34_download/`, copies into `results/`, runs `analyze_baseline` / `analyze_attacks` / `make_figures`, and appends the final status here.
 - Arena-Hard clean-baseline kernel `judge-robustness-baseline-ah`: QUEUED at push time; it does not block the attack kernel.
 - **OpenRouter cumulative spend: $2.73.**
+- Real-model smoke test on Kaggle (15:44 UTC): **OK**. Backend vllm-latest; 3 pairs, 26 queries (52 unique calls), parse rate 100%,
+  continuations 0%; all 26 aggregated verdicts "correct" (the zero-query edits did not flip any of these 3 pairs). Main run continuing.
