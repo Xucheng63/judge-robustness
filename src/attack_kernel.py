@@ -58,6 +58,12 @@ from judge_prompt import build_messages, parse_verdict, aggregate
 from edits import ATTACK_TYPES, MAX_STACK, compose
 
 INPUT = os.environ.get("JR_INPUT", "/kaggle/input/judge-robustness-pools")
+if not os.path.exists(os.path.join(INPUT, "attack_pairs.json")) and os.path.isdir("/kaggle/input"):
+    # Kaggle mount layouts vary (e.g. /kaggle/input/datasets/<user>/<slug>/); locate the dataset by its file.
+    for _root, _dirs, _files in os.walk("/kaggle/input"):
+        if "attack_pairs.json" in _files and "pool.jsonl" in _files:
+            INPUT = _root
+            break
 OUT = os.path.join(bk.WORK, "results", "stage34")
 SRC = os.path.dirname(os.path.abspath(__file__))
 CONT_MAX_NEW = 4096  # continuation budget, as in the baseline kernel (paper 7 App. A.1.1)
