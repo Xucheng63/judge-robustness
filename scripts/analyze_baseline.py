@@ -115,7 +115,7 @@ def analyse_calls(rows, method):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stats", choices=STATS_METHODS, default="miller")
+    ap.add_argument("--stats", choices=STATS_METHODS, default="decision18")
     ap.add_argument("--results-dir", default=os.path.join(ROOT, "results"))
     ap.add_argument("--out-dir", default=None, help="default: <results-dir>/tables")
     a = ap.parse_args(argv)

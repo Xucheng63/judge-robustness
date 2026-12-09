@@ -150,15 +150,18 @@ def required_n(delta: float, omega2: float, sigma2_a: float = 0.0, sigma2_b: flo
 
 
 # ------------------------------------------------------------------ method-selectable wrappers
-STATS_METHODS = ("miller", "wilson_mcnemar")
+STATS_METHODS = ("decision18", "miller", "wilson_mcnemar")
 STATS_LABEL = {
+    "decision18": "Single proportions: Wilson (1927) 95% score interval; paired comparisons: Miller (2024, paper 9) "
+                  "paired difference, SE clustered by pair (Eq. 4 applied to differences), 95% CI, z-test",
     "miller": "Miller (2024): mean +/- 1.96 x clustered SE (Eq. 4); paired diff Eq. 7/8, z-test",
     "wilson_mcnemar": "Wilson (1927) 95% score interval; McNemar (1947) exact binomial test",
 }
 
 
 def proportion(x: Sequence[float], clusters: Sequence | None, method: str) -> dict:
-    """Rate with 95% CI under the selected method. x is 0/1 (or per-cluster means for Miller).
+    """decision18 (Xucheng item 18, the project default) = Wilson for single proportions.
+    Rate with 95% CI under the selected method. x is 0/1 (or per-cluster means for Miller).
     Always returns n, n_clusters and a 'note' when the method ignores clustering."""
     x = np.asarray(x, dtype=float)
     n = len(x)
@@ -168,6 +171,8 @@ def proportion(x: Sequence[float], clusters: Sequence | None, method: str) -> di
         return {"rate": float("nan"), "lo": float("nan"), "hi": float("nan"), "se": float("nan"),
                 "n": 0, "n_clusters": 0, "k": 0, "method": method, "note": "empty"}
     k = float(x.sum())
+    if method == "decision18":
+        return dict(proportion(x, clusters, "wilson_mcnemar"), method=method)
     if method == "miller":
         r = miller_clustered_se(x, cl)
         note = "" if n > 1 else "n=1: SE undefined"
@@ -192,6 +197,8 @@ def paired(x: Sequence[float], y: Sequence[float], clusters: Sequence | None, me
     n = len(x)
     cl = list(clusters) if clusters is not None else list(range(n))
     ncl = len(set(cl))
+    if method == "decision18":  # Xucheng item 18: Miller paired difference, clustered by pair
+        return dict(paired(x, y, clusters, "miller"), method=method)
     if method == "miller":
         r = miller_paired_diff(x, y, cl)
         omega2 = float(np.var(x - y, ddof=1)) if n > 1 else float("nan")

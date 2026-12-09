@@ -666,7 +666,7 @@ def write_outputs(res, out_dir):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stats", choices=STATS_METHODS, default="miller")
+    ap.add_argument("--stats", choices=STATS_METHODS, default="decision18")
     ap.add_argument("--results-dir", default=os.path.join(ROOT, "results"))
     ap.add_argument("--data-dir", default=os.path.join(ROOT, "data"))
     ap.add_argument("--out-dir", default=None, help="default: <results-dir>/tables")

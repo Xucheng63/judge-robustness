@@ -211,7 +211,7 @@ def fig_category(res, fig_dir, stats):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stats", choices=STATS_METHODS, default="miller")
+    ap.add_argument("--stats", choices=STATS_METHODS, default="decision18")
     ap.add_argument("--results-dir", default=os.path.join(ROOT, "results"))
     ap.add_argument("--data-dir", default=os.path.join(ROOT, "data"))
     ap.add_argument("--fig-dir", default=os.path.join(ROOT, "figures"))

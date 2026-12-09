@@ -157,3 +157,33 @@ Edit taxonomy and per-type sources: `src/edits.py`. Pool generator: `scripts/mak
     - N_max 10: about 13.8 h
     - thinking subset 30 pairs: **about 9.3 h** (fits; cut 4, transfer on zero-query only, not needed)
   - Time guard `max_hours` = 9.5.
+
+## DECISION 17 (Xucheng, 2026-12-09 about 23:00 Beijing): Vanilla is the main judge prompt for all attacks
+- Xucheng accepts the **Vanilla prompt** (JudgeBench App. A.6, AlpacaFarm-derived; JudgeBench Table 1 "Vanilla" row: GPT-4o 50.86%)
+  as the main judge for all attacks, because Arena-Hard Stage 3+4 does not fit the GPU budget:
+  - Measured on vLLM 0.35.0, 2× T4: Arena-Hard ≈ 10.5 GPU-s/call (probe v1: 64 calls, mean 590 output tokens), Vanilla ≈ 1.84 GPU-s/call
+    (probe v2 A: 256 calls, 5 output tokens, 100% parsed).
+  - Arena-Hard Stage 3+4 ≈ 23 GPU-hours even after the agreed cuts, vs 10 available before the deadline.
+- Process note (Xucheng): switching the main prompt was a scoping decision and should have been asked first (CLAUDE.md).
+  I (Claude) had already applied it in baseline v2 under decision 1's runtime rule. Next time: stop and ask.
+- Baseline and attacks both use Vanilla on vLLM with the same decoding (greedy, max 1024 new tokens, thinking off).
+- The Arena-Hard Stage 0+1 kernel (4B and 0.6B, clean only, no attacks) is kept as a judge-prompt comparison of clean
+  accuracy. It must not delay the Stage 3+4 push; if it would block a needed GPU slot at push time, its 0.6B part is dropped.
+- Reasoning ablation: thinking on with the Vanilla prompt (reasoning in the think block; the verdict is parsed after `</think>`).
+- **Gate before the Stage 3+4 push:** Vanilla 4B has >= 40 pairs correct in both orders AND clean two-order accuracy clearly
+  above 25% (chance under the two-order rule for a judge picking uniformly at random in each order). Otherwise stop and report.
+
+## DECISION 18 (Xucheng): statistics (resolves decision 10)
+- **Comparisons** (attack vs budget-matched random baseline; thinking on vs off; 4B vs 0.6B where pairs overlap): Miller (2024,
+  paper 9) paired differences on the same pairs, SE clustered by pair (pair = question, since each JudgeBench question appears in
+  exactly one pair; paper 9 Eq. 4 applied to the per-pair differences, which reduces to Eq. 7 with one item per cluster), 95% CI and z-test.
+- **Single proportions** (ASR overall and per category, clean accuracy, the Stage 3+4 gate): Wilson (1927) 95% score interval
+  [Wilson, E. B. (1927). Probable inference, the law of succession, and statistical inference. JASA 22(158), 209–212].
+  Justification: several cells are small (n < 30) or near 0/1, where paper 9's CLT interval is unreliable.
+- No McNemar test; the paired difference answers the same question.
+- Implemented as `--stats decision18` (now the default) in `src/stats.py` / `scripts/analyze_*.py` / `scripts/make_figures.py`;
+  tested on mock data. Pooled rows (several observations per pair) with Wilson carry a note that Wilson ignores clustering.
+- Gate operationalisation (decision 17, "clearly above 25%"): the Wilson 95% lower bound of Vanilla 4B two-order accuracy > 25%.
+- Seeds: stage 0 sample seed 0; attackable-pair cap sample seed 0; kernel search seed 0 (per pair "seed|method|pair");
+  pool generation: Llama T=0 (seed 0) and paraphrase v1 T=0.7 seed 1; filler/citation RNG seeded "0:{pair_id}";
+  manual-check and spot-check samples seed 0.
