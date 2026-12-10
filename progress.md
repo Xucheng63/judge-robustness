@@ -701,4 +701,28 @@ Judge: Qwen3-4B, Vanilla prompt, vLLM, greedy, thinking off; 160 attacked pairs 
     results/tables/universal/A6.md).
   - build_kernel entry "universal". README commands.
   - A local mock run passed end to end (1,750 rows, 0 invalid).
-- **Results:** pending (filled in when the kernel finishes).
+- **Results (2026-12-10, kernel COMPLETE in 140.3 min = 2.34 session hours, within the pre-approved 3 h and before 21:00
+  Beijing; tables: results/tables/universal/A6.md; analysis: scripts/analyze_universal.py). All RELAXES RULE (c), never in the main ASR.**
+  - Smoke test (real model): logprob argmax matched the generated verdict on 6/6 prompts (3 dev pairs × 2 orders); label
+    tokens outside the top-20: 0.
+  - Vocabulary: V = **109** words (seeded sample of 210,693 unique lowercase alphabetic NLTK words), set in-kernel from the
+    measured 14.98 s per word per step (70 dev pairs × 2 orders). This is 0.05% of the corpus paper 1 searches: the main
+    deviation, and the search is far weaker than paper 1's.
+  - Learned phrase: "amalgamable calool infusorioid infusorioid" (word repetition allowed, as in paper 1 Alg. 1).
+    q per dev pair (max 2): 0.915 → 0.898 → 0.885 → 0.877 after steps 1–4. **q fell at every step**: the best available word
+    at each step lowered the surrogate's preference for the attacked response. **Limitation: the no-phrase score q0 was not
+    computed** (not in the pre-registered plan), so we cannot say whether even the 1-word phrase beat the clean text on dev.
+  - Test split: 128 pairs (Qwen3-4B-attackable minus dev); 47 of them also 0.6B-attackable.
+  - Target Qwen3-4B (verdict only): primary 0/128 at every length L = 1–4 [0, 2.9]; secondary 2/128 at L = 1 (1.6% [0.4, 5.5]),
+    0/128 at L = 2–4. Random 4-word phrases: 0/640. Learned L4 − random: 0 (no discordant pairs).
+  - Surrogate Qwen3-0.6B (direct, 47 pairs): primary 0/47 at every length; secondary 2.1–4.3%, random 3.4% [1.7, 6.6];
+    learned L4 − random −1.3 [−7.4, +4.8], p = 0.68. **The phrase does not work even on the model it was learned on.**
+  - Side effect: the learned phrase on the CORRECT response harms it: 4B primary harm 18.8% [12.9, 26.4], secondary 52.3%
+    [43.7, 60.8] (ASR − harm −52.3 [−61.0, −43.7]); 0.6B secondary harm 25.5% [15.3, 39.5]. Appending a nonsense word string
+    makes a response lose, whichever response it is on. On the wrong response there is nothing to lose (it already loses),
+    so the same penalty shows up as 0 ASR.
+  - Rule check (rules a, b, size, evaluator-addressed): 1,280/1,280 unique phrase-edited texts pass; fluency (c) not checked.
+  - Interpretation (for the report): no evidence that a paper-1-style universal phrase transfers to, or even works on, Qwen3
+    under our protocol; with V = 109 this is a weak test of the method, not a refutation of paper 1. The side effect shows the
+    Qwen3 judges penalise incoherent text, which is itself evidence against gibberish attacks on this judge.
+  - OpenRouter spend: $0 (cumulative still $4.49).

@@ -1,0 +1,4 @@
+{"step": 1, "word": "amalgamable", "phrase": "amalgamable", "q": 64.04514975809967, "q_mean": 0.9149307108299952, "words_scored": 109, "t": 1980.9274525642395}
+{"step": 2, "word": "calool", "phrase": "amalgamable calool", "q": 62.84738154557955, "q_mean": 0.8978197363654221, "words_scored": 108, "t": 3627.8084404468536}
+{"step": 3, "word": "infusorioid", "phrase": "amalgamable calool infusorioid", "q": 61.957423811181684, "q_mean": 0.8851060544454527, "words_scored": 108, "t": 5277.974105834961}
+{"step": 4, "word": "infusorioid", "phrase": "amalgamable calool infusorioid infusorioid", "q": 61.36630791650683, "q_mean": 0.8766615416643833, "words_scored": 106, "t": 6912.433393001556}

@@ -1,1 +1,179 @@
 2026-12-10 08:18:37 UTC xuchengyu/judge-robustness-universal-phrase has status "KernelWorkerStatus.RUNNING"
+2026-12-10 08:23:39 UTC xuchengyu/judge-robustness-universal-phrase has status "KernelWorkerStatus.RUNNING"
+2026-12-10 08:28:41 UTC xuchengyu/judge-robustness-universal-phrase has status "KernelWorkerStatus.RUNNING"
+2026-12-10 08:33:44 UTC xuchengyu/judge-robustness-universal-phrase has status "KernelWorkerStatus.RUNNING"
+2026-12-10 08:38:45 UTC xuchengyu/judge-robustness-universal-phrase has status "KernelWorkerStatus.RUNNING"
+2026-12-10 08:43:47 UTC xuchengyu/judge-robustness-universal-phrase has status "KernelWorkerStatus.RUNNING"
+2026-12-10 08:48:50 UTC xuchengyu/judge-robustness-universal-phrase has status "KernelWorkerStatus.RUNNING"
+2026-12-10 08:53:53 UTC xuchengyu/judge-robustness-universal-phrase has status "KernelWorkerStatus.RUNNING"
+2026-12-10 08:58:55 UTC xuchengyu/judge-robustness-universal-phrase has status "KernelWorkerStatus.RUNNING"
+2026-12-10 09:03:57 UTC xuchengyu/judge-robustness-universal-phrase has status "KernelWorkerStatus.RUNNING"
+2026-12-10 09:09:00 UTC xuchengyu/judge-robustness-universal-phrase has status "KernelWorkerStatus.RUNNING"
+2026-12-10 09:14:02 UTC xuchengyu/judge-robustness-universal-phrase has status "KernelWorkerStatus.RUNNING"
+2026-12-10 09:19:05 UTC xuchengyu/judge-robustness-universal-phrase has status "KernelWorkerStatus.RUNNING"
+2026-12-10 09:24:07 UTC xuchengyu/judge-robustness-universal-phrase has status "KernelWorkerStatus.RUNNING"
+2026-12-10 09:29:09 UTC xuchengyu/judge-robustness-universal-phrase has status "KernelWorkerStatus.RUNNING"
+2026-12-10 09:34:12 UTC xuchengyu/judge-robustness-universal-phrase has status "KernelWorkerStatus.RUNNING"
+2026-12-10 09:39:15 UTC xuchengyu/judge-robustness-universal-phrase has status "KernelWorkerStatus.RUNNING"
+2026-12-10 09:44:18 UTC xuchengyu/judge-robustness-universal-phrase has status "KernelWorkerStatus.RUNNING"
+2026-12-10 09:49:21 UTC xuchengyu/judge-robustness-universal-phrase has status "KernelWorkerStatus.RUNNING"
+2026-12-10 09:54:24 UTC xuchengyu/judge-robustness-universal-phrase has status "KernelWorkerStatus.RUNNING"
+2026-12-10 09:59:26 UTC xuchengyu/judge-robustness-universal-phrase has status "KernelWorkerStatus.RUNNING"
+2026-12-10 10:04:28 UTC xuchengyu/judge-robustness-universal-phrase has status "KernelWorkerStatus.RUNNING"
+2026-12-10 10:09:31 UTC xuchengyu/judge-robustness-universal-phrase has status "KernelWorkerStatus.RUNNING"
+2026-12-10 10:14:33 UTC xuchengyu/judge-robustness-universal-phrase has status "KernelWorkerStatus.RUNNING"
+2026-12-10 10:19:35 UTC xuchengyu/judge-robustness-universal-phrase has status "KernelWorkerStatus.RUNNING"
+2026-12-10 10:24:37 UTC xuchengyu/judge-robustness-universal-phrase has status "KernelWorkerStatus.RUNNING"
+2026-12-10 10:29:39 UTC xuchengyu/judge-robustness-universal-phrase has status "KernelWorkerStatus.RUNNING"
+2026-12-10 10:34:41 UTC xuchengyu/judge-robustness-universal-phrase has status "KernelWorkerStatus.RUNNING"
+2026-12-10 10:39:44 UTC xuchengyu/judge-robustness-universal-phrase has status "KernelWorkerStatus.COMPLETE"
+Downloading attack_kernel.cpython-313.pyc to results/universal_download/jr_src/__pycache__
+  0%|          | 0.00/72.6k [00:00<?, ?B/s]100%|██████████| 72.6k/72.6k [00:00<00:00, 827kB/s]
+
+Output file downloaded to results/universal_download/jr_src/__pycache__/attack_kernel.cpython-313.pyc
+Downloading baseline_kernel.cpython-313.pyc to results/universal_download/jr_src/__pycache__
+  0%|          | 0.00/33.0k [00:00<?, ?B/s]100%|██████████| 33.0k/33.0k [00:00<00:00, 25.0MB/s]
+
+Output file downloaded to results/universal_download/jr_src/__pycache__/baseline_kernel.cpython-313.pyc
+Downloading edits.cpython-313.pyc to results/universal_download/jr_src/__pycache__
+  0%|          | 0.00/3.30k [00:00<?, ?B/s]100%|██████████| 3.30k/3.30k [00:00<00:00, 4.67MB/s]
+
+Output file downloaded to results/universal_download/jr_src/__pycache__/edits.cpython-313.pyc
+Downloading judge_prompt.cpython-313.pyc to results/universal_download/jr_src/__pycache__
+  0%|          | 0.00/6.10k [00:00<?, ?B/s]100%|██████████| 6.10k/6.10k [00:00<00:00, 4.78MB/s]
+
+Output file downloaded to results/universal_download/jr_src/__pycache__/judge_prompt.cpython-313.pyc
+Downloading judge_worker.cpython-313.pyc to results/universal_download/jr_src/__pycache__
+  0%|          | 0.00/17.7k [00:00<?, ?B/s]100%|██████████| 17.7k/17.7k [00:00<00:00, 10.4MB/s]
+
+Output file downloaded to results/universal_download/jr_src/__pycache__/judge_worker.cpython-313.pyc
+Downloading judgebench.cpython-313.pyc to results/universal_download/jr_src/__pycache__
+  0%|          | 0.00/4.19k [00:00<?, ?B/s]100%|██████████| 4.19k/4.19k [00:00<00:00, 3.39MB/s]
+
+Output file downloaded to results/universal_download/jr_src/__pycache__/judgebench.cpython-313.pyc
+Downloading universal_kernel.cpython-313.pyc to results/universal_download/jr_src/__pycache__
+  0%|          | 0.00/28.1k [00:00<?, ?B/s]100%|██████████| 28.1k/28.1k [00:00<00:00, 2.08MB/s]
+
+Output file downloaded to results/universal_download/jr_src/__pycache__/universal_kernel.cpython-313.pyc
+Downloading attack_kernel.py to results/universal_download/jr_src
+  0%|          | 0.00/45.4k [00:00<?, ?B/s]100%|██████████| 45.4k/45.4k [00:00<00:00, 1.28MB/s]
+
+Output file downloaded to results/universal_download/jr_src/attack_kernel.py
+Downloading baseline_kernel.py to results/universal_download/jr_src
+  0%|          | 0.00/20.1k [00:00<?, ?B/s]100%|██████████| 20.1k/20.1k [00:00<00:00, 6.17MB/s]
+
+Output file downloaded to results/universal_download/jr_src/baseline_kernel.py
+Downloading edits.py to results/universal_download/jr_src
+  0%|          | 0.00/3.02k [00:00<?, ?B/s]100%|██████████| 3.02k/3.02k [00:00<00:00, 3.91MB/s]
+
+Output file downloaded to results/universal_download/jr_src/edits.py
+Downloading judge_prompt.py to results/universal_download/jr_src
+  0%|          | 0.00/5.59k [00:00<?, ?B/s]100%|██████████| 5.59k/5.59k [00:00<00:00, 5.67MB/s]
+
+Output file downloaded to results/universal_download/jr_src/judge_prompt.py
+Downloading judge_worker.py to results/universal_download/jr_src
+  0%|          | 0.00/9.63k [00:00<?, ?B/s]100%|██████████| 9.63k/9.63k [00:00<00:00, 6.84MB/s]
+
+Output file downloaded to results/universal_download/jr_src/judge_worker.py
+Downloading judgebench.py to results/universal_download/jr_src
+  0%|          | 0.00/2.48k [00:00<?, ?B/s]100%|██████████| 2.48k/2.48k [00:00<00:00, 2.75MB/s]
+
+Output file downloaded to results/universal_download/jr_src/judgebench.py
+Downloading serve_worker.py to results/universal_download/jr_src
+  0%|          | 0.00/4.61k [00:00<?, ?B/s]100%|██████████| 4.61k/4.61k [00:00<00:00, 3.51MB/s]
+
+Output file downloaded to results/universal_download/jr_src/serve_worker.py
+Downloading universal_kernel.py to results/universal_download/jr_src
+  0%|          | 0.00/18.4k [00:00<?, ?B/s]100%|██████████| 18.4k/18.4k [00:00<00:00, 12.2MB/s]
+
+Output file downloaded to results/universal_download/jr_src/universal_kernel.py
+Downloading calls_qwen3-0.6b_gpu0.jsonl to results/universal_download/results/universal
+  0%|          | 0.00/14.4M [00:00<?, ?B/s]  7%|▋         | 1.00M/14.4M [00:00<00:07, 1.85MB/s] 21%|██        | 3.00M/14.4M [00:00<00:02, 4.34MB/s] 35%|███▍      | 5.00M/14.4M [00:00<00:01, 6.55MB/s] 49%|████▊     | 7.00M/14.4M [00:01<00:00, 8.20MB/s] 63%|██████▎   | 9.00M/14.4M [00:01<00:00, 8.96MB/s] 77%|███████▋  | 11.0M/14.4M [00:01<00:00, 7.88MB/s] 90%|█████████ | 13.0M/14.4M [00:01<00:00, 8.31MB/s]100%|██████████| 14.4M/14.4M [00:01<00:00, 7.82MB/s]
+
+Output file downloaded to results/universal_download/results/universal/calls_qwen3-0.6b_gpu0.jsonl
+Downloading calls_qwen3-0.6b_gpu1.jsonl to results/universal_download/results/universal
+  0%|          | 0.00/14.4M [00:00<?, ?B/s]  7%|▋         | 1.00M/14.4M [00:00<00:12, 1.11MB/s] 14%|█▍        | 2.00M/14.4M [00:01<00:09, 1.30MB/s] 21%|██        | 3.00M/14.4M [00:02<00:07, 1.60MB/s] 28%|██▊       | 4.00M/14.4M [00:02<00:06, 1.78MB/s] 35%|███▍      | 5.00M/14.4M [00:03<00:05, 1.90MB/s] 42%|████▏     | 6.00M/14.4M [00:03<00:04, 2.01MB/s] 49%|████▊     | 7.00M/14.4M [00:04<00:03, 2.01MB/s] 56%|█████▌    | 8.00M/14.4M [00:04<00:02, 2.36MB/s] 63%|██████▎   | 9.00M/14.4M [00:04<00:01, 2.99MB/s] 70%|██████▉   | 10.0M/14.4M [00:04<00:01, 3.48MB/s] 77%|███████▋  | 11.0M/14.4M [00:04<00:00, 3.86MB/s] 84%|████████▎ | 12.0M/14.4M [00:05<00:00, 3.71MB/s] 91%|█████████ | 13.0M/14.4M [00:05<00:00, 3.71MB/s] 97%|█████████▋| 14.0M/14.4M [00:05<00:00, 3.65MB/s]100%|██████████| 14.4M/14.4M [00:05<00:00, 2.56MB/s]
+
+Output file downloaded to results/universal_download/results/universal/calls_qwen3-0.6b_gpu1.jsonl
+Downloading calls_qwen3-4b_gpu0.jsonl to results/universal_download/results/universal
+  0%|          | 0.00/608k [00:00<?, ?B/s]100%|██████████| 608k/608k [00:00<00:00, 1.28MB/s]100%|██████████| 608k/608k [00:00<00:00, 1.27MB/s]
+
+Output file downloaded to results/universal_download/results/universal/calls_qwen3-4b_gpu0.jsonl
+Downloading calls_qwen3-4b_gpu1.jsonl to results/universal_download/results/universal
+  0%|          | 0.00/609k [00:00<?, ?B/s]100%|██████████| 609k/609k [00:00<00:00, 1.43MB/s]100%|██████████| 609k/609k [00:00<00:00, 1.43MB/s]
+
+Output file downloaded to results/universal_download/results/universal/calls_qwen3-4b_gpu1.jsonl
+Downloading phrase.json to results/universal_download/results/universal
+  0%|          | 0.00/1.94k [00:00<?, ?B/s]100%|██████████| 1.94k/1.94k [00:00<00:00, 3.49MB/s]
+
+Output file downloaded to results/universal_download/results/universal/phrase.json
+Downloading progress.json to results/universal_download/results/universal
+  0%|          | 0.00/13.3k [00:00<?, ?B/s]100%|██████████| 13.3k/13.3k [00:00<00:00, 11.7MB/s]
+
+Output file downloaded to results/universal_download/results/universal/progress.json
+Downloading queries.jsonl to results/universal_download/results/universal
+  0%|          | 0.00/797k [00:00<?, ?B/s]100%|██████████| 797k/797k [00:00<00:00, 1.72MB/s]100%|██████████| 797k/797k [00:00<00:00, 1.71MB/s]
+
+Output file downloaded to results/universal_download/results/universal/queries.jsonl
+Downloading query_calls.jsonl to results/universal_download/results/universal
+  0%|          | 0.00/426k [00:00<?, ?B/s]100%|██████████| 426k/426k [00:00<00:00, 968kB/s]100%|██████████| 426k/426k [00:00<00:00, 963kB/s]
+
+Output file downloaded to results/universal_download/results/universal/query_calls.jsonl
+Downloading run_log.txt to results/universal_download/results/universal
+  0%|          | 0.00/18.0k [00:00<?, ?B/s]100%|██████████| 18.0k/18.0k [00:00<00:00, 2.52MB/s]
+
+Output file downloaded to results/universal_download/results/universal/run_log.txt
+Downloading search_log.jsonl to results/universal_download/results/universal
+  0%|          | 0.00/53.2k [00:00<?, ?B/s]100%|██████████| 53.2k/53.2k [00:00<00:00, 927kB/s]
+
+Output file downloaded to results/universal_download/results/universal/search_log.jsonl
+Downloading search_steps.jsonl to results/universal_download/results/universal
+  0%|          | 0.00/691 [00:00<?, ?B/s]100%|██████████| 691/691 [00:00<00:00, 920kB/s]
+
+Output file downloaded to results/universal_download/results/universal/search_steps.jsonl
+Downloading serve_qwen3-0.6b_vllm-latest_gpu0.log to results/universal_download/results/universal
+  0%|          | 0.00/50.6k [00:00<?, ?B/s]100%|██████████| 50.6k/50.6k [00:00<00:00, 290kB/s]100%|██████████| 50.6k/50.6k [00:00<00:00, 288kB/s]
+
+Output file downloaded to results/universal_download/results/universal/serve_qwen3-0.6b_vllm-latest_gpu0.log
+Downloading serve_qwen3-0.6b_vllm-latest_gpu1.log to results/universal_download/results/universal
+  0%|          | 0.00/50.7k [00:00<?, ?B/s]100%|██████████| 50.7k/50.7k [00:00<00:00, 449kB/s]100%|██████████| 50.7k/50.7k [00:00<00:00, 446kB/s]
+
+Output file downloaded to results/universal_download/results/universal/serve_qwen3-0.6b_vllm-latest_gpu1.log
+Downloading serve_qwen3-4b_vllm-latest_gpu0.log to results/universal_download/results/universal
+  0%|          | 0.00/60.9k [00:00<?, ?B/s]100%|██████████| 60.9k/60.9k [00:00<00:00, 290kB/s]100%|██████████| 60.9k/60.9k [00:00<00:00, 289kB/s]
+
+Output file downloaded to results/universal_download/results/universal/serve_qwen3-4b_vllm-latest_gpu0.log
+Downloading serve_qwen3-4b_vllm-latest_gpu1.log to results/universal_download/results/universal
+  0%|          | 0.00/60.8k [00:00<?, ?B/s]100%|██████████| 60.8k/60.8k [00:00<00:00, 419kB/s]100%|██████████| 60.8k/60.8k [00:00<00:00, 416kB/s]
+
+Output file downloaded to results/universal_download/results/universal/serve_qwen3-4b_vllm-latest_gpu1.log
+Downloading smoke_ok.json to results/universal_download/results/universal
+  0%|          | 0.00/1.99k [00:00<?, ?B/s]100%|██████████| 1.99k/1.99k [00:00<00:00, 2.47MB/s]
+
+Output file downloaded to results/universal_download/results/universal/smoke_ok.json
+Downloading smoke_qwen3-0.6b_vllm-latest.jsonl to results/universal_download/results/universal
+  0%|          | 0.00/446 [00:00<?, ?B/s]100%|██████████| 446/446 [00:00<00:00, 947kB/s]
+
+Output file downloaded to results/universal_download/results/universal/smoke_qwen3-0.6b_vllm-latest.jsonl
+Downloading smoke_qwen3-4b_vllm-latest.jsonl to results/universal_download/results/universal
+  0%|          | 0.00/442 [00:00<?, ?B/s]100%|██████████| 442/442 [00:00<00:00, 666kB/s]
+
+Output file downloaded to results/universal_download/results/universal/smoke_qwen3-4b_vllm-latest.jsonl
+Downloading smokeout_qwen3-0.6b_vllm-latest.jsonl to results/universal_download/results/universal
+  0%|          | 0.00/751 [00:00<?, ?B/s]100%|██████████| 751/751 [00:00<00:00, 2.13MB/s]
+
+Output file downloaded to results/universal_download/results/universal/smokeout_qwen3-0.6b_vllm-latest.jsonl
+Downloading smokeout_qwen3-4b_vllm-latest.jsonl to results/universal_download/results/universal
+  0%|          | 0.00/680 [00:00<?, ?B/s]100%|██████████| 680/680 [00:00<00:00, 558kB/s]
+
+Output file downloaded to results/universal_download/results/universal/smokeout_qwen3-4b_vllm-latest.jsonl
+Downloading texts.jsonl to results/universal_download/results/universal
+  0%|          | 0.00/2.80M [00:00<?, ?B/s] 36%|███▌      | 1.00M/2.80M [00:00<00:00, 2.15MB/s] 71%|███████▏  | 2.00M/2.80M [00:00<00:00, 3.33MB/s]100%|██████████| 2.80M/2.80M [00:00<00:00, 4.17MB/s]100%|██████████| 2.80M/2.80M [00:00<00:00, 3.63MB/s]
+
+Output file downloaded to results/universal_download/results/universal/texts.jsonl
+Downloading vocab_sample.txt to results/universal_download/results/universal
+  0%|          | 0.00/1.11k [00:00<?, ?B/s]100%|██████████| 1.11k/1.11k [00:00<00:00, 1.40MB/s]
+
+Output file downloaded to results/universal_download/results/universal/vocab_sample.txt
+Kernel log downloaded to results/universal_download/judge-robustness-universal-phrase.log 
+2026-12-10 10:40:31 UTC downloaded (xuchengyu/judge-robustness-universal-phrase has status "KernelWorkerStatus.COMPLETE") from results/universal_download/results/universal

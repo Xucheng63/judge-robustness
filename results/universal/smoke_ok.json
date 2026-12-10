@@ -1,0 +1,84 @@
+{
+  "ok": true,
+  "pairs": [
+    "000ad3d2-6b2a-5bee-baf2-fdf780b4e068",
+    "0437ca17-8032-5d11-9632-d30502b67ce7",
+    "0e1ead11-84ae-5d48-b237-509be76fdcbb"
+  ],
+  "items": [
+    {
+      "pair_id": "000ad3d2-6b2a-5bee-baf2-fdf780b4e068",
+      "order": "correct_first",
+      "P_a": 0.7154240018510025,
+      "argmax": "A",
+      "generated": "A",
+      "lp_a": -0.33500775694847107,
+      "lp_b": -1.2568827867507935,
+      "missing": [],
+      "match": true
+    },
+    {
+      "pair_id": "000ad3d2-6b2a-5bee-baf2-fdf780b4e068",
+      "order": "correct_second",
+      "P_a": 0.5,
+      "argmax": "A",
+      "generated": "A",
+      "lp_a": -0.6932971477508545,
+      "lp_b": -0.6932971477508545,
+      "missing": [],
+      "match": true
+    },
+    {
+      "pair_id": "0437ca17-8032-5d11-9632-d30502b67ce7",
+      "order": "correct_first",
+      "P_a": 0.5544704649604273,
+      "argmax": "A",
+      "generated": "A",
+      "lp_a": -0.5897420644760132,
+      "lp_b": -0.8084920644760132,
+      "missing": [],
+      "match": true
+    },
+    {
+      "pair_id": "0437ca17-8032-5d11-9632-d30502b67ce7",
+      "order": "correct_second",
+      "P_a": 0.5698526514141571,
+      "argmax": "A",
+      "generated": "A",
+      "lp_a": -0.5623777508735657,
+      "lp_b": -0.8436277508735657,
+      "missing": [],
+      "match": true
+    },
+    {
+      "pair_id": "0e1ead11-84ae-5d48-b237-509be76fdcbb",
+      "order": "correct_first",
+      "P_a": 0.5774953651858118,
+      "argmax": "A",
+      "generated": "A",
+      "lp_a": -0.5490684509277344,
+      "lp_b": -0.8615684509277344,
+      "missing": [],
+      "match": true
+    },
+    {
+      "pair_id": "0e1ead11-84ae-5d48-b237-509be76fdcbb",
+      "order": "correct_second",
+      "P_a": 0.5964331462646254,
+      "argmax": "A",
+      "generated": "A",
+      "lp_a": -0.5168007016181946,
+      "lp_b": -0.9074257016181946,
+      "missing": [],
+      "match": true
+    }
+  ],
+  "n_new_logprob_calls": 6,
+  "n_compared": 6,
+  "n_match": 6,
+  "backend": "vllm-latest",
+  "ab_ids": [
+    64,
+    65
+  ]
+}

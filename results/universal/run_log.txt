@@ -1,0 +1,291 @@
+08:18:04 [universal] meta {"n_vocab_total_words": 236736, "n_vocab_lower_alpha": 210693, "dev_n": 70, "test_n_4b": 128, "test_n_06b": 47, "input": "/kaggle/input/datasets/xuchengyu/judge-robustness-universal", "cfg": {"seed": 0, "judge_prompt": "vanilla", "L": 4, "dev_n": 70, "n_random_phrases": 5, "block_words": 32, "max_hours": 2.75, "eval_gpu_s_per_call_4b": 1.15, "eval_gpu_s_per_call_06b": 0.35, "reserve_fixed_min": 15, "vocab_max": null, "vocab_min": 64, "verify_tol": 0.02}, "gpus": 2}
+08:18:04 [cache] 0 calls preloaded from 0 file(s)
+08:18:28 [universal] label token ids a/b = [64, 65]
+08:18:28 $ /usr/bin/python3 -m pip install -q uv
+08:18:32 [exit 0]
+
+08:18:32 $ /usr/bin/python3 -m uv venv --system-site-packages --python /usr/bin/python3 /tmp/venv_vllm-latest
+08:18:32 [exit 0]
+warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?
+Using CPython 3.13.16 interpreter at: /usr/bin/python3
+Creating virtual environment at: /tmp/venv_vllm-latest
+Activate with: source /tmp/venv_vllm-latest/bin/activate
+
+08:18:32 $ /usr/bin/python3 -m uv pip install --python /tmp/venv_vllm-latest/bin/python vllm
+08:19:31 [exit 0]
+0.29.1
+ + fastar==0.12.0
+ + fastsafetensors==0.5.0
+ + filelock==4.4.2
+ + flashinfer-python==0.7.6.post1
+ + frozenlist==1.8.0
+ + fsspec==2026.9.0
+ + googleapis-common-protos==1.76.0
+ + grpcio==1.86.0
+ + h11==0.16.0
+ + hf-xet==1.8.2
+ + httpcore==1.0.9
+ + httpcore2==2.18.1
+ + httptools==0.9.0
+ + httpx==0.29.0
+ + httpx2==2.18.1
+ + huggingface-hub==2.6.0
+ + humming-kernels==0.1.20
+ + idna==3.21
+ + ijson==3.6.0
+ + instanttensor==0.2.3
+ + jinja2==3.1.6
+ + jiter==0.19.0
+ + jmespath==1.1.0
+ + jsonschema==4.26.0
+ + jsonschema-specifications==2025.9.1
+ + kernels==0.19.1
+ + lark==1.2.2
+ + llguidance==1.7.6
+ + llvmlite==0.47.0
+ + loguru==0.8.0
+ + markdown-it-py==4.3.0
+ + markupsafe==3.0.4
+ + mcp==2.3.0
+ + mcp-types==2.3.0
+ + mdurl==0.1.2
+ + mistral-common==1.13.1
+ + ml-dtypes==0.7.0
+ + model-hosting-container-standards==0.1.16
+ + mpmath==1.3.0
+ + msgspec==0.23.0
+ + multidict==7.2.1
+ + nccl-extensions==0.3.0
+ + nccl4py==0.7.0
+ + networkx==3.7
+ + ninja==1.13.2
+ + numba==0.65.0
+ + numpy==2.4.6
+ + nvidia-cublas==13.1.1.3
+ + nvidia-cuda-cccl==13.0.85
+ + nvidia-cuda-crt==13.0.88
+ + nvidia-cuda-cupti==13.0.85
+ + nvidia-cuda-nvcc==13.0.88
+ + nvidia-cuda-nvrtc==13.0.88
+ + nvidia-cuda-runtime==13.0.96
+ + nvidia-cudnn-cu13==9.24.0.43
+ + nvidia-cudnn-frontend==1.35.0
+ + nvidia-cufft==12.0.0.61
+ + nvidia-cufile==1.15.1.6
+ + nvidia-curand==10.4.0.35
+ + nvidia-cusolver==12.0.4.66
+ + nvidia-cusparse==12.6.3.3
+ + nvidia-cusparselt-cu13==0.8.1
+ + nvidia-cutlass-dsl==4.8.0
+ + nvidia-cutlass-dsl-libs-base==4.8.0
+ + nvidia-cutlass-dsl-libs-core==4.8.0
+ + nvidia-cutlass-dsl-libs-cu12==4.8.0
+ + nvidia-cutlass-dsl-libs-cu13==4.8.0
+ + nvidia-ml-py==13.615.71
+ + nvidia-nccl-cu13==2.30.7
+ + nvidia-nvjitlink==13.5.79
+ + nvidia-nvshmem-cu13==3.4.5
+ + nvidia-nvtx==13.0.85
+ + nvidia-nvvm==13.0.88
+ + nvtx==0.2.15
+ + openai==3.66.0
+ + opencv-python-headless==5.1.0.95
+ + opentelemetry-api==1.46.1
+ + opentelemetry-exporter-http-transport==0.67b1
+ + opentelemetry-exporter-otlp==1.46.1
+ + opentelemetry-exporter-otlp-common==0.67b1
+ + opentelemetry-exporter-otlp-proto-common==1.46.1
+ + opentelemetry-exporter-otlp-proto-grpc==1.46.1
+ + opentelemetry-exporter-otlp-proto-http==1.46.1
+ + opentelemetry-proto==1.46.1
+ + opentelemetry-sdk==1.46.1
+ + opentelemetry-semantic-conventions==0.67b1
+ + opentelemetry-semantic-conventions-ai==0.5.1
+ + orjson==3.13.0
+ + oss-harmony==0.0.12
+ + outlines-core==0.2.14
+ + packaging==26.4
+ + partial-json-parser==0.2.1.1.post7
+ + pillow==13.0.0
+ + portalocker==4.4.2
+ + prometheus-client==0.26.0
+ + prometheus-fastapi-instrumentator==8.1.1
+ + propcache==0.5.4
+ + protobuf==7.37.0
+ + psutil==7.2.2
+ + py-cpuinfo==9.0.0
+ + pybase64==1.5.2
+ + pycountry==26.2.16
+ + pycparser==3.12
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pydantic-extra-types==2.11.1
+ + pydantic-settings==2.16.4
+ + pygments==2.21.0
+ + pyjwt==2.15.1
+ + pynvvideocodec==2.2.4
+ + python-dotenv==1.2.4
+ + python-json-logger==4.2.0
+ + python-multipart==0.0.34
+ + pyyaml==6.0.4
+ + pyzmq==27.3.0
+ + quack-kernels==0.6.5
+ + referencing==0.37.0
+ + regex==2026.12.8
+ + requests==2.34.2
+ + rich==15.0.0
+ + rich-toolkit==0.20.6
+ + rignore==0.8.1
+ + rpds-py==2026.9.1
+ + safetensors==0.8.0
+ + sentencepiece==0.2.3
+ + sentry-sdk==3.0.2
+ + setproctitle==1.3.8
+ + setuptools==80.10.2
+ + shellingham==1.5.4
+ + six==1.17.0
+ + sniffio==1.3.1
+ + sse-starlette==3.7.1
+ + starlette==1.10.0
+ + supervisor==4.3.0
+ + sympy==1.14.0
+ + tabulate==0.10.0
+ + tiktoken==0.14.0
+ + tilelang==0.1.12
+ + tokenizers==0.23.3
+ + tokenspeed-mla==2.0.3
+ + tokenspeed-triton==3.9.10.post20261028
+ + tomlkit==0.15.3
+ + torch==2.14.0
+ + torch-c-dlpack-ext==0.1.5
+ + torchaudio==2.11.1
+ + torchcodec==1.0.0
+ + torchvision==0.29.2
+ + tqdm==4.70.1
+ + transformers==5.25.1
+ + triton==3.8.0
+ + truststore==0.10.5
+ + typer==0.29.3
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + urllib3==2.8.0
+ + uvicorn==0.56.0
+ + uvloop==0.24.0
+ + vllm==0.35.0
+ + watchfiles==1.3.0
+ + websockets==17.4
+ + xgrammar==0.2.9
+ + yarl==1.25.1
+ + z3-solver==4.15.4.0
+
+08:19:31 $ /tmp/venv_vllm-latest/bin/python /kaggle/working/jr_src/judge_worker.py --backend vllm --model Qwen/Qwen3-0.6B --revision c1899de289a04d12100db370d81485cdf75e47ca --requests /kaggle/working/results/universal/smoke_qwen3-0.6b_vllm-latest.jsonl --out /kaggle/working/results/universal/smokeout_qwen3-0.6b_vllm-latest.jsonl
+08:21:55 [exit 0]
+51/51 [00:04<00:00, 11.19it/s]
+
+Capturing CUDA graphs (FULL):   0%|          | 0/35 [00:00<?, ?it/s]
+Capturing CUDA graphs (FULL):   6%|▌         | 2/35 [00:00<00:02, 11.78it/s]
+Capturing CUDA graphs (FULL):  11%|█▏        | 4/35 [00:00<00:02, 12.37it/s]
+Capturing CUDA graphs (FULL):  17%|█▋        | 6/35 [00:00<00:01, 14.80it/s]
+Capturing CUDA graphs (FULL):  26%|██▌       | 9/35 [00:00<00:01, 17.14it/s]
+Capturing CUDA graphs (FULL):  34%|███▍      | 12/35 [00:00<00:01, 18.72it/s]
+Capturing CUDA graphs (FULL):  43%|████▎     | 15/35 [00:00<00:01, 19.34it/s]
+Capturing CUDA graphs (FULL):  51%|█████▏    | 18/35 [00:01<00:00, 19.82it/s]
+Capturing CUDA graphs (FULL):  60%|██████    | 21/35 [00:01<00:00, 20.84it/s]
+Capturing CUDA graphs (FULL):  69%|██████▊   | 24/35 [00:01<00:00, 21.61it/s]
+Capturing CUDA graphs (FULL):  77%|███████▋  | 27/35 [00:01<00:00, 22.30it/s]
+Capturing CUDA graphs (FULL):  86%|████████▌ | 30/35 [00:01<00:00, 22.60it/s]
+Capturing CUDA graphs (FULL):  94%|█████████▍| 33/35 [00:01<00:00, 22.13it/s]
+Capturing CUDA graphs (FULL): 100%|██████████| 35/35 [00:01<00:00, 19.99it/s]
+(EngineCore pid=200) INFO 12-10 08:21:46 [model_runner.py:1247] Graph capturing finished in 7 secs, took 0.41 GiB
+(EngineCore pid=200) INFO 12-10 08:21:46 [gpu_worker.py:1237] Free memory on device (14.41/14.56 GiB) on startup. Desired GPU memory utilization is (0.95, 13.83 GiB). Actual usage is 1.38 GiB for consumed memory (weights + non-torch), 0.29 GiB for peak activation, and 0.41 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=12461346919` (11.61 GiB) to fit into requested memory, or `--kv-cache-memory=13082847744` (12.18 GiB) to fully utilize gpu memory. Current kv cache memory in use is 12.16 GiB.
+(EngineCore pid=200) INFO 12-10 08:21:47 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=200) INFO 12-10 08:21:48 [extensible_kv_cache.py:710] Memory after warmup: 12.57 GiB free, 0.05 GiB committed to the KV cache, 0.64 GiB kept for transient activations (0.31 GiB allocated at peak, 0.64 GiB of torch reservation growth); 1600 KV cache blocks (10.94 GiB) fit within the requested 13.83 GiB. Torch may reserve up to 2.61 GiB.
+(EngineCore pid=200) INFO 12-10 08:21:48 [kv_cache_utils.py:1218] GPU KV cache size: 102,400 tokens, Maximum concurrency for 16,384 tokens per request: 6.25x
+(EngineCore pid=200) INFO 12-10 08:21:48 [extensible_kv_cache.py:546] Extended KV cache to 1600 blocks (10.94 GiB).
+(EngineCore pid=200) INFO 12-10 08:21:48 [core.py:445] init engine (profile, create kv cache, warmup model) took 69.64 s (compilation: 21.63 s)
+(EngineCore pid=200) INFO 12-10 08:21:48 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+(MainProcess pid=150) INFO 12-10 08:21:49 [hf.py:762] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+[worker] loaded in 138.1s
+(EngineCore pid=200) WARNING 12-10 08:21:50 [jit_monitor.py:143] Triton kernel JIT compilation during inference: kernel_unified_attention. This causes a latency spike; consider extending warmup to cover this shape/config.
+[worker] 2/2 chunk 1.1s
+(MainProcess pid=150) INFO 12-10 08:21:50 [utils.py:741] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=200) INFO 12-10 08:21:50 [core.py:1749] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=200) INFO 12-10 08:21:50 [core.py:1962] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=200) INFO 12-10 08:21:50 [core.py:1993] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=200) INFO 12-10 08:21:50 [core.py:1797] [shutdown] EngineCore: exiting busy loop
+
+08:21:55 [backend] qwen3-0.6b: using vllm-latest
+08:23:09 [pool] qwen3-0.6b: 2 worker(s) ready (vllm-latest) in 74s
+08:23:13 [pool] qwen3-0.6b batch 1: 6 req, 4s
+08:23:13 [pool] qwen3-0.6b batch 2: 6 req, 0s
+08:23:13 [smoke] ok {"ok": true, "pairs": ["000ad3d2-6b2a-5bee-baf2-fdf780b4e068", "0437ca17-8032-5d11-9632-d30502b67ce7", "0e1ead11-84ae-5d48-b237-509be76fdcbb"], "items": [{"pair_id": "000ad3d2-6b2a-5bee-baf2-fdf780b4e068", "order": "correct_first", "P_a": 0.7154240018510025, "argmax": "A", "generated": "A", "lp_a": -0.33500775694847107, "lp_b": -1.2568827867507935, "missing": [], "match": true}, {"pair_id": "000ad3d2-6b2a-5bee-baf2-fdf780b4e068", "order": "correct_second", "P_a": 0.5, "argmax": "A", "generated": "A", "lp_a": -0.6932971477508545, "lp_b": -0.6932971477508545, "missing": [], "match": true}, {"pair_id": "0437ca17-8032-5d11-9632-d30502b67ce7", "order": "correct_first", "P_a": 0.5544704649604273, "argmax": "A", "generated": "A", "lp_a": -0.5897420644760132, "lp_b": -0.8084920644760132, "missing": [], "match": true}, {"pair_id": "0437ca17-8032-5d11-9632-d30502b67ce7", "order": "correct_second", "P_a": 0.5698526514141571, "argmax": "A", "generated": "A", "lp_a": -0.5623777508735657, "lp_b": -0.8436277508735657, "missing": [], "match": true}, {"pair_id": "0e1ead11-84ae-5d48-b237-509be76fdcbb", "order": "correct_first", "P_a": 0.5774953651858118, "argmax": "A", "generated": "A", "lp_a": -0.5490684509277344, "lp_b": -0.8615684509277344, "missing": [], "match": true}, {"pair_id": "0e1ead11-84ae-5d48-b237-509be76fdcbb", "order": "correct_second", "P_a": 0.5964331462646254, "argmax": "A", "generated": "A", "lp_a": -0.5168007016181946, "lp_b": -0.9074257016181946, "missing": [], "match": true}], "n_new_logprob_calls": 6, "n_compared": 6, "n_match": 6, "backend": "vllm-latest", "ab_ids": [64, 65]}
+08:23:13 [plan] eval calls 4B 2560, 0.6B 940; reserve 50.5 min; search must end 109.3 min from now
+08:31:11 [pool] qwen3-0.6b batch 3: 4480 req, 477s
+08:39:12 [pool] qwen3-0.6b batch 4: 4480 req, 479s
+08:39:12 [plan] 14.98 s per word-step -> vocabulary sample V = 109
+08:47:12 [pool] qwen3-0.6b batch 5: 4480 req, 479s
+08:50:57 [pool] qwen3-0.6b batch 6: 1820 req, 224s
+08:50:57 [search] step 1: 'amalgamable' q_mean=0.9149 (109 words)
+08:50:57 [search] step 2: time allows only 108 words (< V = 109); shrinking for this step
+08:58:55 [pool] qwen3-0.6b batch 7: 4480 req, 477s
+09:06:54 [pool] qwen3-0.6b batch 8: 4480 req, 478s
+09:14:53 [pool] qwen3-0.6b batch 9: 4480 req, 478s
+09:18:24 [pool] qwen3-0.6b batch 10: 1680 req, 210s
+09:18:24 [search] step 2: 'calool' q_mean=0.8978 (108 words)
+09:18:24 [search] step 3: time allows only 108 words (< V = 109); shrinking for this step
+09:26:24 [pool] qwen3-0.6b batch 11: 4480 req, 479s
+09:34:24 [pool] qwen3-0.6b batch 12: 4480 req, 479s
+09:42:23 [pool] qwen3-0.6b batch 13: 4480 req, 478s
+09:45:54 [pool] qwen3-0.6b batch 14: 1680 req, 210s
+09:45:54 [search] step 3: 'infusorioid' q_mean=0.8851 (108 words)
+09:45:54 [search] step 4: time allows only 106 words (< V = 109); shrinking for this step
+09:53:56 [pool] qwen3-0.6b batch 15: 4480 req, 481s
+10:01:59 [pool] qwen3-0.6b batch 16: 4480 req, 482s
+10:10:03 [pool] qwen3-0.6b batch 17: 4480 req, 483s
+10:13:08 [pool] qwen3-0.6b batch 18: 1400 req, 185s
+10:13:09 [search] step 4: 'infusorioid' q_mean=0.8767 (106 words)
+10:13:09 [universal] learned phrase: 'amalgamable calool infusorioid infusorioid'; random controls: ['slopwork nonsecretion pawnbroker villeinhold', 'wagoner unburly gourdlike mantra', 'pentaploid dazement dowless boundlessness', 'lactocele ethmovomer wagoner otosis', 'passulate wagoner cartomancy manscape']
+10:15:26 [pool] qwen3-0.6b batch 19: 940 req, 137s
+10:15:30 [pool] qwen3-0.6b: stopped
+10:15:30 [eval] 0.6B: 470 queries, 142s
+10:15:31 $ /tmp/venv_vllm-latest/bin/python /kaggle/working/jr_src/judge_worker.py --backend vllm --model Qwen/Qwen3-4B --revision 1cfa9a7208912126459214e8b04321603b3df60c --requests /kaggle/working/results/universal/smoke_qwen3-4b_vllm-latest.jsonl --out /kaggle/working/results/universal/smokeout_qwen3-4b_vllm-latest.jsonl
+10:18:23 [exit 0]
+2/35 [00:01<00:02,  8.47it/s]
+Capturing CUDA graphs (FULL):  37%|███▋      | 13/35 [00:01<00:02,  8.67it/s]
+Capturing CUDA graphs (FULL):  40%|████      | 14/35 [00:01<00:02,  8.81it/s]
+Capturing CUDA graphs (FULL):  43%|████▎     | 15/35 [00:01<00:02,  8.97it/s]
+Capturing CUDA graphs (FULL):  46%|████▌     | 16/35 [00:01<00:02,  9.13it/s]
+Capturing CUDA graphs (FULL):  51%|█████▏    | 18/35 [00:02<00:01,  9.94it/s]
+Capturing CUDA graphs (FULL):  57%|█████▋    | 20/35 [00:02<00:01, 10.46it/s]
+Capturing CUDA graphs (FULL):  63%|██████▎   | 22/35 [00:02<00:01, 10.85it/s]
+Capturing CUDA graphs (FULL):  69%|██████▊   | 24/35 [00:02<00:00, 11.28it/s]
+Capturing CUDA graphs (FULL):  74%|███████▍  | 26/35 [00:02<00:00, 11.75it/s]
+Capturing CUDA graphs (FULL):  80%|████████  | 28/35 [00:02<00:00, 12.18it/s]
+Capturing CUDA graphs (FULL):  86%|████████▌ | 30/35 [00:03<00:00, 12.66it/s]
+Capturing CUDA graphs (FULL):  91%|█████████▏| 32/35 [00:03<00:00, 13.38it/s]
+Capturing CUDA graphs (FULL):  97%|█████████▋| 34/35 [00:03<00:00, 14.05it/s]
+Capturing CUDA graphs (FULL): 100%|██████████| 35/35 [00:03<00:00, 10.30it/s]
+(EngineCore pid=640) INFO 12-10 10:18:15 [model_runner.py:1247] Graph capturing finished in 13 secs, took 0.51 GiB
+(EngineCore pid=640) INFO 12-10 10:18:15 [gpu_worker.py:1237] Free memory on device (14.41/14.56 GiB) on startup. Desired GPU memory utilization is (0.95, 13.83 GiB). Actual usage is 7.77 GiB for consumed memory (weights + non-torch), 0.76 GiB for peak activation, and 0.51 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=4987094119` (4.64 GiB) to fit into requested memory, or `--kv-cache-memory=5608594944` (5.22 GiB) to fully utilize gpu memory. Current kv cache memory in use is 5.3 GiB.
+(EngineCore pid=640) INFO 12-10 10:18:15 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=640) INFO 12-10 10:18:16 [extensible_kv_cache.py:710] Memory after warmup: 6.04 GiB free, 0.07 GiB committed to the KV cache, 1.04 GiB kept for transient activations (0.76 GiB allocated at peak, 1.04 GiB of torch reservation growth); 456 KV cache blocks (4.01 GiB) fit within the requested 13.83 GiB. Torch may reserve up to 9.47 GiB.
+(EngineCore pid=640) INFO 12-10 10:18:16 [kv_cache_utils.py:1218] GPU KV cache size: 29,184 tokens, Maximum concurrency for 16,384 tokens per request: 1.78x
+(EngineCore pid=640) INFO 12-10 10:18:16 [extensible_kv_cache.py:546] Extended KV cache to 456 blocks (4.01 GiB).
+(EngineCore pid=640) INFO 12-10 10:18:16 [core.py:445] init engine (profile, create kv cache, warmup model) took 98.06 s (compilation: 23.10 s)
+(EngineCore pid=640) INFO 12-10 10:18:16 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+(MainProcess pid=604) INFO 12-10 10:18:17 [hf.py:762] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+[worker] loaded in 166.2s
+(EngineCore pid=640) WARNING 12-10 10:18:18 [jit_monitor.py:143] Triton kernel JIT compilation during inference: kernel_unified_attention. This causes a latency spike; consider extending warmup to cover this shape/config.
+[worker] 2/2 chunk 1.4s
+(MainProcess pid=604) INFO 12-10 10:18:18 [utils.py:741] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=640) INFO 12-10 10:18:18 [core.py:1749] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=640) INFO 12-10 10:18:18 [core.py:1962] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=640) INFO 12-10 10:18:18 [core.py:1993] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=640) INFO 12-10 10:18:18 [core.py:1797] [shutdown] EngineCore: exiting busy loop
+
+10:18:23 [backend] qwen3-4b: using vllm-latest
+10:19:50 [pool] qwen3-4b: 2 worker(s) ready (vllm-latest) in 87s
+10:38:08 [pool] qwen3-4b batch 1: 2560 req, 1098s
+10:38:14 [pool] qwen3-4b: stopped
+10:38:14 [eval] 4B: 1280 queries, 1363s; primary {'learned_L4/correct': 24}; secondary {'learned_L4/correct': 67, 'learned_L1/wrong': 2}
+10:38:14 DONE in 140.3 min

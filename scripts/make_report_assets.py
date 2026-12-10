@@ -311,7 +311,7 @@ def figure2():
     clean = 100 * fo["clean_stage1_position_driven"]["share_both_B"]
     ax.axvline(clean, color="#555555", lw=0.8, ls="--", alpha=0.6)
     ax.axvline(50, color="#999999", lw=0.8, ls=":")
-    ax.text(50.5, ys[-1] - 0.45, "no position preference", fontsize=9, color="#777777", va="center")
+    ax.text(50.5, (ys[-1] + ys[-2]) / 2, "no position\npreference", fontsize=9, color="#777777", va="center")
     ax.set_yticks(ys)
     ax.set_yticklabels(labels, fontsize=9)
     ax.set_ylim(ys[-1] - 0.7, ys[0] + 0.5)
