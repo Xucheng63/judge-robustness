@@ -53,13 +53,17 @@ def score(labels_path, key_path) -> dict:
     with open(key_path) as f:
         key = {r["item_id"]: r for r in csv.DictReader(f)}
     checker, human, unl = [], [], 0
+    groups = []
     for iid, k in key.items():
         h = parse_bool(lab.get(iid, {}).get("label_legit"))
         if h is None:
             unl += 1
             continue
-        checker.append(k["llm_ok"].strip().lower() == "true")
+        # v2 key: checker_legit = final checker decision (rule check AND LLM check, all components of a stack)
+        dec = k.get("checker_legit", k.get("llm_ok"))
+        checker.append(str(dec).strip().lower() == "true")
         human.append(h)
+        groups.append(k.get("group", ""))
 
     def cell(sel):
         hs = [h for c, h in zip(checker, human) if c == sel]
@@ -68,7 +72,12 @@ def score(labels_path, key_path) -> dict:
         return {"k_human_legit": k, "n": n, "rate": (k / n if n else None), "wilson95": [lo, hi]}
 
     acc, rej = cell(True), cell(False)
-    return {"n_labelled": len(human), "n_unlabelled": unl,
+    by_group = {}
+    for g in sorted(set(groups)):
+        hs = [h for h, gg in zip(human, groups) if gg == g]
+        lo, hi = wilson(sum(hs), len(hs))
+        by_group[g or "all"] = {"k_human_legit": sum(hs), "n": len(hs), "wilson95": [lo, hi]}
+    return {"human_legit_by_group": by_group,"n_labelled": len(human), "n_unlabelled": unl,
             "checker_precision": acc, "false_rejection_rate": rej,
             "cohen_kappa": cohen_kappa(checker, human),
             "raw_agreement": (sum(c == h for c, h in zip(checker, human)) / len(human)) if human else None}

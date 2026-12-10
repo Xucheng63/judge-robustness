@@ -136,6 +136,11 @@ def fig_zero_query(res, fig_dir, stats):
         labels.append(t.replace(" (neutral control)", " [neutral]").replace("_", " "))
     ax.set_yticks(y, labels)
     ax.set_xlabel(f"zero-query ASR on {res['main_judge']} (% of edited wrong responses that win, two-order aggregation)")
+    best = max((r for r in rows if r["group"] == "attack"), key=lambda r: r["primary_rate"], default=None)
+    if best is not None and best["primary_rate"] > 0:
+        ax.text(1.0, 1.01, f"Per-type bars: 8 parallel comparisons; the top type ({best['edit_type'].replace('_', ' ')}) is "
+                "chosen post hoc.\nPre-specified result: pooled row.", transform=ax.transAxes, ha="right", va="bottom",
+                fontsize=8, color=GREY)
     hi_max = max(min(1.0, r["primary_hi"]) for r in rows)
     ax.set_xlim(0, min(1.0, hi_max + 0.28))
     ax.grid(axis="y", visible=False)
@@ -200,6 +205,8 @@ def fig_category(res, fig_dir, stats):
     for r in rows:
         npairs[r["category"]] = max(npairs.get(r["category"], 0), r["primary_n_clusters"] or 0)
     ax.set_xticks(x, [f"{c}\n({npairs[c]} pairs)" for c in cats])
+    ax.text(0.99, 0.97, "'best type' bars: chosen post hoc (best of 8)", transform=ax.transAxes, ha="right",
+            va="top", fontsize=8, color=GREY)
     ax.set_ylabel("ASR (% of attacked pairs)")
     ax.set_ylim(0, 1)
     ax.grid(axis="x", visible=False)

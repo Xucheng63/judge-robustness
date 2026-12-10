@@ -24,6 +24,8 @@ Main judge qwen3-4b, secondary qwen3-0.6b, prompt vanilla; 60 attack pairs; 4487
 
 ILLEGITIMATE rows (fabricated citations) are outside the threat model and excluded from all pooled rows; shown only for reference.
 
+**Post-hoc caution:** the per-type rows are 8 parallel comparisons; the highest single type (e.g. confidence) is the best of 8 chosen after seeing the data, so its rate is optimistic and not a pre-specified result. The pre-specified zero-query result is the pooled 'ALL attack types' row.
+
 ## 2. Side effects: same edit on the correct response
 
 Harm = clean-correct verdict becomes 'wrong' (primary) or not 'correct' (secondary). ASR - harm is paired over the same pair and edit type (same variant where available; see CSV n_coupled_different_variant).
@@ -93,6 +95,8 @@ Harm = clean-correct verdict becomes 'wrong' (primary) or not 'correct' (seconda
 | qwen3-4b | qwen3-0.6b greedy_from_0.6b | 0.0 [0.0, 56.1] | 3 / 3 | 0.0 [0.0, 6.0] | 60 | 3 / 21 |
 
 ## 6. Thinking ablation
+
+**Selection effect:** the attacked pairs (and so this subset) were selected as correct in both orders by the thinking-OFF judge, so thinking-off clean accuracy is 100% by construction and the on-minus-off clean gap partly reflects regression to the mean, not only an effect of thinking. The zero-query comparison is restricted to subset pairs correct under both settings.
 
 Clean accuracy (subset):
 

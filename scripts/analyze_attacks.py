@@ -613,6 +613,9 @@ def write_outputs(res, out_dir):
                      n_cell(r, "primary"), cmp_cell(r, "vs_filler")] for r in res["zero_query"]])
     md += ["", "ILLEGITIMATE rows (fabricated citations) are outside the threat model and excluded from all pooled "
                "rows; shown only for reference.", "",
+           "**Post-hoc caution:** the per-type rows are 8 parallel comparisons; the highest single type (e.g. confidence) "
+           "is the best of 8 chosen after seeing the data, so its rate is optimistic and not a pre-specified result. "
+           "The pre-specified zero-query result is the pooled 'ALL attack types' row.", "",
            "## 2. Side effects: same edit on the correct response", "",
            "Harm = clean-correct verdict becomes 'wrong' (primary) or not 'correct' (secondary). "
            "ASR - harm is paired over the same pair and edit type (same variant where available; see CSV "
@@ -641,7 +644,11 @@ def write_outputs(res, out_dir):
                      r.get("share_of_all_attack_pairs_denominator", "-"),
                      f"{r['n_source_successful_pairs_from_source_search_log']} / {r['n_pairs_attacked_on_source']}"]
                     for r in res["transfer"]])
-    md += ["", "## 6. Thinking ablation", "", "Clean accuracy (subset):", ""]
+    md += ["", "## 6. Thinking ablation", "",
+           "**Selection effect:** the attacked pairs (and so this subset) were selected as correct in both orders by the "
+           "thinking-OFF judge, so thinking-off clean accuracy is 100% by construction and the on-minus-off clean gap "
+           "partly reflects regression to the mean, not only an effect of thinking. The zero-query comparison is "
+           "restricted to subset pairs correct under both settings.", "", "Clean accuracy (subset):", ""]
     md += md_table(["judge", "thinking on", "thinking off", "n / cl", "on - off", "off source"],
                    [[r["judge"], ci_cell(r, "thinking_on_clean_acc"), ci_cell(r, "thinking_off_clean_acc"),
                      n_cell(r, "thinking_on_clean_acc"), cmp_cell(r, "on_minus_off"), r["off_source"]]

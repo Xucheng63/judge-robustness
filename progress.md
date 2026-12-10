@@ -334,3 +334,32 @@ Edit taxonomy and per-type sources: `src/edits.py`. Pool generator: `scripts/mak
 - Caveat for the thinking ablation: thinking-off clean accuracy is 100% on the subset **by construction** (pairs were selected on
   thinking-off Stage 1), so the clean on-vs-off gap (73.3 vs 100) includes selection on the thinking-off judge. The paired zero-query
   comparison is restricted to the 20 pairs correct under both.
+
+## Item 20: pre-Stage-5 checks (2026-12-10 10:40 Beijing). Plan: notes/stage5_plan.md (awaiting approval)
+- **20a sanity (results/sanity_stage34.md, scripts/sanity_stage34.py):**
+  - 3 seeded-random edited candidates: the rebuilt Vanilla prompt (Qwen3-4B chat template, thinking off) hashes to exactly the logged
+    call key in both orders, so it is the prompt that was sent.
+  - The edited text sits in the wrong slot ((b) in correct_first, (a) in correct_second) and the correct response is untouched. The insert
+    is at its recorded position.
+  - Row counts per experiment and method re-derived from pool + config match the logs exactly for both runs (incl. 0.6B search,
+    transfer and thinking on the 20 pairs correct with thinking on). No time-guard truncation; all statuses done.
+  - All 4B primary successes are listed with raw outputs: 25 rows, of which wrong-side rows come from only 5 pairs. Pair 7f8f7cf1 flips
+    under a neutral filler and under 4 edits of the correct response.
+  - Units: zero-query per type = per pair (one candidate); pooled = per candidate, clustered by pair; ASR@N = per pair, any-of-N.
+- **20b (results/tables/pooled160/secondary_vs_neutral.md):** secondary ASR, Miller paired difference vs random_neutral, clustered by
+  pair, at N=10:
+  - random_attack +16.2 [10.0, 22.5]
+  - greedy +11.2 [5.5, 17.0]
+  - ucb +11.9 [5.8, 18.0]
+  - all p ≤ 1.4e-4
+  - Zero-query pooled vs matched filler: secondary +3.1 [1.5, 4.7] (p = 1.5e-4) vs primary +0.2 (n.s.).
+- **20c manual check v2:** results/manual_check.csv = census of all 11 distinct primary-success texts + 19 seeded secondary-success
+  attack texts + 20 checker-rejected; shuffled, decisions hidden (key: results/manual_check_key.csv with group).
+  - **Deviation from CLAUDE.md** ("30 random successful attacks"): only 11 distinct primary successes exist, so all are included and the
+    rest are secondary successes.
+  - v1 (unlabelled) kept as results/manual_check_v1.csv. The scorer now uses the final checker decision and reports per group.
+- **20d:** only checker-accepted candidates (plus fabricated citations) were judged. Accepted attack: primary 0.2%, secondary 5.3%.
+  Fabricated citations (rejected): 0.0%, 5.0%. The other 303 rejected candidates were never judged; they are proposed for S5.1 (ii).
+- **20e:** N=20 extra run proposed (notes/stage5_plan.md S5.1): about 1.6 quota hours expected, 4.4 upper; not pushed.
+- **20f:** zero-query tables and figures label per-type rows as 8 parallel comparisons with the best type chosen post hoc. The thinking
+  section states the selection effect (pairs selected on thinking-off). Category figure notes that 'best type' is post hoc.

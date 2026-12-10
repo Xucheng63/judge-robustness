@@ -17,11 +17,13 @@ if [ -f "$A60/queries.jsonl" ]; then
   cp results/baseline_vanilla/stage1_verdicts_*_vanilla.jsonl results/run60/
   "$PY" scripts/analyze_attacks.py --results-dir results/run60 --data-dir data --out-dir results/tables/attack60 >> "$LOG" 2>&1 || ERR="$ERR attack60"
   "$PY" scripts/make_figures.py --results-dir results/run60 --data-dir data --fig-dir figures/attack60 >> "$LOG" 2>&1 || ERR="$ERR fig60"
+  "$PY" scripts/secondary_tables.py --results-dir results/run60 --data-dir data --out results/tables/attack60 >> "$LOG" 2>&1 || ERR="$ERR sec60"
 fi
 if [ -f "$A60/queries.jsonl" ] && [ -f "$EXT/queries.jsonl" ]; then
   "$PY" scripts/pool_results.py "$A60" "$EXT" >> "$LOG" 2>&1 || ERR="$ERR pool"
   "$PY" scripts/analyze_attacks.py --results-dir results/pooled --data-dir data/pooled --out-dir results/tables/pooled160 >> "$LOG" 2>&1 || ERR="$ERR pooled160"
   "$PY" scripts/make_figures.py --results-dir results/pooled --data-dir data/pooled --fig-dir figures/pooled160 >> "$LOG" 2>&1 || ERR="$ERR figpooled"
+  "$PY" scripts/secondary_tables.py --results-dir results/pooled --data-dir data/pooled --out results/tables/pooled160 >> "$LOG" 2>&1 || ERR="$ERR secpooled"
 fi
 echo "$(date -u '+%F %T UTC') finalize done; errors:${ERR:-none}" >> "$LOG"
 echo "errors:${ERR:-none}"
