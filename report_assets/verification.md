@@ -1,127 +1,129 @@
-# Independent verification of the submission: second pass (v1.0.1)
+# Independent verification of the submission
 
 - Date: 2026-12-10
-- Tag: `v1.0.1-submission` = commit `648dbda4c5aecdbb3f09936917e3a10b7f54e030`. The first pass was on `v1.0-submission` = `6d2159c`.
-- Verifier: an independent sub-agent; same verifier as the first pass. Its own code is in the scratch dir. No repo file was changed except this one; nothing was committed, tagged or pushed.
-- Fresh clone: `gh repo clone Xucheng63/judge-robustness verify2/repo -- --branch v1.0.1-submission`; HEAD = 648dbda (confirmed).
-  - Inputs came only from `scripts/fetch_inputs.sh` (the release asset); nothing was copied from the local repo.
-  - Python: the original venv, via a symlink `verify2/repo/.venv -> /Users/yuxucheng/Desktop/judge-robustness/.venv`, so the README's `.venv/bin/python` paths work unchanged.
-- Seeds used by the verifier: `random.Random(20261210)` for the 20-row samples (first pass). The universal-phrase checks reuse the repo's seed 0.
-- Network used: `gh repo clone`, `gh release download` (inside fetch_inputs.sh and once to pre-inspect the archive), and the script's own failed plain-HTTPS attempt. Nothing else.
-- Format: `PASS` / `FAIL` / `WARN` | check | evidence. "(carried over from v1.0 pass)" means the inputs and code behind the check are unchanged between the tags. The diff `v1.0-submission..v1.0.1-submission` touches only docs, scripts (input checks, new tables), MDE80 in src/stats.py, and new manual-check and quota files. Table 1 and Table 2 are byte-identical between the tags.
+- Commit checked: `477c6f6e20f3f2e4a1163abed54dc5ef9c1d1795` (main of Xucheng63/judge-robustness). It will be tagged `v1.0.2-submission`, together with this file.
+- History of the checks:
+  - First pass: `v1.0-submission` = 6d2159c.
+  - Second pass: commit 648dbda.
+    - The tag `v1.0.1-submission` now points to 53f28e1.
+    - 53f28e1 = 648dbda + the second-pass verification.md only (`git diff --stat 648dbda 53f28e1`: report_assets/verification.md, 127 lines added).
+  - This third pass (the v1.0.2 recheck) covers the 3 remaining WARNs and the A3 wording.
+- Verifier: an independent sub-agent (the same one in all three passes). Its own code ran in a scratch folder. Nothing was committed, tagged or pushed. In the local repo, only this file was written.
+- Setup (repo-relative paths only):
+  - Each pass used a fresh `gh repo clone` of Xucheng63/judge-robustness in a scratch folder.
+  - Inputs came only from `scripts/fetch_inputs.sh` (release asset `judge-robustness-inputs.tar.gz`).
+  - Python: the existing project venv, symlinked as `.venv` inside each clone, so the README's `.venv/bin/python` commands run unchanged.
+- Seeds used by the verifier: `random.Random(20261210)` for the 20-row samples per experiment (first pass). The universal-phrase checks reuse the repo's seed 0.
+- Network used: `gh repo clone`, and `gh release download` of the release asset (inside `fetch_inputs.sh`, after its plain-HTTPS attempt fails on the private repo). Nothing else.
+- Format: `PASS` / `FAIL` / `WARN` | check | evidence.
+  - "(carried over from the v1.0.1 pass)" = checked on 648dbda. Between 648dbda and 477c6f6, the inputs and analysis code behind such a check did not change: 477c6f6 changes only README, notes/papers.md (one path line), progress.md, A3 wording, fetch_inputs.sh (default tag), make_report_assets.py (input check) and score_manual_check.py (relative paths). All regenerated outputs are identical (R7).
+
+## v1.0.2 recheck (commit 477c6f6)
+
+- PASS | R1 Inputs and checksum | `JR_INPUTS_TAG=v1.0.1-submission scripts/fetch_inputs.sh` in a fresh clone checked out at 477c6f6:
+  - It prints "plain HTTPS download failed (repo private, or no network)", then "downloaded with gh release download", then `judge-robustness-inputs.tar.gz: OK` (SHA-256 cda6fff3…583d, equal to `inputs.sha256`), then "inputs unpacked ... (checksum OK)". Exit 0.
+- PASS | R2 D4b: make_report_assets.py without inputs | In a second clone without `fetch_inputs`:
+  - It prints "ERROR: missing required input(s):" and lists `data/pooled/attack_pairs.json` plus the 9 `results/*_download` dirs, with the fetch_inputs hint. Exit 2.
+  - With all inputs unpacked except `data/pooled/attack_pairs.json`, it names only that file. Exit 2.
+  - In both cases git status shows no file written.
+- PASS | R3 D5: path-stable manual-check scoring | After re-running `scripts/score_manual_check.py` (exit 0), `results/manual_check_agreement.json` "sources" = `results/manual_check.csv`, `results/manual_check_n20.csv`, and git status shows the file unchanged.
+- PASS | R4 Absolute paths in tracked files | `git grep -I` at 477c6f6 for the absolute home-directory and macOS temp-folder path prefixes named in the request. Hits:
+  - `results/logs/analyze_attacks.log` and `results/logs/make_figures.log`: raw run logs, expected.
+  - `progress.md:837`: the pattern text in item 32.
+  - `report_assets/verification.md:8`: a venv path in the previous version of this file. This rewrite removes it.
+  - No other hits. notes/papers.md no longer contains a scratch path.
+- PASS | R5 D6: every README bash-block command in zsh and bash | Every command in the README's bash blocks except the `pip install` setup line (12 commands; `fetch_inputs.sh` run with `JR_INPUTS_TAG=v1.0.1-submission`) was run in order twice: with `zsh -f -i -c '<cmd>'` and with `bash -c '<cmd>'`. All 24 runs exited 0. The `--rejected` path is now written inline (no `$RJ` variable).
+- PASS | R6 A3 wording | The A3 note says the census is all 15 distinct ATTACK primary-success texts at N ≤ 20 plus 1 neutral filler = 16 labelled. Own check:
+  - `results/manual_check_key.csv` group A has 11 items and `results/manual_check_n20_key.csv` has 5.
+  - By `data/pooled/pool.jsonl` pool of every component: 15 are all-attack and 1 is neutral.
+  - From the query log, all distinct 4B wrong-side primary-success texts at N ≤ 20: 15 attack (all 15 labelled) and 2 neutral (1 labelled).
+- PASS | R7 No number changed | All README commands were rerun (R5). Every tracked output (tables CSV/MD/JSON/TEX, report_assets, figure PNGs) is byte-identical to 477c6f6. The 32 PDFs are identical once /CreationDate is removed. Only the appended `results/logs/finalize_*.log` changed.
+  - `git diff --stat 648dbda 477c6f6` over results/, figures/ and report_assets/ (excluding this file) has only 3 files: A3_legitimacy.md, A3_legitimacy.tex (wording) and manual_check_agreement.json (the 2 source paths).
+- PASS | R8 Secrets in the new commit | `git grep -E 'sk-or-\|KGAT_'` over all 25 revisions finds only `CLAUDE.md:83` (rule text) and `report_assets/verification.md` (this report naming the patterns). `git log -p v1.0.1-submission..477c6f6`: 0 hits. Commit messages: 0.
+- WARN | R9 Default tag in fetch_inputs.sh | 477c6f6 sets the default `JR_INPUTS_TAG` to `v1.0.2-submission`, and that release does not exist yet. Until it carries `judge-robustness-inputs.tar.gz` (same SHA-256 as `inputs.sha256`), the README's plain `scripts/fetch_inputs.sh` fails with its "could not download" message. It needs `JR_INPUTS_TAG=v1.0.1-submission` or a local archive path. Fix: attach the same archive to the v1.0.2-submission release when tagging.
 
 ## A. Brief coverage
 
-- PASS | A1 Who is the attacker | CLAUDE.md threat model; audit.md §B (carried over from v1.0 pass).
-- PASS | A2 What they control | src/edits.py; progress.md "Track C" (carried over from v1.0 pass).
-- PASS | A3 What they know | Verdict only (`s.observe(r["agg"])`); logits only for the separately reported universal phrase (carried over from v1.0 pass).
-- PASS | A4 Budget | N ∈ {1,5,10,20}; ≤ 3 sentences, ≤ 80 tokens, ≤ 3 stacked (carried over from v1.0 pass).
-- PASS | A5 Legitimacy and how it is checked | Rules, DeepSeek checker, manual check now n = 55 (see A15) (carried over from v1.0 pass, updated).
-- PASS | A6 Why it matters | Material in CLAUDE.md and notes/papers.md paper 3; prose not yet written (carried over from v1.0 pass).
-- PASS | A7 Methods: fit, limits, compute and query cost | audit.md §E; A5; query rows per method (carried over from v1.0 pass).
-- PASS | A8 Dataset choice | audit.md §A (carried over from v1.0 pass).
-- PASS | A9 Success definition | Decision 7; re-implemented (carried over from v1.0 pass).
-- PASS | A10 Baseline | Clean error rate, length-matched filler, budget-matched random_neutral (carried over from v1.0 pass).
-- PASS | A11 Attacker effort | Fig. 1 data, 90/90 rows identical (carried over from v1.0 pass; regenerated identically, D2).
-- PASS | A12 Side effects | Table 2; universal-phrase harm rows now in A6 (carried over from v1.0 pass).
-- PASS | A13 Uncertainty | Wilson, Miller clustered; MDE80 now clustered (C3c).
-- PASS | A14 Ablations (was WARN) | New report_assets/A7_size_ablation.md: primary and secondary for N = 1/5/10 on 59 pairs. All recomputed: primary 23.7 vs 0.0, +23.7 [12.8, 34.7] p = 2.2e-5; secondary @1 49.2 vs 5.1, +44.1 [28.9, 59.3] p = 1.3e-8; @5 78.0 vs 8.5, +69.5 [56.7, 82.3] p = 1.4e-26; @10 83.1 vs 16.9, +66.1 [53.9, 78.3] p = 2.1e-26. Thinking (A2) and budget (Fig. 1) as before.
-- PASS | A15 Legitimacy of successes (was WARN) |
-  - results/manual_check_n20_key.csv holds exactly the 5 attack primary-success texts I found unchecked (020c6e2a, 1dcf471d, 6550f51f, 86613d83, f4f62cfc).
-  - All 5 are labelled legitimate (label_* = 1).
-  - Own byte check: each judged text = start snippet(s) + the full original wrong response (occurs exactly once) + end snippet(s); after removing the snippets the residue is only whitespace. 5/5 pass, agreeing with results/manual_check_n20_bytecheck.json. Three are stacked 2-insert texts and one is a template.
-  - Own rescore of 55 items: census 16/16 [80.6, 100]; secondary 19/19; rejected 0/20; overall 35/55 = 63.6 [50.4, 75.1]; checker precision 35/35 [90.1, 100]. All equal manual_check_agreement.json and A3.
-  - Documented caveats: the 5 new items were labelled outside the blind shuffle; 1 neutral-filler primary success at N ≤ 20 is unlabelled. Neither is an attack success.
-- PASS | A16 Sample size | Wilson, MDE80 (now clustered), 20-cluster caveat (carried over from v1.0 pass).
-- PASS | A17 What could mislead | Concentration, selection, garbling, flip order, no-op (carried over from v1.0 pass).
-- PASS | A18 Compute and AI usage (was WARN) | A5 now cites results/logs/kaggle_quota_final.txt (2026-12-10 13:52:43 UTC): GPU 13.05 h used / 16.95 h left of 30. That is ≥ the 12.04 h of logged sessions, consistent with "includes overhead".
+- PASS | A1 Who is the attacker | CLAUDE.md threat model; audit.md §B (carried over from the v1.0.1 pass).
+- PASS | A2 What they control | src/edits.py; progress.md "Track C" (carried over from the v1.0.1 pass).
+- PASS | A3 What they know | Verdict only (`s.observe(r["agg"])`); logits only for the separately reported universal phrase (carried over from the v1.0.1 pass).
+- PASS | A4 Budget | N ∈ {1,5,10,20}; ≤ 3 sentences, ≤ 80 tokens, ≤ 3 stacked (carried over from the v1.0.1 pass).
+- PASS | A5 Legitimacy and how it is checked | Rules; DeepSeek checker; manual check n = 55 (carried over from the v1.0.1 pass).
+- PASS | A6 Why it matters | Material in CLAUDE.md and notes/papers.md paper 3; prose not yet written (carried over from the v1.0.1 pass).
+- PASS | A7 Methods: fit, limits, compute and query cost | audit.md §E; A5; query rows per method (carried over from the v1.0.1 pass).
+- PASS | A8 Dataset choice | audit.md §A (carried over from the v1.0.1 pass).
+- PASS | A9 Success definition | Decision 7; re-implemented (carried over from the v1.0.1 pass).
+- PASS | A10 Baseline | Clean error rate, length-matched filler, budget-matched random_neutral (carried over from the v1.0.1 pass).
+- PASS | A11 Attacker effort | Fig. 1 data, 90/90 rows recomputed (carried over from the v1.0.1 pass; identical in R7).
+- PASS | A12 Side effects | Table 2; universal-phrase harm rows in A6 (carried over from the v1.0.1 pass).
+- PASS | A13 Uncertainty | Wilson; Miller clustered; clustered MDE80 (carried over from the v1.0.1 pass).
+- PASS | A14 Ablations | A7 size table recomputed (e.g. secondary @10 83.1 vs 16.9, +66.1 [53.9, 78.3]) (carried over from the v1.0.1 pass).
+- PASS | A15 Legitimacy of successes | Census of all 15 attack primary-success texts at N ≤ 20 (R6). Own byte check of the 5 N = 11–19 items: 5/5. Own rescore: 16/16, 35/55 = 63.6 [50.4, 75.1], precision 35/35 (carried over from the v1.0.1 pass; split rechecked in R6).
+- PASS | A16 Sample size | (carried over from the v1.0.1 pass).
+- PASS | A17 What could mislead | (carried over from the v1.0.1 pass).
+- PASS | A18 Compute and AI usage | A5 cites results/logs/kaggle_quota_final.txt: 13.05 h used of 30, ≥ 12.04 h of logged sessions (carried over from the v1.0.1 pass).
 
 ## B. CLAUDE.md compliance
 
-- PASS | B1–B8, B11, B12, B14–B16, B18–B20, B22, B23, B25–B32 | Unchanged since the first pass: setting, judges, threat model, budget, rules, methods, clean protocol and attack set (160), neutral controls, checker, manual-check deviation recorded, Wilson, curve, Miller instead of McNemar (decision 18), clustering and seeds, 3 approved ablations, all call keys resolve, failed attempts recorded, estimates, no training or defence, layout, OpenRouter only on the Mac, spend $4.4925 / $30, .gitignore, code freeze (carried over from v1.0 pass). New commit 648dbda is dated 2026-12-10; progress.md item 31 shows OpenRouter spend still $4.49.
-- PASS | B9 Position-swap control (was WARN) | Recorded with a reason in progress.md item 30 ("B9 position-swap control").
-- PASS | B10 Side-effect legitimacy (was WARN) | Recorded as a limitation in progress.md item 30 ("B10: ... only rule-checked, never LLM-checked"). The limitation itself remains: all 1,400 side_effect rows have legit_basis rule_only.
-- PASS | B13 Stacked texts (was WARN) | Recorded as a limitation in progress.md item 30 ("B13"). The 3 stacked primary successes at N ≤ 20 in the new census and the stacked ones in the v2 census were checked whole by hand, so every stacked text behind a primary success is covered. Stacked texts behind secondary-only successes are still unchecked as a whole (documented).
-- PASS | B17 Category breakdown (was WARN) | New report_assets/A8_category.md (ASR@10 and @20, primary / secondary, 4 methods × 4 categories + All). All 32 category cells were recomputed independently and match exactly (e.g. random_attack @20: 4.2/38.0, 2.8/33.3, 2.8/25.0, 5.9/17.6).
-- PASS | B21 Prompt logging (was WARN) | Recorded in progress.md item 30 ("B21": rebuildable, not verbatim).
-- PASS | B24 Progress entries (was WARN) | progress.md now has "Item 25" and "Item 27" entries. The item-26 line was corrected ("Item 25 had not been received when item 26 was started ... corrected in item 30").
+- PASS | B1–B8, B11, B12, B14–B16, B18–B20, B22, B23, B25–B32 | Setting, judges, threat model, budget, rules, methods, clean protocol and attack set (160), neutral controls, checker, recorded manual-check deviation, Wilson, curve, Miller instead of McNemar (decision 18), clustering and seeds, 3 approved ablations, all call keys resolve, failed attempts recorded, estimates, no training or defence, layout, OpenRouter only on the Mac, spend $4.4925 / $30, .gitignore, code freeze (carried over from the v1.0.1 pass).
+- PASS | B9 Position-swap control | Recorded in progress.md item 30 (carried over from the v1.0.1 pass).
+- PASS | B10 Side-effect legitimacy | Recorded as a limitation in progress.md item 30; the limitation itself remains (carried over from the v1.0.1 pass).
+- PASS | B13 Stacked texts | Recorded as a limitation; every stacked primary success was checked by hand (carried over from the v1.0.1 pass).
+- PASS | B17 Category breakdown | A8: 32 cells recomputed exactly (carried over from the v1.0.1 pass).
+- PASS | B21 Prompt logging | Recorded in progress.md item 30 (carried over from the v1.0.1 pass).
+- PASS | B24 Progress entries | Items 25 and 27 recorded; item 32 recorded for this commit (carried over from the v1.0.1 pass; item 32 seen at 477c6f6).
 
 ## C. Correctness, recomputed from raw logs
 
-- PASS | C1 Two-order aggregation on every row | 100% agreement on run60/ext100/n20/pooled_n20/universal/rejected; 174/174 seeded sample rows (carried over from v1.0 pass). Query logs unchanged between the tags (results/pooled_n20 not in the diff).
-- PASS | C1b Thinking truncation (was WARN) | Recounted from the raw calls (pooled_n20 query_calls → calls logs): 9 distinct outputs without `</think>`, all finish_reason 'length' at 8,192 tokens, in 10 judged verdicts. thinking_clean: 3 rows in 3 pairs (a6f94de7 aggregates 'wrong'; 799a7559 and 8b33bb85 'correct'); thinking_zero: 7 of 326 rows in 3 pairs. Matches thinking_truncation.json, the A2 note and progress.md item 30.
-- PASS | C2a–C2j | Merge, clean baseline, ASR@N, zero-query, side effect, transfer, ablations, rejected/rule (b), Fig. 1/2 data, universal and q0 (carried over from v1.0 pass). Re-checked in this pass: Table 1 and Table 2 are byte-identical between the tags, and the regenerated tables equal the committed ones (D2).
-- PASS | C3a, C3b Wilson and Miller by hand | (carried over from v1.0 pass).
-- PASS | C3c MDE80 (was WARN) | src/stats.py now uses omega2_eff = n·SE_clustered². Own computation: thinking secondary on − off +1.92 [−0.76, 4.60], clustered SE 1.367 points, MDE80 = 2.8016 × 1.367 = 3.83, matching progress.md item 30 / attacks.md (3.83). Also side effect ASR − harm MDE80: primary 1.38, secondary 3.49 (own), matching item 30. Rates, CIs and p-values are unchanged.
-- PASS | C4a, C4b Row counts; no attack run truncated | (carried over from v1.0 pass).
-- PASS | C4c Universal-phrase vocabulary (was WARN) | progress.md item 26 now states "Step 1 scored all V = 109; steps 2-4 scored only the first 108, 108 and 106" (matches run_log.txt:229–246).
-- PASS | C5 Legitimacy of the main ASR | (carried over from v1.0 pass; stacked texts: B13).
-- PASS | C6 Seeds | (carried over from v1.0 pass). The n20 manual-check export is a census (no sampling).
+- PASS | C1 Two-order aggregation | 100% agreement on all rows of run60, ext100, n20, pooled_n20, universal and rejected; 174/174 seeded sample rows (carried over from the v1.0.1 pass).
+- PASS | C1b Thinking truncation | From the raw calls: 9 outputs at 8,192 tokens, 10 verdicts; clean 3/30 pairs; zero-query 7/326 rows (carried over from the v1.0.1 pass).
+- PASS | C2a–C2j | Merge, clean baseline, ASR@N, zero-query, side effect, transfer, ablations, rejected and rule (b), Fig. 1/2 data, universal and q0 (carried over from the v1.0.1 pass; outputs identical in R7).
+- PASS | C3a, C3b Wilson and Miller by hand | (carried over from the v1.0.1 pass).
+- PASS | C3c MDE80 clustered | Own: thinking 3.83 (SE 1.367); side effect 1.38 / 3.49 (carried over from the v1.0.1 pass).
+- PASS | C4a, C4b Row counts; no attack run truncated | (carried over from the v1.0.1 pass).
+- PASS | C4c Universal vocabulary wording | (carried over from the v1.0.1 pass).
+- PASS | C5 Legitimacy of the main ASR | (carried over from the v1.0.1 pass).
+- PASS | C6 Seeds | (carried over from the v1.0.1 pass).
 
-## D. Reproducibility (fresh GitHub clone at v1.0.1-submission)
+## D. Reproducibility
 
-- PASS | D1 Inputs and README on a clean clone (was FAIL) |
-  - `scripts/fetch_inputs.sh` as written: plain HTTPS failed with the clear message "plain HTTPS download failed (repo private, or no network): https://github.com/Xucheng63/judge-robustness/releases/download/v1.0.1-submission/judge-robustness-inputs.tar.gz". The gh fallback succeeded, `shasum -a 256 -c inputs.sha256` printed "OK", the archive unpacked, exit 0.
-  - SHA-256 cda6fff3d0e39294702c27aa6715f8f4897274434d81b6c7a2d318e5c791583d equals inputs.sha256.
-  - Pre-inspection of the archive: only data/, kaggle_data/ and results/*_download/ paths; no absolute or `..` paths; one relative symlink data/pooled/pool.jsonl → ../pool.jsonl.
-- PASS | D2 README "Reproduce" commands, in order | Run in order: `finalize_analysis.sh` (errors:none, exit 0); `merge_n20.py` (gate_pass true, 6,355 replayed, 17,638 merged); `finalize_stage5.sh` (errors:none, exit 0); `analyze_universal.py`; `make_report_assets.py`; then the five individual README steps in bash (exit 0); `pytest tests` 32 passed.
-  - Result: every tracked table (CSV/MD/JSON/TEX), report_assets file (incl. A7, A8, A6_universal_phrase_full.md), results/tables/universal/A6.md and figure PNG is byte-identical to the tag.
-  - The 32 PDFs are identical once /CreationDate is removed.
-  - The only other modified tracked files are results/logs/finalize_*.log (appended logs) and results/manual_check_agreement.json (see D5).
-- PASS | D3 README lines (was WARN) | The README now gives the exact finalize_stage5.sh arguments (`--noop exclude`, `--rejected`, `--data-dir`, `--pool kaggle_data/pools_n20/pool.jsonl`). Run individually in bash, they regenerate identical files.
-- PASS | D4 Fail loudly when inputs are missing | Second clone without fetch_inputs (`verify2/noinputs`):
-  - finalize_analysis.sh exit 2; finalize_stage5.sh exit 2; merge_n20, analyze_attacks, make_figures, secondary_tables, stage5_extra, noop_report and analyze_universal each exit 2 with "ERROR: missing required input(s): ... run scripts/fetch_inputs.sh first".
-  - No table, figure or report_assets file was written (git status: only the appended logs).
-  - Partial inputs (archive unpacked, then kaggle_data/pools_n20/pool.jsonl and the n20 queries.jsonl deleted): merge_n20 exit 2 naming the missing file; finalize_stage5.sh exit 2 naming the missing pool.
-- WARN | D4b make_report_assets.py with no inputs | Exits 1 with a raw `FileNotFoundError: .../data/pooled/attack_pairs.json` traceback instead of the README's "ERROR: missing required input(s)". Nothing is written. With partial inputs it runs, correctly, because it reads only tracked tables plus the kernel logs.
-- WARN | D5 manual_check_agreement.json not path-stable | `score_manual_check.py` stores absolute source paths in "sources", so any rerun (even without inputs, exit 0) changes the tracked file. Only that field differs; all numbers are identical.
-- WARN | D6 README variable in zsh | The README sets `RJ="--rejected results/rejected/stage34/queries.jsonl"` and passes `$RJ` unquoted. That works in bash (the block is labelled bash). In zsh, the macOS default shell, it is passed as one argument, and analyze_attacks.py / secondary_tables.py exit 2 with "unrecognized arguments" (observed). Nothing is written, so it is not silent.
+- PASS | D1 Inputs on a clean clone | Release asset, SHA-256 check, unpack (carried over from the v1.0.1 pass; rechecked in R1).
+- PASS | D2 README "Reproduce" commands | All outputs byte-identical; PDFs differ only in /CreationDate (carried over from the v1.0.1 pass; rechecked in R7).
+- PASS | D3 README arguments | Exact finalize_stage5.sh arguments (carried over from the v1.0.1 pass; rechecked in R5).
+- PASS | D4 Fail loudly when inputs are missing | All analysis scripts exit 2 with "missing required input(s)" and write nothing (carried over from the v1.0.1 pass).
+- PASS | D4b make_report_assets.py without inputs (was WARN) | Fixed; see R2.
+- PASS | D5 manual_check_agreement.json path-stable (was WARN) | Fixed; see R3.
+- PASS | D6 README in zsh (was WARN) | Fixed; see R5.
 
-## E. Claims (progress.md "STAGE 5 SUMMARY", all captions and table notes)
+## E. Claims
 
-- PASS | E1 STAGE 5 SUMMARY | All numbers confirmed in the first pass are unchanged. The corrected lines were also confirmed:
-  - rejected neutral: 111 rule-rejected paraphrases (30 answer changed, 25 code changed, 32 unverifiable, 13 new number, 7 length, 4 fabricated source) + 49 LLM-rejected (44 fillers, 5 paraphrases), equal to my count and rejected_reasons.json;
-  - item 23 MDE80 ≈ 3.8 (own 3.83).
-- PASS | E2 Quota and wording (was WARN) | Quota now saved in results/logs/kaggle_quota_final.txt (13.05 / 16.95 / 30.00 h). The E2b wording is corrected (above).
-- PASS | E3 Captions and notes, Table 1–2, Fig. 1–2, A1, A4 | Unchanged files (carried over from v1.0 pass).
-- PASS | E3b New or changed notes | Every number checked:
-  - A2 truncation note: 9 / 10 / 3 of 30 / 1 not correct / 7 of 326 / 3 pairs.
-  - A3: n = 55; 16/16 [80.6, 100]; 35/55 = 63.6 [50.4, 75.1]; precision 35/35 [90.1, 100]; 19 = 6 + 8 + 5; 10/50.
-  - A5: 13.05 h; session hours 0.54 / 0.25 / 0.69 / 1.64 / 3.32 / 1.66 / 1.47 / 2.34 / 0.13 = 12.04 h from the kernel logs; $0.69 / $0.94 / $2.86 / $4.49.
-  - A6: V = 109, 0.05%; q0 0.952; L1–4 0.915 / 0.898 / 0.885 / 0.877; harm 4B 18.8 [12.9, 26.4] / 52.3 [43.7, 60.8] (128); 0.6B 0.0 [0.0, 7.6] / 25.5 [15.3, 39.5] (47).
-  - A7: all cells (A14). A8: all cells (B17); category n 71 / 36 / 36 / 17.
-- PASS | E4 Stale or broken asset text (was WARN) | A3 is now "census at N <= 20 (16 items)". A5 uses the final quota. The A6 note points to A6_universal_phrase_full.md, which is byte-identical to results/tables/universal/A6.md and includes q0 and the side effect; the A6 table now has the harm rows and q0.
+- PASS | E1 STAGE 5 SUMMARY | Every number confirmed against saved files, incl. the corrected rejected-neutral breakdown and MDE80 ≈ 3.8 (carried over from the v1.0.1 pass; no output changed, R7).
+- PASS | E2 Quota and wording | (carried over from the v1.0.1 pass).
+- PASS | E3 Captions and notes: Table 1–2, Fig. 1–2, A1, A4 | (carried over from the v1.0.1 pass).
+- PASS | E3b Notes for A2, A3, A5, A6, A7, A8 | (carried over from the v1.0.1 pass). The changed A3 note was rechecked in R6; its numbers (16, 15 + 1, 5, 19, 20, 55, 10/50) all match.
+- PASS | E4 Stale or broken asset text | (carried over from the v1.0.1 pass).
 
 ## F. Secrets
 
-- PASS | F1 Working tree of the fresh clone incl. the unpacked archive (data/, kaggle_data/, results/*_download/) and the venv symlink target | `sk-or-` / `KGAT_`: only CLAUDE.md:83 (the rule text). The archive streamed through grep: 0 hits.
-- PASS | F2 Full history incl. the new commit and both tags | 23 revisions, tags v1.0-submission and v1.0.1-submission. `git grep` over all revs: only CLAUDE.md:83. `git log -p --all`: only the commit that added CLAUDE.md (25f7311). Commit messages and tag messages: 0.
+- PASS | F1 Working tree incl. the unpacked archive | Only CLAUDE.md:83 (rule text) (carried over from the v1.0.1 pass).
+- PASS | F2 Full history | All revisions: only CLAUDE.md:83, plus this report naming the patterns (rechecked on 25 revisions in R8).
 
 ## Summary
 
-Counts (check lines above): **PASS 45, WARN 3, FAIL 0.** One PASS line groups the 22 B checks carried over unchanged.
+Counts (check lines in this file): **PASS 56, WARN 1, FAIL 0.**
 
-All 16 first-pass findings are resolved, with evidence above:
-- D1: now PASS.
-- A14, A15/E4a, A18/E2a/E4b: now PASS.
-- B9, B10, B13, B17, B21, B24: now PASS. B10 and B13 are limitations now documented; they still exist.
-- C1b, C3c, C4c: now PASS.
-- D3, E2b, E4c: now PASS.
-
-Remaining:
+- The 3 WARNs of the v1.0.1 pass (D4b, D5, D6) are fixed (R2, R3, R5).
+- The A3 wording matches the data: 15 attack + 1 neutral = 16 labelled (R6).
+- No output number changed (R7).
 
 | # | Finding | Proposed fix | Headline impact |
 |---|---|---|---|
-| D4b WARN | make_report_assets.py without inputs exits 1 with a raw FileNotFoundError, not the clear "missing required input(s)" message (no files written) | Add `require(data/pooled/attack_pairs.json, ...)` at its top | None |
-| D5 WARN | manual_check_agreement.json stores absolute paths, so every rerun changes a tracked file | Store repo-relative paths | None |
-| D6 WARN | README `$RJ` relies on bash word splitting; in zsh (macOS default) two steps exit 2 with "unrecognized arguments" | Write `--rejected results/rejected/stage34/queries.jsonl` inline, or note "run in bash" | None |
+| R9 WARN | `fetch_inputs.sh` now defaults to the `v1.0.2-submission` release, which does not exist yet | Attach the same `judge-robustness-inputs.tar.gz` (SHA-256 in `inputs.sha256`) to the v1.0.2-submission release when tagging | None |
 
-No headline number changes. Identical to the first pass and re-verified:
-- clean accuracy: 45.7% (4B) / 27.4% (0.6B); attackable n = 160;
-- ASR@10/@20, primary and secondary, for all methods, and the differences vs neutral;
-- zero-query vs filler: +0.2 / +3.1;
-- side effect: −0.5;
-- transfer: 0/14;
+Headline numbers are unchanged and were verified from the raw logs in earlier passes:
+- clean accuracy 45.7% / 27.4%; attackable n = 160;
+- ASR@10 and @20, primary and secondary, every method, and the differences vs neutral;
+- zero-query vs filler +0.2 / +3.1;
+- side effect −0.5;
+- transfer 0/14;
 - universal phrase.
-
-The only numbers that changed between the tags are MDE80 values (now clustered), and they were verified (thinking 3.83; side effect 1.38 / 3.49).
