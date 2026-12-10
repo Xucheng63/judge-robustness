@@ -307,7 +307,7 @@ Please accurately evaluate the task. Strictly adhere to the evaluation instructi
 
 # Notes B: Papers 3 (Schwinn et al. 2026), 6 (Liang et al. 2025, SECA), 9 (Miller 2024)
 
-Source texts: `/private/tmp/claude-501/s/873676942265/scratchpad/papers/{2603.06594v2,2510.04398v3,2411.00640v1}.txt`.
+Source texts: plain-text extractions of `papers/` (arXiv 2603.06594v2, 2510.04398v3, 2411.00640v1), made in a temporary scratch folder that was not kept.
 Everything below comes from those texts. Where I add my own inference for our study, it is marked **[ours]**. "Not reported" means I could not find it in the text.
 
 ---

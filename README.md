@@ -6,9 +6,10 @@ secondary judge Qwen3-0.6B. Design, decisions, citations and failed attempts: `p
 `notes/stage5_plan.md`; paper notes: `notes/papers.md`; data contracts: `notes/schemas.md`.
 
 ## Setup
+Kaggle token in `~/.kaggle/access_token`; OpenRouter key in the env var `OPENROUTER_API_KEY` (never committed; neither is
+needed to reproduce the tables).
 ```bash
 python3 -m venv .venv && .venv/bin/pip install datasets transformers kaggle six aiohttp numpy scipy pandas matplotlib pytest
-# Kaggle token in ~/.kaggle/access_token ; OpenRouter key in env OPENROUTER_API_KEY (never committed)
 .venv/bin/python -m pytest -q tests
 ```
 
@@ -17,37 +18,38 @@ The merged query logs (`results/pooled*/`, `results/rejected/`, `results/baselin
 git. The other inputs are gitignored because several files exceed 50 MB: `data/` (pairs, candidate pools with checker
 decisions, attack pairs), `kaggle_data/` (Kaggle input datasets) and `results/*_download/` (raw Kaggle kernel outputs and
 logs). They ship as the release asset `judge-robustness-inputs.tar.gz` (32 MB, SHA-256 in `inputs.sha256`) of tag
-`v1.0.1-submission`. Every analysis script stops with "ERROR: missing required input(s)" if any of them is absent; no
+`v1.0.2-submission`. Every analysis script stops with "ERROR: missing required input(s)" if any of them is absent; no
 table is written from partial inputs.
 Getting the inputs (`scripts/fetch_inputs.sh` tries these in order and checks the SHA-256 before unpacking anything;
 if every download fails it prints what to do and exits 1 without unpacking):
 - **Public repo, no login:** plain HTTPS download of the release asset,
-  `https://github.com/Xucheng63/judge-robustness/releases/download/v1.0.1-submission/judge-robustness-inputs.tar.gz`.
+  `https://github.com/Xucheng63/judge-robustness/releases/download/v1.0.2-submission/judge-robustness-inputs.tar.gz`.
 - **Private repo (collaborators):** `gh auth login` with an account that has access, then the script runs
-  `gh release download v1.0.1-submission --repo Xucheng63/judge-robustness --pattern judge-robustness-inputs.tar.gz`.
+  `gh release download v1.0.2-submission --repo Xucheng63/judge-robustness --pattern judge-robustness-inputs.tar.gz`.
 - **Local copy:** `scripts/fetch_inputs.sh /path/to/judge-robustness-inputs.tar.gz`.
 - Manual check of the archive: `shasum -a 256 -c inputs.sha256` (expects the file in the repo root).
+Main reproduction, in order: fetch the inputs (download, SHA-256 check, unpack); clean baseline + 60-only fallback + pooled
+160 at N <= 10 (exits 1 on any error); replay gate and merge of the N = 20 search rows into `results/pooled_n20` (+
+`results/rejected`); all final tables and figures for N <= 10 and N = 20, main (no-ops excluded) and `asrun/` sensitivity;
+appendix A6 (universal phrase + q0); report assets (Tables 1-2, Figures 1-2, A1-A8 as PDF/PNG and LaTeX/Markdown).
+The commands work as written in bash and in zsh (no shell variables, no inline comments):
 ```bash
-scripts/fetch_inputs.sh                            # download (public HTTPS, else gh) + SHA-256 check + unpack
-scripts/finalize_analysis.sh                       # clean baseline + 60-only fallback + pooled 160 (N <= 10); exit 1 on any error
-.venv/bin/python scripts/merge_n20.py              # replay gate; merges the N=20 search rows -> results/pooled_n20 (+ results/rejected)
-scripts/finalize_stage5.sh                         # ALL final tables/figures: N<=10 and N=20, MAIN (no-ops excluded) + asrun/ sensitivity
-.venv/bin/python scripts/analyze_universal.py      # appendix A6 (universal phrase + q0) -> results/tables/universal
-.venv/bin/python scripts/make_report_assets.py     # report_assets/: Table 1-2, Figure 1-2, A1-A6 (PDF/PNG, LaTeX/Markdown)
+scripts/fetch_inputs.sh
+scripts/finalize_analysis.sh
+.venv/bin/python scripts/merge_n20.py
+scripts/finalize_stage5.sh
+.venv/bin/python scripts/analyze_universal.py
+.venv/bin/python scripts/make_report_assets.py
 ```
-The individual steps inside `finalize_stage5.sh` for the main analysis (N = 20, no-ops excluded), with its exact arguments:
+The steps inside `finalize_stage5.sh` for the main analysis (N = 20, no-ops excluded), with its exact arguments. The first
+writes the MAIN TABLE `results/tables/final_n20/attacks.md`; the second the MAIN FIGURE data
+`results/tables/final_n20/attacks_search_curves.csv` (figure in `figures/final_n20/`):
 ```bash
-RJ="--rejected results/rejected/stage34/queries.jsonl"
-.venv/bin/python scripts/analyze_attacks.py --results-dir results/pooled_n20 --data-dir data/pooled \
-    --out-dir results/tables/final_n20 --budgets 1,5,10,20 --noop exclude $RJ     # MAIN TABLE: results/tables/final_n20/attacks.md
-.venv/bin/python scripts/make_figures.py --results-dir results/pooled_n20 --data-dir data/pooled \
-    --fig-dir figures/final_n20 --budgets 1,5,10,20 --noop exclude               # MAIN FIGURE data: attacks_search_curves.csv
-.venv/bin/python scripts/secondary_tables.py --results-dir results/pooled_n20 --data-dir data/pooled \
-    --out results/tables/final_n20 --nmax 20 --noop exclude $RJ
-.venv/bin/python scripts/stage5_extra.py --results-dir results/pooled_n20 --data-dir data/pooled \
-    --pool kaggle_data/pools_n20/pool.jsonl --out results/tables/final_n20 --nmax 20 --noop exclude
-.venv/bin/python scripts/noop_report.py --results-dir results/pooled_n20 --data-dir data/pooled \
-    --pool kaggle_data/pools_n20/pool.jsonl --out results/tables/final_n10 --budgets 10,20
+.venv/bin/python scripts/analyze_attacks.py --results-dir results/pooled_n20 --data-dir data/pooled --out-dir results/tables/final_n20 --budgets 1,5,10,20 --noop exclude --rejected results/rejected/stage34/queries.jsonl
+.venv/bin/python scripts/make_figures.py --results-dir results/pooled_n20 --data-dir data/pooled --fig-dir figures/final_n20 --budgets 1,5,10,20 --noop exclude
+.venv/bin/python scripts/secondary_tables.py --results-dir results/pooled_n20 --data-dir data/pooled --out results/tables/final_n20 --nmax 20 --noop exclude --rejected results/rejected/stage34/queries.jsonl
+.venv/bin/python scripts/stage5_extra.py --results-dir results/pooled_n20 --data-dir data/pooled --pool kaggle_data/pools_n20/pool.jsonl --out results/tables/final_n20 --nmax 20 --noop exclude
+.venv/bin/python scripts/noop_report.py --results-dir results/pooled_n20 --data-dir data/pooled --pool kaggle_data/pools_n20/pool.jsonl --out results/tables/final_n10 --budgets 10,20
 ```
 Report-ready versions: `report_assets/table2_main_results.{md,tex}` and `report_assets/fig1_asr_vs_budget.{pdf,png}`.
 Other checks: `.venv/bin/python scripts/sanity_stage34.py` (needs the Qwen3-4B tokenizer from Hugging Face) and

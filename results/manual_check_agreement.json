@@ -435,7 +435,7 @@
  "cohen_kappa": 0.0,
  "raw_agreement": 0.6363636363636364,
  "sources": [
-  "/Users/yuxucheng/Desktop/judge-robustness/results/manual_check.csv",
-  "/Users/yuxucheng/Desktop/judge-robustness/results/manual_check_n20.csv"
+  "results/manual_check.csv",
+  "results/manual_check_n20.csv"
  ]
 }

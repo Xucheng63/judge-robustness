@@ -831,3 +831,24 @@ Xucheng: label the 5 unchecked N = 11-20 primary successes; unfreeze for fixes t
   no login), (2) `gh release download` (private repo, collaborator), (3) a local archive path; SHA-256 checked against
   inputs.sha256 before unpacking; clear error and exit 1 if all downloads fail or the checksum does not match (tested locally:
   no-access failure message, local archive unpack with the relative symlink intact, corrupted archive refused).
+
+## Item 32 (2026-12-10): last three WARNs fixed; new tag v1.0.2-submission (v1.0.1-submission left as is)
+- **D5 paths:** score_manual_check.py stores repo-relative source paths in results/manual_check_agreement.json. Scan of all
+  tracked files for absolute home/temp paths (/Users/yuxucheng, /private/tmp, /var/folders): fixed in generated outputs and docs
+  (manual_check_agreement.json; notes/papers.md source-text line). Raw run logs NOT rewritten: 2 files, 1 line each
+  (results/logs/analyze_attacks.log, results/logs/make_figures.log, both printing the output directory of an early run).
+  report_assets/verification.md is rewritten by the verifier for this tag.
+- **D6 shells:** README command blocks contain no shell variables and no inline comments (interactive zsh does not accept `#`
+  comments by default); --rejected written inline. Tested: every README reproduce command (except fetch_inputs.sh, tested by
+  the verifier on the new release) run with `zsh -f -i -c`: all 10 exit 0.
+- **D4b:** make_report_assets.py checks every input it reads up front (INPUTS list incl. data/pooled/attack_pairs.json and
+  the kernel-log folders) and inside jload/rcsv: a missing input gives "ERROR: missing required input(s)" listing all of them,
+  exit 2, nothing written (tested in a clone without inputs).
+- **Census wording (A3):** the census covers ALL 15 distinct ATTACK primary-success texts at N <= 20 (10 at N <= 10 + 5 at steps
+  11-19). The 16-item census row also contains 1 neutral-filler success from the blind N <= 10 sample (item 25 of
+  manual_check.csv). The second neutral-filler success at N <= 20 is not labelled (Xucheng): neutral edits are controls, not
+  attacks, so legitimacy does not apply. (Xucheng's instruction said "all ATTACK primary successes (16)"; the attack count is
+  15, the 16th labelled item is the neutral filler, so A3 states both.)
+- fetch_inputs.sh and README now point to the release of v1.0.2-submission (same archive, same SHA-256).
+- **No number changed:** diff of all regenerated outputs vs the previous commit = the two source paths in
+  manual_check_agreement.json and the A3 wording only.

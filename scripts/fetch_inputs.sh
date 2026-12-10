@@ -8,7 +8,7 @@
 # The archive is checked against inputs.sha256 (committed) before anything is unpacked. No API keys involved.
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"; cd "$ROOT"
-TAG="${JR_INPUTS_TAG:-v1.0.1-submission}"; REPO="${JR_REPO:-Xucheng63/judge-robustness}"
+TAG="${JR_INPUTS_TAG:-v1.0.2-submission}"; REPO="${JR_REPO:-Xucheng63/judge-robustness}"
 F=judge-robustness-inputs.tar.gz
 URL="https://github.com/$REPO/releases/download/$TAG/$F"
 rm -f "$F"

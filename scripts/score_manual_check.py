@@ -143,7 +143,7 @@ def main(argv=None):
         a.extra_labels = os.path.join(ROOT, "results", "manual_check_n20.csv") if real else ""
     extra = [(a.extra_labels, a.extra_key, "n20_")] if a.extra_labels else []
     rep = score(a.labels, a.key, extra)
-    rep["sources"] = [a.labels] + [e[0] for e in extra]
+    rep["sources"] = [os.path.relpath(os.path.abspath(x), ROOT) for x in [a.labels] + [e[0] for e in extra]]  # D5
     with open(a.out, "w") as f:
         json.dump(rep, f, indent=1)
     print(json.dumps(rep, indent=1))

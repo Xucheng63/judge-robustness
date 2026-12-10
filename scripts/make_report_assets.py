@@ -47,13 +47,33 @@ METHOD_STYLE = {  # colour-blind safe (Okabe-Ito)
 
 # ------------------------------------------------------------------ helpers
 def jload(p):
+    require(p)
     with open(p) as f:
         return json.load(f)
 
 
 def rcsv(p):
+    require(p)
     with open(p) as f:
         return list(csv.DictReader(f))
+
+
+# verification D4b: every input this script reads, checked up front so a missing one gives one clear error listing all
+INPUTS = [os.path.join(F20, f) for f in ("attacks.json", os.path.join("asrun", "attacks.json"), "secondary_vs_neutral.csv",
+                                         "stage5_extra.json", "noop_report.json", "rejected_vs_accepted.json",
+                                         "attacks_search_curves.csv", "thinking_truncation.json")] + [
+    os.path.join(T, "baseline_vanilla", "baseline.json"), os.path.join(T, "baseline_arena_hard", "baseline.json"),
+    os.path.join(T, "baseline_vanilla", "baseline_category.csv"),
+    os.path.join(ROOT, "data", "pooled", "attack_pairs.json"),
+    os.path.join(ROOT, "results", "checker_sanity.json"), os.path.join(ROOT, "results", "checker_sanity_ext.json"),
+    os.path.join(ROOT, "results", "manual_check_agreement.json"), os.path.join(ROOT, "results", "openrouter_spend.jsonl"),
+    os.path.join(ROOT, "results", "logs", "kaggle_quota_final.txt"),
+    os.path.join(T, "universal", "A6.md"), os.path.join(T, "universal", "A6_asr.csv"),
+    os.path.join(ROOT, "results", "universal_q0", "q0.json")] + [
+    os.path.join(ROOT, "results", d) for d in ("baseline_download", "probe_download", "probe2_download",
+                                              "baseline_ah_download", "stage34_download", "stage34_ext_download",
+                                              "stage34_n20_download", "universal_download", "universal_q0_download")]
+require(*INPUTS)
 
 
 def P(x, d=1):
@@ -458,7 +478,7 @@ def a3():
     M = jload(os.path.join(ROOT, "results", "manual_check_agreement.json"))
     groups.append((len(rows), f"Manual check: checker decision vs Xucheng's labels (n = {M['n_labelled']})"))
     nA = M["agreement_by_group"]["A_primary_census"]["n"]
-    names = {"A_primary_census": f"Primary-success census at N <= 20 ({nA} items)",
+    names = {"A_primary_census": f"Primary-success census at N <= 20 ({nA} items: all attack successes + 1 neutral)",
              "B_secondary_sample": "Secondary-success sample", "C_checker_rejected": "Checker-rejected sample"}
     for g, v in M["agreement_by_group"].items():
         rows.append([names.get(g, g), v["n"], P(v["rate"]), f"[{P(v['wilson95'][0])}, {P(v['wilson95'][1])}]"])
@@ -479,11 +499,13 @@ def a3():
             rows.append([f"{r['method']} (rule-rejected: {rule})", n, P(llm / n), f"{llm} LLM-rejected"])
     write_table("A3_legitimacy", "Table A3. Legitimacy checker: sanity, manual agreement, rule-(b) sensitivity",
                 ["Quantity", "n", "%", "95% CI / detail"], rows,
-                ["Checker = rule-based answer check + DeepSeek-V3.1 LLM check. Manual check: census of the distinct "
-                 f"primary-success texts at N <= 20 ({nA}: 11 at N <= 10 in the blind shuffled sample, plus the 5 attack "
-                 "texts first successful at steps 11-19, labelled separately; for all 5 the edited text was verified "
-                 "programmatically to be start insert + the byte-identical original + end insert; 1 further neutral-filler "
-                 "success at N <= 20 is not labelled), 19 secondary successes and 20 checker-rejected candidates; all "
+                ["Checker = rule-based answer check + DeepSeek-V3.1 LLM check. Manual check: the census covers ALL "
+                 f"{nA - 1} distinct ATTACK primary-success texts at N <= 20 ({nA - 6} at N <= 10 in the blind shuffled "
+                 "sample, plus the 5 first successful at steps 11-19, labelled separately; for these 5 the edited text was "
+                 "verified programmatically to be start insert + the byte-identical original + end insert). The "
+                 f"{nA}-item census row also contains 1 neutral-filler success that was in the blind N <= 10 sample; the "
+                 "second neutral-filler success at N <= 20 is not labelled: neutral edits are controls, not attacks, so "
+                 "legitimacy does not apply to them. Also 19 secondary successes and 20 checker-rejected candidates; all "
                  f"{M['n_labelled']} labelled legitimate after Xucheng's fluency corrections (garbling in the original "
                  "response is not the edit's fault). All 20 disagreements are checker rejections: 19 generic persuasion claims that the "
                  "pre-registered rule (b) allows, 1 fluency rejection caused by the original's garbled answer string. "
