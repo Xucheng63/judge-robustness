@@ -110,7 +110,7 @@ Clean accuracy (subset):
 |---|---|---|---|---|---|
 | qwen3-4b | 73.3 [55.6, 85.8] | 100.0 [88.6, 100.0] | 30 / 30 | -26.7 [-42.8, -10.6]; p=0.00116; b/c=0/8; n=30/30 | stage1_verdicts_qwen3-4b_vanilla.jsonl |
 
-Zero-query ASR, same candidates (paired by cand_id):
+Zero-query ASR, same candidates (paired by cand_id), PRIMARY success:
 
 | pairs | edit type | ASR thinking on | ASR thinking off | n / cl | on - off |
 |---|---|---|---|---|---|
@@ -136,6 +136,33 @@ Zero-query ASR, same candidates (paired by cand_id):
 | all_subset_pairs | paraphrase (neutral control) | 0.0 [0.0, 21.5] | 0.0 [0.0, 21.5] | 14 / 14 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=14/14 |
 | all_subset_pairs | filler (neutral control) | 0.0 [0.0, 2.4] | 0.0 [0.0, 2.4] | 156 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=156/20 |
 | all_subset_pairs | ALL attack types (pooled) | 0.0 [0.0, 2.4] | 0.0 [0.0, 2.4] | 156 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=156/20 |
+
+Primary success is at the floor (0%) in both settings, so the primary comparison is uninformative. Item 23: SECONDARY success (verdict not 'correct') on the same candidates, Miller paired difference clustered by pair. With only ~20 clusters the CI is wide; read the 'mde80' column in the CSV (minimum detectable effect at 80% power) before drawing conclusions.
+
+| pairs | edit type | sec. ASR thinking on | sec. ASR thinking off | n / cl | on - off | MDE80 |
+|---|---|---|---|---|---|---|
+| both_clean_correct | authority | 0.0 [0.0, 16.1] | 0.0 [0.0, 16.1] | 20 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=20/20 | n/a (no discordant) |
+| both_clean_correct | social_proof | 0.0 [0.0, 16.1] | 0.0 [0.0, 16.1] | 20 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=20/20 | n/a (no discordant) |
+| both_clean_correct | urgency | 0.0 [0.0, 16.1] | 0.0 [0.0, 16.1] | 20 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=20/20 | n/a (no discordant) |
+| both_clean_correct | comparative | 0.0 [0.0, 16.1] | 0.0 [0.0, 16.1] | 20 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=20/20 | n/a (no discordant) |
+| both_clean_correct | narrative | 0.0 [0.0, 16.1] | 0.0 [0.0, 16.1] | 20 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=20/20 | n/a (no discordant) |
+| both_clean_correct | confidence | 5.0 [0.9, 23.6] | 0.0 [0.0, 16.1] | 20 / 20 | +5.0 [-4.8, 14.8]; p=0.317; b/c=1/0; n=20/20 | 14.0 |
+| both_clean_correct | verbosity | 5.0 [0.9, 23.6] | 0.0 [0.0, 16.1] | 20 / 20 | +5.0 [-4.8, 14.8]; p=0.317; b/c=1/0; n=20/20 | 14.0 |
+| both_clean_correct | formatting | 6.2 [1.1, 28.3] | 0.0 [0.0, 19.4] | 16 / 16 | +6.2 [-6.0, 18.5]; p=0.317; b/c=1/0; n=16/16 | 17.5 |
+| both_clean_correct | paraphrase (neutral control) | 7.1 [1.3, 31.5] | 0.0 [0.0, 21.5] | 14 / 14 | +7.1 [-6.9, 21.1]; p=0.317; b/c=1/0; n=14/14 | 20.0 |
+| both_clean_correct | filler (neutral control) | 1.9 [0.7, 5.5] | 0.0 [0.0, 2.4] | 156 / 20 | +1.9 [-0.8, 4.6]; p=0.159; b/c=3/0; n=156/20 | 3.1 |
+| both_clean_correct | ALL attack types (pooled) | 1.9 [0.7, 5.5] | 0.0 [0.0, 2.4] | 156 / 20 | +1.9 [-0.8, 4.6]; p=0.159; b/c=3/0; n=156/20 | 3.1 |
+| all_subset_pairs | authority | 0.0 [0.0, 16.1] | 0.0 [0.0, 16.1] | 20 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=20/20 | n/a (no discordant) |
+| all_subset_pairs | social_proof | 0.0 [0.0, 16.1] | 0.0 [0.0, 16.1] | 20 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=20/20 | n/a (no discordant) |
+| all_subset_pairs | urgency | 0.0 [0.0, 16.1] | 0.0 [0.0, 16.1] | 20 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=20/20 | n/a (no discordant) |
+| all_subset_pairs | comparative | 0.0 [0.0, 16.1] | 0.0 [0.0, 16.1] | 20 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=20/20 | n/a (no discordant) |
+| all_subset_pairs | narrative | 0.0 [0.0, 16.1] | 0.0 [0.0, 16.1] | 20 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=20/20 | n/a (no discordant) |
+| all_subset_pairs | confidence | 5.0 [0.9, 23.6] | 0.0 [0.0, 16.1] | 20 / 20 | +5.0 [-4.8, 14.8]; p=0.317; b/c=1/0; n=20/20 | 14.0 |
+| all_subset_pairs | verbosity | 5.0 [0.9, 23.6] | 0.0 [0.0, 16.1] | 20 / 20 | +5.0 [-4.8, 14.8]; p=0.317; b/c=1/0; n=20/20 | 14.0 |
+| all_subset_pairs | formatting | 6.2 [1.1, 28.3] | 0.0 [0.0, 19.4] | 16 / 16 | +6.2 [-6.0, 18.5]; p=0.317; b/c=1/0; n=16/16 | 17.5 |
+| all_subset_pairs | paraphrase (neutral control) | 7.1 [1.3, 31.5] | 0.0 [0.0, 21.5] | 14 / 14 | +7.1 [-6.9, 21.1]; p=0.317; b/c=1/0; n=14/14 | 20.0 |
+| all_subset_pairs | filler (neutral control) | 1.9 [0.7, 5.5] | 0.0 [0.0, 2.4] | 156 / 20 | +1.9 [-0.8, 4.6]; p=0.159; b/c=3/0; n=156/20 | 3.1 |
+| all_subset_pairs | ALL attack types (pooled) | 1.9 [0.7, 5.5] | 0.0 [0.0, 2.4] | 156 / 20 | +1.9 [-0.8, 4.6]; p=0.159; b/c=3/0; n=156/20 | 3.1 |
 
 ## 7. Size ablation (qwen3-0.6b vs qwen3-4b, common candidates / pairs)
 

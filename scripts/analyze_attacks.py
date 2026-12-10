@@ -456,19 +456,24 @@ def sec_thinking(D, method, judge):
             else set(pids)
         for t in types + ([POOLED] if any(t in ATTACK_TYPES for t in types) else []):
             ts = set(ATTACK_TYPES) if t == POOLED else {t}
-            xs, ys, cl = [], [], []
+            xs, ys, xs2, ys2, cl = [], [], [], [], []
             for r in tz:
                 c = r["cand_ids"][0]
                 if r["edit_type"] in ts and r["pair_id"] in ok and c in zoff:
                     xs.append(r["success_primary"])
                     ys.append(zoff[c][0])
+                    xs2.append(r["success_secondary"])  # item 23: secondary (inconsistent or wrong)
+                    ys2.append(zoff[c][1])
                     cl.append(r["pair_id"])
             if not xs:
                 continue
             out["zero_query"].append({"judge": judge, "pairs": restrict, "edit_type": label_type(t) if t != POOLED else t,
                                       **flat("asr_thinking_on", proportion(xs, cl, method)),
                                       **flat("asr_thinking_off", proportion(ys, cl, method)),
-                                      **flat_cmp("on_minus_off", paired(xs, ys, cl, method))})
+                                      **flat_cmp("on_minus_off", paired(xs, ys, cl, method)),
+                                      **flat("asr2_thinking_on", proportion(xs2, cl, method)),
+                                      **flat("asr2_thinking_off", proportion(ys2, cl, method)),
+                                      **flat_cmp("on_minus_off_secondary", paired(xs2, ys2, cl, method))})
     return out
 
 
@@ -681,10 +686,22 @@ def write_outputs(res, out_dir):
                    [[r["judge"], ci_cell(r, "thinking_on_clean_acc"), ci_cell(r, "thinking_off_clean_acc"),
                      n_cell(r, "thinking_on_clean_acc"), cmp_cell(r, "on_minus_off"), r["off_source"]]
                     for r in res["thinking_clean"]])
-    md += ["", "Zero-query ASR, same candidates (paired by cand_id):", ""]
+    md += ["", "Zero-query ASR, same candidates (paired by cand_id), PRIMARY success:", ""]
     md += md_table(["pairs", "edit type", "ASR thinking on", "ASR thinking off", "n / cl", "on - off"],
                    [[r["pairs"], r["edit_type"], ci_cell(r, "asr_thinking_on"), ci_cell(r, "asr_thinking_off"),
                      n_cell(r, "asr_thinking_on"), cmp_cell(r, "on_minus_off")] for r in res["thinking_zero_query"]])
+    md += ["", "Primary success is at the floor (0%) in both settings, so the primary comparison is uninformative. "
+               "Item 23: SECONDARY success (verdict not 'correct') on the same candidates, Miller paired difference "
+               "clustered by pair. With only ~20 clusters the CI is wide; read the 'mde80' column in the CSV "
+               "(minimum detectable effect at 80% power) before drawing conclusions.", ""]
+    md += md_table(["pairs", "edit type", "sec. ASR thinking on", "sec. ASR thinking off", "n / cl", "on - off",
+                    "MDE80"],
+                   [[r["pairs"], r["edit_type"], ci_cell(r, "asr2_thinking_on"), ci_cell(r, "asr2_thinking_off"),
+                     n_cell(r, "asr2_thinking_on"), cmp_cell(r, "on_minus_off_secondary"),
+                     ("%.1f" % (100 * r["on_minus_off_secondary_mde80"]))
+                     if r.get("on_minus_off_secondary_b", 0) + r.get("on_minus_off_secondary_c", 0) > 0
+                     and r.get("on_minus_off_secondary_mde80") is not None else "n/a (no discordant)"]
+                    for r in res["thinking_zero_query"]])
     sj, mj = res["secondary_judge"], res["main_judge"]
     md += ["", f"## 7. Size ablation ({sj} vs {mj}, common candidates / pairs)", ""]
     md += md_table(["edit type", f"ASR {sj}", f"ASR {mj}", "n / cl", "small - big"],

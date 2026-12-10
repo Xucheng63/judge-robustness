@@ -499,7 +499,10 @@ Judge: Qwen3-4B, Vanilla prompt, vLLM, greedy, thinking off; 160 attacked pairs 
 **Ablations (approved):**
 - Thinking on/off (30-pair subset):
   - clean accuracy 73.3% vs 100% (selection effect: pairs selected on thinking-off);
-  - zero-query primary ASR 0% in both settings on the 20 pairs correct under both.
+  - zero-query primary ASR 0% in both settings on the 20 pairs correct under both (floor effect: uninformative).
+  - item 23, zero-query SECONDARY ASR, same candidates, 20 pairs (pooled attack types, 156 queries / 20 clusters):
+    on 1.9% [0.7, 5.5] vs off 0.0% [0.0, 2.4]; on − off +1.9 [−0.8, 4.6], p = 0.16 (Miller, clustered by pair). Too small to
+    conclude: 3 discordant queries (3 on-only, 0 off-only); MDE80 ≈ 3.1 points.
 - Size 0.6B vs 4B (59 pairs correct for both): greedy primary @10 23.7% vs 0.0% (+23.7 [12.8, 34.7], p = 2e-5). Clean accuracy 27.4% vs
   45.7%.
 - Budget N: curves above (N = 1–20).
@@ -518,3 +521,35 @@ Judge: Qwen3-4B, Vanilla prompt, vLLM, greedy, thinking off; 160 attacked pairs 
 - Reproduce: README.md (scripts/finalize_stage5.sh).
 - Still open: Xucheng's manual labels for results/manual_check.csv → scripts/score_manual_check.py (checker agreement).
 - OpenRouter cumulative spend: $4.49 (no new calls in Stage 5).
+
+## Item 23 (2026-12-10): thinking ablation on SECONDARY success
+- Why: primary success is 0% with thinking on and off (floor effect), so it cannot tell the two apart. Xucheng asked to compare
+  secondary success (verdict not 'correct') on the same zero-query candidates.
+- Design:
+  - 20 pairs correct in both orders under both thinking settings;
+  - paired by cand_id (same edit text judged with thinking on and off);
+  - Miller paired difference, SE clustered by pair, 95% CI (paper 9; decision 18).
+  - Wilson intervals for each rate (decision 18).
+  - No GPU, no API calls; computed from the saved logs (results/pooled_n20).
+- Code: scripts/analyze_attacks.py sec_thinking() adds asr2_thinking_on/off and on_minus_off_secondary; attacks.md §6 gains a
+  secondary table with MDE80. Regenerated all final tables (final_n10, final_n20, main and asrun) with finalize_stage5.sh.
+- Result (no-ops excluded = main; results/tables/final_n20/attacks.md §6):
+
+  | edit type | n / clusters | sec. on | sec. off | on − off [95% CI], p |
+  |---|---|---|---|---|
+  | ALL attack types (pooled) | 156 / 20 | 1.9% [0.7, 5.5] | 0.0% [0.0, 2.4] | +1.9 [−0.8, 4.6], p = 0.16 |
+  | filler (neutral) | 156 / 20 | 1.9% [0.7, 5.5] | 0.0% [0.0, 2.4] | +1.9 [−0.8, 4.6], p = 0.16 |
+  | confidence / verbosity | 20 / 20 | 5.0% each | 0.0% | +5.0 [−4.8, 14.8], p = 0.32 |
+  | formatting | 16 / 16 | 6.2% | 0.0% | +6.2 [−6.0, 18.5], p = 0.32 |
+  | paraphrase (neutral) | 9 / 9 | 11.1% | 0.0% | +11.1 [−10.7, 32.9], p = 0.32 |
+  | authority, social proof, urgency, comparative, narrative | 20 / 20 each | 0% | 0% | 0 discordant |
+
+- Reading:
+  - The sample is too small to conclude anything. There are only 20 clusters, 3 discordant queries in the pooled row, and the CI
+    includes 0.
+  - The pooled attack row and the filler control are identical (3/156 each, from different queries), so there is no sign that
+    thinking makes the judge more or less sensitive to persuasion edits specifically. Any small on/off gap affects neutral filler
+    just as much.
+  - Thinking-off secondary ASR on these 20 pairs is 0/156. These pairs are the easiest ones (correct under both settings), which is
+    another selection effect.
+- The as-run sensitivity analysis is the same except for paraphrase: n = 14, 7.1% vs 0%.
