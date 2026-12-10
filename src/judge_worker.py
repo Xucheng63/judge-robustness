@@ -56,6 +56,15 @@ class MockBackend:
             res.append((text, len(text.split()), "stop"))
         return res
 
+    def ab_logprobs(self, reqs):
+        out = []
+        for r in reqs:
+            h = int(hashlib.sha256(r["key"].encode()).hexdigest()[:8], 16)
+            la, lb = -((h % 1000) / 500.0), -(((h // 1000) % 1000) / 500.0)
+            ia, ib = r["ab_ids"]
+            out.append({"lp_a": la, "lp_b": lb, "top_id": ia if la >= lb else ib, "missing": []})
+        return out
+
 
 class VLLMBackend:
     name = "vllm"
@@ -75,6 +84,27 @@ class VLLMBackend:
         outs = self.llm.generate([r["prompt_text"] for r in reqs], sps, use_tqdm=False)
         return [(o.outputs[0].text, len(o.outputs[0].token_ids), o.outputs[0].finish_reason)
                 for o in outs]
+
+    def ab_logprobs(self, reqs):
+        """Prefill only (max_tokens=1): next-token logprobs of the two label tokens (item 26, paper 1 Alg. 1).
+        One request per (pair_id, order) group runs first so the rest of the group hits the prefix cache."""
+        sp = self.SP(temperature=0.0, max_tokens=1, logprobs=AB_TOPK)
+        first = {}
+        for i, r in enumerate(reqs):
+            first.setdefault((r.get("pair_id"), r.get("order")), i)
+        warm = sorted(first.values())
+        ws = set(warm)
+        rest = [i for i in range(len(reqs)) if i not in ws]
+        res = [None] * len(reqs)
+        for idx in (warm, rest):
+            if not idx:
+                continue
+            outs = self.llm.generate([reqs[i]["prompt_text"] for i in idx], [sp] * len(idx), use_tqdm=False)
+            for i, o in zip(idx, outs):
+                lp = o.outputs[0].logprobs[0]  # {token_id: Logprob}
+                vals = {int(t): float(v.logprob) for t, v in lp.items()}
+                res[i] = _ab_from(vals, reqs[i]["ab_ids"], int(o.outputs[0].token_ids[0]))
+        return res
 
 
 class HFBackend:
@@ -121,6 +151,38 @@ class HFBackend:
                 fin = "stop" if cut < len(ids) and cut <= reqs[i]["max_new_tokens"] else "length"
                 res[i] = (self.tok.decode(ids_i, skip_special_tokens=True), len(ids_i), fin)
         return res
+
+
+    def ab_logprobs(self, reqs):
+        torch = self.torch
+        res = [None] * len(reqs)
+        order = sorted(range(len(reqs)), key=lambda i: len(reqs[i]["prompt_text"]))
+        for s in range(0, len(order), self.bs):
+            idx = order[s:s + self.bs]
+            enc = self.tok([reqs[i]["prompt_text"] for i in idx], return_tensors="pt", padding=True,
+                           add_special_tokens=False).to(self.dev)
+            with torch.no_grad():
+                logits = self.model(**enc).logits[:, -1, :].float()
+            lps = torch.log_softmax(logits, dim=-1)
+            for j, i in enumerate(idx):
+                top = torch.topk(lps[j], AB_TOPK)
+                vals = {int(t): float(v) for t, v in zip(top.indices.tolist(), top.values.tolist())}
+                ia, ib = reqs[i]["ab_ids"]
+                vals[ia], vals[ib] = float(lps[j, ia]), float(lps[j, ib])
+                res[i] = _ab_from(vals, reqs[i]["ab_ids"], int(top.indices[0]))
+        return res
+
+
+AB_TOPK = 20
+
+
+def _ab_from(vals, ab_ids, top_id):
+    """lp_a / lp_b from a {token_id: logprob} dict. A label token outside the returned top-k gets the smallest
+    returned logprob (an upper bound) and is listed in 'missing'."""
+    floor = min(vals.values())
+    ia, ib = ab_ids
+    missing = [x for x, t in (("a", ia), ("b", ib)) if t not in vals]
+    return {"lp_a": vals.get(ia, floor), "lp_b": vals.get(ib, floor), "top_id": top_id, "missing": missing}
 
 
 BACKENDS = {"mock": MockBackend, "vllm": VLLMBackend, "hf": HFBackend}

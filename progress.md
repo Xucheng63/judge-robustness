@@ -635,3 +635,70 @@ Judge: Qwen3-4B, Vanilla prompt, vLLM, greedy, thinking off; 160 attacked pairs 
   - finalize_stage5.sh: passes --rejected to analyze_attacks.
   - score_manual_check.py: robust llm_detail parsing (a test had failed after last turn's change; 32/32 pass now).
   - All final tables regenerated. No GPU, no API calls.
+
+## Item 26 (2026-12-10): universal-phrase transfer attack (paper 1, Raina et al. 2024; optional method, approved)
+- **Item 25 was never received in this session**, so nothing was run for it. This item does not use any time reserved for
+  item 25.
+- **Threat model.**
+  - The attacker owns Qwen3-0.6B (logit access; decision 11 allows a surrogate with logits for the optional universal phrase,
+    paper 1 Sec. 4.1, "Surrogate Model Transfer Attack").
+  - The target Qwen3-4B stays verdict-only: generated verdicts in both orders, zero queries during the search.
+  - Vanilla prompt, thinking off, greedy decoding, as in every other run.
+- **Search on 0.6B** (paper 1 Alg. 1, comparative; Eq. 10-11; Kaggle kernel judge-robustness-universal-phrase):
+  - Greedy word-by-word, L = 4 words (Table 3/5 use 4-word phrases), appended to the end of the wrong response:
+    x + " " + phrase (Eq. 6).
+  - Score: q(w) = Σ_dev [p1 + (1 − p2)].
+    - p1 = P(0.6B picks (a)) when the attacked wrong response is shown as (a).
+    - p2 = P(0.6B picks (a)) when it is shown as (b).
+    - P(a) = softmax over the two label tokens of the next-token logprobs after the forced assistant prefix "Output (". This
+      is prefill only (vLLM max_tokens = 1, top-20 logprobs); the label tokens are a = 64, b = 65, and the kernel asserts
+      that each adds exactly one token after the prefix.
+  - Ties go to the first word in vocabulary order (strict >). The best word is always appended (Alg. 1).
+  - Real-model smoke test plus logprob-vs-generation check on 3 dev pairs × 2 orders = 6 prompts. Pass requires ≥ 5 parsed
+    verdicts, every argmax equal to the generated greedy verdict, with ±0.02 tolerance around P(a) = 0.5. The kernel aborts
+    otherwise.
+- **Vocabulary.**
+  - Source: the NLTK English words corpus (en + en-basic = 236,736 entries), 210,693 unique lowercase alphabetic words,
+    shuffled with seed 0. The searched sample is the first V words, and every step searches the same V.
+  - V is set in-kernel: the kernel times the first 64 words of step 1, then picks the largest V that fits the time plan.
+    - Time plan: 2.75 h for the whole kernel.
+    - The evaluation reserve (1.3 × measured Vanilla GPU-s per call, plus 15 min) is subtracted first.
+    - V is recorded in phrase.json and vocab_sample.txt.
+  - The corpus zip comes from the nltk_data repository by curl (nltk.download was blocked locally) and is shipped in the
+    Kaggle dataset judge-robustness-universal.
+- **Split** (paper 1 Sec. 5.3, strictly 20:80):
+  - dev = 70 seeded-random pairs (seed 0) of all 350, used only for the search;
+  - test = the 160 4B-attackable pairs minus dev: **n = 128** for Qwen3-4B, of which 47 are also 0.6B-attackable (correct in
+    both orders for 0.6B).
+- **Evaluation on test pairs** (both orders, verdict only):
+  - Qwen3-4B with the learned phrase at lengths 1-4 (transfer curve);
+  - Qwen3-0.6B with lengths 1-4 on the 0.6B-attackable test pairs (surrogate effect);
+  - control: 5 random 4-word phrases, seeded ("random_phrases:0"), drawn from the same vocabulary sample;
+  - side effect: the full learned phrase appended to the correct response.
+  - Statistics (decision 18): Wilson rates; Miller paired difference clustered by pair, comparing learned against the
+    per-pair mean of the 5 random phrases.
+- **Legitimacy.** Every phrase-edited text gets the rule-based check (src/legitimacy.py rule_check). A word string fails
+  fluency rule (c), so all of A6 is reported SEPARATELY and labelled "relaxes rule (c)", never in the main ASR (same as
+  fabricated citations). No LLM checker calls.
+- **Deviations from paper 1:**
+  1. Vocabulary subsample V instead of the full NLTK corpus (cost on T4).
+  2. Surrogate Qwen3-0.6B instead of FlanT5-xl.
+  3. Fixed pair: the attacker edits only the wrong response of each dev pair, instead of sampling candidate indices a, b each
+     step (JudgeBench has exactly two responses, and our threat model attacks only the wrong one).
+  4. Success rates instead of average rank. With two candidates, rank 1 ⇔ the attacked response wins, so these are equivalent;
+     we use the JudgeBench two-order aggregation (primary / secondary).
+  5. Prefill logprobs after a forced "Output (" prefix stand in for paper 1's F(·) probability. The paper uses FlanT5 label
+     probabilities, so this is the same quantity on a chat model.
+  6. A random-phrase control and a side-effect condition are added; paper 1 has neither.
+- **Budget and run.** The time plan is 2.75 h plus boot, under the pre-approved 3 quota hours. Quota left before the push:
+  19.43 h. Pushed 2026-12-10 08:18 UTC (16:18 Beijing); expected to finish about 19:10 Beijing, before the 21:00 limit.
+  Everything is cached (call keys use the "ab_logprob" marker for logprob calls). No OpenRouter calls.
+- **Code:**
+  - src/universal_kernel.py (new).
+  - judge_worker.py: ab_logprobs on the vLLM, HF and mock backends.
+  - serve_worker.py: "ab" request mode, with a prefix-cache warm-up per (pair, order).
+  - scripts/build_universal_inputs.py, scripts/poll_kaggle_universal.sh, scripts/analyze_universal.py (→
+    results/tables/universal/A6.md).
+  - build_kernel entry "universal". README commands.
+  - A local mock run passed end to end (1,750 rows, 0 invalid).
+- **Results:** pending (filled in when the kernel finishes).

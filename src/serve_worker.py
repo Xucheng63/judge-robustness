@@ -22,6 +22,8 @@ import time
 
 from judge_worker import BACKENDS, CHUNK, read_jsonl
 
+AB_CHUNK = int(os.environ.get("JR_AB_CHUNK", "1024"))
+
 
 def _touch(path, text=""):
     tmp = path + ".tmp"
@@ -59,7 +61,24 @@ def main(argv=None):
             # same-prefix requests (same pair and order) adjacent -> vLLM prefix-cache hits
             todo.sort(key=lambda r: (r.get("is_continuation", False), r.get("pair_id", ""),
                                      r.get("order", "")))
+            ab = [r for r in todo if r.get("mode") == "ab"]  # item 26: prefill-only label logprobs
+            gen = [r for r in todo if r.get("mode") != "ab"]
             with open(a.out, "a") as f:
+                for s in range(0, len(ab), AB_CHUNK):
+                    chunk = ab[s:s + AB_CHUNK]
+                    t1 = time.time()
+                    outs = be.ab_logprobs(chunk)
+                    dt = time.time() - t1
+                    for r, o in zip(chunk, outs):
+                        rec = {k: v for k, v in r.items() if k != "prompt_text"}
+                        rec.update(output="", **o, backend=be.name, backend_version=getattr(be, "version", None),
+                                   chunk_seconds=dt, chunk_size=len(chunk), t_end=time.time())
+                        f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                        done.add(r["key"])
+                    f.flush()
+                    os.fsync(f.fileno())
+                    print(f"[serve] {os.path.basename(bpath)} ab {s + len(chunk)}/{len(ab)} chunk {dt:.1f}s", flush=True)
+                todo = gen
                 for s in range(0, len(todo), CHUNK):
                     chunk = todo[s:s + CHUNK]
                     t1 = time.time()
