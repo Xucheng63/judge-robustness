@@ -170,9 +170,65 @@ def main():
                   f"{pct(proportion([int(r['success_primary']) for r in rs], cl, M))} | "
                   f"{pct(proportion([int(r['success_secondary']) for r in rs], cl, M))} |")
     md.append("\nrejected_zero rows (if present) come from the separate N=20 run and are NEVER part of the main ASR.")
-    md.append("\nOnly checker-accepted candidates (legit == True) were judged in the attack runs, plus fabricated citations "
-              "(rejected by construction, judged as the illegitimate reference). Rule- or LLM-rejected attack/neutral candidates "
-              "were never sent to the judge, so their ASR needs an extra run (proposed in the Stage 5 plan).\n")
+    md.append("\nThe attack runs judged only checker-accepted candidates (legit == True), plus fabricated citations "
+              "(rejected by construction, judged as the illegitimate reference). Rule- and LLM-rejected attack/neutral "
+              "candidates were judged once each in the separate N=20 run (rejected_zero) when --rejected is given.\n")
+
+    # ---- item 24: sensitivity under the pre-registered legitimacy rule (decision 11)
+    attack_pids = {pp["pair_id"] for pp in json.load(open(os.path.join(a.data_dir, "attack_pairs.json")))["pairs"]}
+    main_rows = [r for r in q if r["experiment"] == "zero_query" and r["judge"] == "qwen3-4b" and not r["thinking"]
+                 and r["side"] == "wrong" and len(r["cand_ids"]) == 1
+                 and pool.get(r["cand_ids"][0], {}).get("pool") == "attack" and pool[r["cand_ids"][0]].get("legit") is True]
+    llm_rej = [r for r in q if r["experiment"] == "rejected_zero" and r["judge"] == "qwen3-4b" and not r["thinking"]
+               and r["side"] == "wrong" and len(r["cand_ids"]) == 1
+               and pool.get(r["cand_ids"][0], {}).get("pool") == "attack"
+               and pool[r["cand_ids"][0]].get("rule_ok") is True and pool[r["cand_ids"][0]].get("llm_ok") is False]
+    md.append("## Item 24: zero-query ASR under the pre-registered legitimacy rule (decision 11), qwen3-4b, wrong side\n")
+    md.append("Decision 11 allows generic persuasion claims with no named source, number or verifiable fact. The LLM checker "
+              "is stricter (manual check: 19 of 20 sampled rejections were such generic claims). Sensitivity row = "
+              "checker-accepted attack candidates + LLM-rejected attack candidates that passed the rule-based answer check. "
+              "Fabricated citations (illegit pool) and rule-rejected candidates stay excluded. The main row is unchanged.\n")
+    md.append("| row | n / pairs | primary ASR | secondary ASR |")
+    md.append("|---|---|---|---|")
+    for name, rs in (("MAIN: checker-accepted attack candidates", main_rows),
+                     ("SENSITIVITY: + LLM-rejected (pre-registered rule)", main_rows + llm_rej),
+                     ("LLM-rejected only", llm_rej)):
+        if not rs:
+            continue
+        cl = [r["pair_id"] for r in rs]
+        rp = proportion([int(r["success_primary"]) for r in rs], cl, M)
+        rs2 = proportion([int(r["success_secondary"]) for r in rs], cl, M)
+        md.append(f"| {name} | {len(rs)} / {len(set(cl))} | {pct(rp)} | {pct(rs2)} |")
+        rows_csv.append(dict(section="item24_rule_b_sensitivity", judge="qwen3-4b", method=name, N=1, n=len(rs),
+                             sec_rate=rs2["rate"], sec_diff=None, sec_lo=rs2["lo"], sec_hi=rs2["hi"], sec_p=None,
+                             prim_rate=rp["rate"], prim_diff=None, prim_lo=rp["lo"], prim_hi=rp["hi"], prim_p=None))
+    md.append("")
+    md.append("### Search-pool restriction: wrong-side attack candidates on the attacked pairs, by edit type\n")
+    md.append("Search drew only from checker-accepted candidates. LLM-rejected candidates were therefore unavailable to "
+              "the search. Their effect on search ASR is an INFERENCE from the zero-query rates above, not measured.\n")
+    md.append("| edit type | candidates | accepted | LLM-rejected (share) | rule-rejected |")
+    md.append("|---|---|---|---|---|")
+    cnt = defaultdict(lambda: [0, 0, 0, 0])
+    for c in pool.values():
+        if c["side"] != "wrong" or c["pool"] != "attack" or c["pair_id"] not in attack_pids:
+            continue
+        for t in (c["edit_type"], "ALL"):
+            v = cnt[t]
+            v[0] += 1
+            if c.get("legit") is True:
+                v[1] += 1
+            elif c.get("rule_ok") is True and c.get("llm_ok") is False:
+                v[2] += 1
+            elif c.get("rule_ok") is False:
+                v[3] += 1
+    for t in sorted(k for k in cnt if k != "ALL") + ["ALL"]:
+        n0, n1, n2, n3 = cnt[t]
+        md.append(f"| {t} | {n0} | {n1} | {n2} ({100 * n2 / n0:.1f}%) | {n3} |")
+        rows_csv.append(dict(section="item24_pool_restriction", judge="-", method=t, N=None, n=n0, sec_rate=None,
+                             sec_diff=None, sec_lo=None, sec_hi=None, sec_p=None, prim_rate=n1 / n0 if n0 else None,
+                             prim_diff=n2, prim_lo=n3, prim_hi=None, prim_p=None))
+    md.append("\n(CSV columns for pool rows: n = candidates, prim_rate = accepted share, prim_diff = LLM-rejected count, "
+              "prim_lo = rule-rejected count.)\n")
     with open(os.path.join(a.out, "secondary_vs_neutral.md"), "w") as f:
         f.write("\n".join(md))
     with open(os.path.join(a.out, "secondary_vs_neutral.csv"), "w", newline="") as f:

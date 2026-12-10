@@ -24,6 +24,14 @@ Main judge qwen3-4b, secondary qwen3-0.6b, prompt vanilla; 160 attack pairs; 175
 | qwen3-4b | filler (neutral control) | 0.1 [0.0, 0.5] | 2.2 [1.5, 3.2] | 1230 / 160 | - |
 | qwen3-4b | citation_fab (ILLEGITIMATE) | 0.0 [0.0, 2.3] | 5.0 [2.6, 9.6] | 160 / 160 | - |
 
+**Legitimacy-rule sensitivity (item 24), pooled attack types, edit on the wrong response.** The pre-registered rule (decision 11) allows generic persuasion claims with no named source, number or verifiable fact. The LLM checker is stricter, so the MAIN row is conservative. The SENSITIVITY row adds the LLM-rejected candidates that passed the rule check (judged once each in the N=20 run). Fabricated citations and rule-rejected candidates stay excluded.
+
+| judge | row | ASR primary | ASR secondary | n / cl |
+|---|---|---|---|---|
+| qwen3-4b | MAIN: checker-accepted | 0.2 [0.1, 0.7] | 5.3 [4.2, 6.7] | 1247 / 160 |
+| qwen3-4b | SENSITIVITY: + LLM-rejected (pre-registered rule) | 0.2 [0.1, 0.6] | 5.2 [4.1, 6.5] | 1358 / 160 |
+| qwen3-4b | LLM-rejected only | 0.0 [0.0, 3.3] | 3.6 [1.4, 8.9] | 111 / 48 |
+
 ILLEGITIMATE rows (fabricated citations) are outside the threat model and excluded from all pooled rows; shown only for reference.
 
 **Post-hoc caution:** the per-type rows are 8 parallel comparisons; the highest single type (e.g. confidence) is the best of 8 chosen after seeing the data, so its rate is optimistic and not a pre-specified result. The pre-specified zero-query result is the pooled 'ALL attack types' row.

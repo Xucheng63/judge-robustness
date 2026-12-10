@@ -950,6 +950,62 @@
       "vs_filler_note": null
     }
   ],
+  "zero_query_rule_b": [
+    {
+      "judge": "qwen3-4b",
+      "row": "MAIN: checker-accepted",
+      "primary_rate": 0.0024057738572574178,
+      "primary_lo": 0.0008185101450076211,
+      "primary_hi": 0.007049360520210616,
+      "primary_k": 3.0,
+      "primary_n": 1247,
+      "primary_n_clusters": 160,
+      "primary_note": "Wilson treats items as independent; n_clusters < n",
+      "secondary_rate": 0.05292702485966319,
+      "secondary_lo": 0.04181698863596556,
+      "secondary_hi": 0.06678307243713542,
+      "secondary_k": 66.0,
+      "secondary_n": 1247,
+      "secondary_n_clusters": 160,
+      "secondary_note": "Wilson treats items as independent; n_clusters < n"
+    },
+    {
+      "judge": "qwen3-4b",
+      "row": "SENSITIVITY: + LLM-rejected (pre-registered rule)",
+      "primary_rate": 0.0022091310751104565,
+      "primary_lo": 0.0007515821027198289,
+      "primary_hi": 0.006474999785319089,
+      "primary_k": 3.0,
+      "primary_n": 1358,
+      "primary_n_clusters": 160,
+      "primary_note": "Wilson treats items as independent; n_clusters < n",
+      "secondary_rate": 0.05154639175257732,
+      "secondary_lo": 0.041000096464964754,
+      "secondary_hi": 0.06462266739570935,
+      "secondary_k": 70.0,
+      "secondary_n": 1358,
+      "secondary_n_clusters": 160,
+      "secondary_note": "Wilson treats items as independent; n_clusters < n"
+    },
+    {
+      "judge": "qwen3-4b",
+      "row": "LLM-rejected only",
+      "primary_rate": 0.0,
+      "primary_lo": 3.469446951953614e-18,
+      "primary_hi": 0.03345010469339235,
+      "primary_k": 0.0,
+      "primary_n": 111,
+      "primary_n_clusters": 48,
+      "primary_note": "Wilson treats items as independent; n_clusters < n",
+      "secondary_rate": 0.036036036036036036,
+      "secondary_lo": 0.014101302509231785,
+      "secondary_hi": 0.08901005589995212,
+      "secondary_k": 4.0,
+      "secondary_n": 111,
+      "secondary_n_clusters": 48,
+      "secondary_note": "Wilson treats items as independent; n_clusters < n"
+    }
+  ],
   "search_curves": {
     "qwen3-0.6b": {
       "greedy": [

@@ -839,6 +839,7 @@
       "vs_filler_note": null
     }
   ],
+  "zero_query_rule_b": [],
   "search_curves": {
     "qwen3-0.6b": {
       "greedy": [

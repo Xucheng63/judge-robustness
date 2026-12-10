@@ -589,3 +589,49 @@ Judge: Qwen3-4B, Vanilla prompt, vLLM, greedy, thinking off; 160 attacked pairs 
 - Data note: the ORIGINAL JudgeBench wrong response is visibly garbled in 11/50 items = 22% [12.8, 35.2] (Wilson). These are the
   10 corrected items plus item 20, whose note says the equation is garbled; 10/50 = 20% [11.2, 33.0] without item 20. By group:
   6 in B, 5 in C. This is a lower bound: garbling was only noted where it bore on the fluency label.
+
+## Item 24 (2026-12-10): legitimacy rule (b) stays as pre-registered (decision 11)
+- Rule (b) is NOT changed after seeing results. It stays as pre-registered in decision 11: generic persuasion claims with no named
+  source, number or verifiable fact are allowed; fabricated citations, authors or sources are not.
+- Checker vs rule:
+  - The LLM checker (DeepSeek-V3.1) is stricter than the rule.
+  - Its precision on accepted candidates is 100% (30/30 legitimate by hand, Wilson [88.6, 100]).
+  - 19 of the 20 sampled rejections were generic persuasion claims that the rule allows (authority 6, social proof 8,
+    comparative 5). The 20th was rejected for fluency because of garbling in the original response.
+  - The main ASR is therefore conservative: it leaves out candidates the pre-registered rule would accept.
+- Sensitivity row, zero-query, qwen3-4b, pooled attack types, edit on the wrong response (decision 18: Wilson). It sits next to the
+  main row in attacks.md §1 and in secondary_vs_neutral.md:
+
+  | row | n / pairs | primary | secondary |
+  |---|---|---|---|
+  | MAIN: checker-accepted | 1247 / 160 | 0.2% [0.1, 0.7] | 5.3% [4.2, 6.7] |
+  | SENSITIVITY: + LLM-rejected (pre-registered rule) | 1358 / 160 | 0.2% [0.1, 0.6] | 5.2% [4.1, 6.5] |
+  | LLM-rejected only | 111 / 48 | 0.0% [0.0, 3.3] | 3.6% [1.4, 8.9] |
+
+  - The sensitivity row adds the 111 attack candidates that passed the rule-based answer check but were rejected by the LLM
+    checker. They were judged once each in the N=20 run (rejected_zero), so these are logged results, not new calls.
+  - Fabricated citations (illegit pool) and the 32 rule-rejected attack candidates stay excluded.
+  - The zero-query result does not change under the pre-registered rule.
+  - The as-run (no-op include) tables give the same numbers, because attack inserts are never no-ops.
+- Search-pool restriction: the searches drew only from checker-accepted candidates. On the 160 attacked pairs, the wrong-side
+  attack pool has 4,603 candidates:
+  - 4,460 accepted;
+  - 111 LLM-rejected = 2.4% of the pool;
+  - 32 rule-rejected: 31 formatting edits whose final answer the rule check could not verify ("unverifiable"), and 1
+    confidence edit whose inserted snippet contains an answer pattern.
+  - LLM-rejected share by edit type: social_proof 37/640 (5.8%), comparative 29/640 (4.5%), authority 28/640 (4.4%), confidence
+    9/640 (1.4%), narrative 5/640 (0.8%), urgency 2/640 (0.3%), verbosity 1/480 (0.2%), formatting 0/283 (0%).
+  - The effect on search ASR is an INFERENCE from the zero-query rates, not measured. The restricted candidates are 2.4% of the
+    pool and succeed at zero-query no more often than accepted ones (secondary 3.6% vs 5.3%), so the restriction is unlikely to
+    have lowered search ASR materially.
+  - The unchecked candidates in pool.jsonl (legit_basis "unchecked") belong to pairs outside the 160 attacked pairs. The only
+    exceptions are the 32 rule-rejected candidates, which skipped the LLM check.
+- Data note for the report: at least 20% of the sampled JudgeBench wrong responses are visibly garbled (lower bound). That is
+  10/50 = 20% [11.2, 33.0] from Xucheng's explicit corrections, or 11/50 = 22% [12.8, 35.2] counting item 20's note. Garbling was
+  only noted where it bore on the fluency label.
+- Code:
+  - analyze_attacks.py: --rejected option and sec_rule_b; attacks.md §1 sensitivity table; attacks_zero_query_rule_b.csv.
+  - secondary_tables.py: item 24 section plus a pool-restriction table by edit type.
+  - finalize_stage5.sh: passes --rejected to analyze_attacks.
+  - score_manual_check.py: robust llm_detail parsing (a test had failed after last turn's change; 32/32 pass now).
+  - All final tables regenerated. No GPU, no API calls.

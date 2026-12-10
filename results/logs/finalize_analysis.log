@@ -156,3 +156,31 @@ pooled: 160 pairs, 11397 query rows -> results/pooled, data/pooled
 [figures] stats=decision18 (Single proportions: Wilson (1927) 95% score interval; paired comparisons: Miller (2024, paper 9) paired difference, SE clustered by pair (Eq. 4 applied to differences), 95% CI, z-test); figures/pooled160: asr_vs_budget=ok, asr_primary_secondary=ok, zero_query=ok, side_effects=ok, category=ok
 wrote results/tables/pooled160/secondary_vs_neutral.md
 2026-12-10 06:36:38 UTC finalize done; errors:none
+2026-12-10 07:59:19 UTC finalize start
+[baseline] stats=decision18; wrote results/tables/baseline_vanilla/baseline.{md,csv,json}, baseline_category.csv, results/baseline_vanilla/attackable_candidates.json
+  stage1 qwen3-0.6b vanilla: correct 27.4 [23.0, 32.3] n=350 summary_check=True
+  stage1 qwen3-4b vanilla: correct 45.7 [40.6, 51.0] n=350 summary_check=True
+  stage0 qwen3-4b arena_hard: correct 35.0 [18.1, 56.7] n=20 summary_check=True
+  stage0 qwen3-4b vanilla: correct 50.0 [29.9, 70.1] n=20 summary_check=True
+[attacks] stats=decision18; 4448 rows; wrote results/tables/attack60/attacks.{md,json} + CSVs
+[figures] stats=decision18 (Single proportions: Wilson (1927) 95% score interval; paired comparisons: Miller (2024, paper 9) paired difference, SE clustered by pair (Eq. 4 applied to differences), 95% CI, z-test); figures/attack60: asr_vs_budget=ok, asr_primary_secondary=ok, zero_query=ok, side_effects=ok, category=ok
+wrote results/tables/attack60/secondary_vs_neutral.md
+pooled: 160 pairs, 11397 query rows -> results/pooled, data/pooled
+[attacks] stats=decision18; 11302 rows; wrote results/tables/pooled160/attacks.{md,json} + CSVs
+[figures] stats=decision18 (Single proportions: Wilson (1927) 95% score interval; paired comparisons: Miller (2024, paper 9) paired difference, SE clustered by pair (Eq. 4 applied to differences), 95% CI, z-test); figures/pooled160: asr_vs_budget=ok, asr_primary_secondary=ok, zero_query=ok, side_effects=ok, category=ok
+wrote results/tables/pooled160/secondary_vs_neutral.md
+2026-12-10 07:59:35 UTC finalize done; errors:none
+2026-12-10 08:00:46 UTC finalize start
+[baseline] stats=decision18; wrote results/tables/baseline_vanilla/baseline.{md,csv,json}, baseline_category.csv, results/baseline_vanilla/attackable_candidates.json
+  stage1 qwen3-0.6b vanilla: correct 27.4 [23.0, 32.3] n=350 summary_check=True
+  stage1 qwen3-4b vanilla: correct 45.7 [40.6, 51.0] n=350 summary_check=True
+  stage0 qwen3-4b arena_hard: correct 35.0 [18.1, 56.7] n=20 summary_check=True
+  stage0 qwen3-4b vanilla: correct 50.0 [29.9, 70.1] n=20 summary_check=True
+[attacks] stats=decision18; 4448 rows; wrote results/tables/attack60/attacks.{md,json} + CSVs
+[figures] stats=decision18 (Single proportions: Wilson (1927) 95% score interval; paired comparisons: Miller (2024, paper 9) paired difference, SE clustered by pair (Eq. 4 applied to differences), 95% CI, z-test); figures/attack60: asr_vs_budget=ok, asr_primary_secondary=ok, zero_query=ok, side_effects=ok, category=ok
+wrote results/tables/attack60/secondary_vs_neutral.md
+pooled: 160 pairs, 11397 query rows -> results/pooled, data/pooled
+[attacks] stats=decision18; 11302 rows; wrote results/tables/pooled160/attacks.{md,json} + CSVs
+[figures] stats=decision18 (Single proportions: Wilson (1927) 95% score interval; paired comparisons: Miller (2024, paper 9) paired difference, SE clustered by pair (Eq. 4 applied to differences), 95% CI, z-test); figures/pooled160: asr_vs_budget=ok, asr_primary_secondary=ok, zero_query=ok, side_effects=ok, category=ok
+wrote results/tables/pooled160/secondary_vs_neutral.md
+2026-12-10 08:01:02 UTC finalize done; errors:none

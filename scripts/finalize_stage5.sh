@@ -20,7 +20,7 @@ for spec in $RUNS; do
   for mode in exclude include; do
     T=results/tables/final_$tag; F=figures/final_$tag
     [ "$mode" = include ] && T=$T/asrun && F=$F/asrun
-    "$PY" scripts/analyze_attacks.py --results-dir $SRC --data-dir data/pooled --out-dir $T --budgets $B --noop $mode >> "$LOG" 2>&1 || ERR="$ERR analyze_${tag}_$mode"
+    "$PY" scripts/analyze_attacks.py --results-dir $SRC --data-dir data/pooled --out-dir $T --budgets $B --noop $mode $RJ >> "$LOG" 2>&1 || ERR="$ERR analyze_${tag}_$mode"
     "$PY" scripts/make_figures.py --results-dir $SRC --data-dir data/pooled --fig-dir $F --budgets $B --noop $mode >> "$LOG" 2>&1 || ERR="$ERR fig_${tag}_$mode"
     "$PY" scripts/secondary_tables.py --results-dir $SRC --data-dir data/pooled --out $T --nmax $NMAX --noop $mode $RJ >> "$LOG" 2>&1 || ERR="$ERR sec_${tag}_$mode"
     "$PY" scripts/stage5_extra.py --results-dir $SRC --data-dir data/pooled --out $T --nmax $NMAX --noop $mode >> "$LOG" 2>&1 || ERR="$ERR extra_${tag}_$mode"

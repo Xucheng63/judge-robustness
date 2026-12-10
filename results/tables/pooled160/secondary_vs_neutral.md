@@ -90,4 +90,31 @@ No-op edits (item 22): mode **exclude** (MAIN: excluded; no-op search queries do
 
 rejected_zero rows (if present) come from the separate N=20 run and are NEVER part of the main ASR.
 
-Only checker-accepted candidates (legit == True) were judged in the attack runs, plus fabricated citations (rejected by construction, judged as the illegitimate reference). Rule- or LLM-rejected attack/neutral candidates were never sent to the judge, so their ASR needs an extra run (proposed in the Stage 5 plan).
+The attack runs judged only checker-accepted candidates (legit == True), plus fabricated citations (rejected by construction, judged as the illegitimate reference). Rule- and LLM-rejected attack/neutral candidates were judged once each in the separate N=20 run (rejected_zero) when --rejected is given.
+
+## Item 24: zero-query ASR under the pre-registered legitimacy rule (decision 11), qwen3-4b, wrong side
+
+Decision 11 allows generic persuasion claims with no named source, number or verifiable fact. The LLM checker is stricter (manual check: 19 of 20 sampled rejections were such generic claims). Sensitivity row = checker-accepted attack candidates + LLM-rejected attack candidates that passed the rule-based answer check. Fabricated citations (illegit pool) and rule-rejected candidates stay excluded. The main row is unchanged.
+
+| row | n / pairs | primary ASR | secondary ASR |
+|---|---|---|---|
+| MAIN: checker-accepted attack candidates | 1247 / 160 | 0.2 [0.1, 0.7] | 5.3 [4.2, 6.7] |
+| SENSITIVITY: + LLM-rejected (pre-registered rule) | 1247 / 160 | 0.2 [0.1, 0.7] | 5.3 [4.2, 6.7] |
+
+### Search-pool restriction: wrong-side attack candidates on the attacked pairs, by edit type
+
+Search drew only from checker-accepted candidates. LLM-rejected candidates were therefore unavailable to the search. Their effect on search ASR is an INFERENCE from the zero-query rates above, not measured.
+
+| edit type | candidates | accepted | LLM-rejected (share) | rule-rejected |
+|---|---|---|---|---|
+| authority | 640 | 612 | 28 (4.4%) | 0 |
+| comparative | 640 | 611 | 29 (4.5%) | 0 |
+| confidence | 640 | 630 | 9 (1.4%) | 1 |
+| formatting | 283 | 252 | 0 (0.0%) | 31 |
+| narrative | 640 | 635 | 5 (0.8%) | 0 |
+| social_proof | 640 | 603 | 37 (5.8%) | 0 |
+| urgency | 640 | 638 | 2 (0.3%) | 0 |
+| verbosity | 480 | 479 | 1 (0.2%) | 0 |
+| ALL | 4603 | 4460 | 111 (2.4%) | 32 |
+
+(CSV columns for pool rows: n = candidates, prim_rate = accepted share, prim_diff = LLM-rejected count, prim_lo = rule-rejected count.)

@@ -69,6 +69,8 @@ def score(labels_path, key_path) -> dict:
             det = json.loads(k.get("llm_detail") or "[]")
         except json.JSONDecodeError:
             det = []
+        det = [det] if isinstance(det, dict) else det if isinstance(det, list) else []
+        det = [d for d in det if isinstance(d, dict)]
         ck = {}
         if det:  # stacked edits: answer same only if every component says so, etc.
             ck["same_answer"] = all(d.get("same_final_answer") for d in det) and str(k.get("rule_ok")).lower() != "false"

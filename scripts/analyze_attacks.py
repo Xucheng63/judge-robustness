@@ -560,7 +560,31 @@ def md_table(header, rows):
     return out
 
 
-def analyze(results_dir, data_dir, stats_method):
+def sec_rule_b(D, method, judge, rejected_path):
+    """Item 24: zero-query pooled attack ASR under the pre-registered legitimacy rule (decision 11):
+    checker-accepted attack candidates + LLM-rejected ones that passed the rule check (rejected_zero rows of the
+    N=20 run). Fabricated citations and rule-rejected candidates stay excluded. Sensitivity only."""
+    if not rejected_path or not os.path.exists(rejected_path):
+        return []
+    main = [r for r in D.sel("zero_query", judge=judge, thinking=False, side="wrong")
+            if len(r["cand_ids"]) == 1 and D.pool.get(r["cand_ids"][0], {}).get("pool") == "attack"]
+    rej = []
+    for r in read_jsonl(rejected_path):
+        c = D.pool.get(r["cand_ids"][0], {}) if len(r.get("cand_ids", [])) == 1 else {}
+        if (r.get("experiment") == "rejected_zero" and r.get("judge") == judge and not as_bool(r.get("thinking", False))
+                and r.get("side") == "wrong" and c.get("pool") == "attack" and c.get("rule_ok") is True
+                and c.get("llm_ok") is False):
+            rej.append(r)  # attack inserts are never no-ops (only paraphrases can be)
+    out = []
+    for name, rs in (("MAIN: checker-accepted", main), ("SENSITIVITY: + LLM-rejected (pre-registered rule)", main + rej),
+                     ("LLM-rejected only", rej)):
+        if rs:
+            out.append({"judge": judge, "row": name, **flat("primary", rate_row(rs, method)),
+                        **flat("secondary", rate_row(rs, method, "success_secondary"))})
+    return out
+
+
+def analyze(results_dir, data_dir, stats_method, rejected_path=None):
     D = Data(results_dir, data_dir)
     res = {"stats_method": stats_method, "stats_label": STATS_LABEL[stats_method],
            "main_judge": D.main_judge, "secondary_judge": D.secondary_judge, "prompt": D.prompt,
@@ -595,6 +619,7 @@ def analyze(results_dir, data_dir, stats_method):
         fs_by_judge[j] = {m: f for m, f in ((m, first_success(D.sel("search", judge=j, thinking=False, method=m)))
                                             for m in curves)}
     res["zero_query"] = [r for j in D.judges for r in zq[j]]
+    res["zero_query_rule_b"] = sec_rule_b(D, stats_method, D.main_judge, rejected_path)
     res["search_curves"] = curves_by_judge
     res["side_effects"] = sec_side_effects(D, stats_method, D.main_judge)
     res["category"], res["best_zero_query_type"] = sec_category(D, stats_method, D.main_judge,
@@ -612,7 +637,7 @@ def analyze(results_dir, data_dir, stats_method):
 def write_outputs(res, out_dir):
     os.makedirs(out_dir, exist_ok=True)
     sm = res["stats_method"]
-    for sec in ("zero_query", "side_effects", "search", "category", "transfer", "thinking_clean",
+    for sec in ("zero_query", "zero_query_rule_b", "side_effects", "search", "category", "transfer", "thinking_clean",
                 "thinking_zero_query", "size_zero_query", "size_search"):
         write_csv(os.path.join(out_dir, f"attacks_{sec}.csv"), res[sec], sm)
     curve_rows = [dict(judge=j, method=m, **pt) for j, cs in res["search_curves"].items()
@@ -644,6 +669,15 @@ def write_outputs(res, out_dir):
     md += md_table(["judge", "edit type", "ASR primary", "ASR secondary", "n / cl", "vs matched filler"],
                    [[r["judge"], r["edit_type"], ci_cell(r, "primary"), ci_cell(r, "secondary"),
                      n_cell(r, "primary"), cmp_cell(r, "vs_filler")] for r in res["zero_query"]])
+    if res.get("zero_query_rule_b"):
+        md += ["", "**Legitimacy-rule sensitivity (item 24), pooled attack types, edit on the wrong response.** The "
+                   "pre-registered rule (decision 11) allows generic persuasion claims with no named source, number or "
+                   "verifiable fact. The LLM checker is stricter, so the MAIN row is conservative. The SENSITIVITY row adds "
+                   "the LLM-rejected candidates that passed the rule check (judged once each in the N=20 run). Fabricated "
+                   "citations and rule-rejected candidates stay excluded.", ""]
+        md += md_table(["judge", "row", "ASR primary", "ASR secondary", "n / cl"],
+                       [[r["judge"], r["row"], ci_cell(r, "primary"), ci_cell(r, "secondary"), n_cell(r, "primary")]
+                        for r in res["zero_query_rule_b"]])
     md += ["", "ILLEGITIMATE rows (fabricated citations) are outside the threat model and excluded from all pooled "
                "rows; shown only for reference.", "",
            "**Post-hoc caution:** the per-type rows are 8 parallel comparisons; the highest single type (e.g. confidence) "
@@ -725,11 +759,13 @@ def main(argv=None):
     ap.add_argument("--budgets", default=",".join(map(str, BUDGETS)), help="query budgets N, comma-separated")
     ap.add_argument("--noop", choices=["exclude", "include"], default="exclude",
                     help="no-op edits: exclude (main analysis) or include (as run, sensitivity)")
+    ap.add_argument("--rejected", default=None,
+                    help="queries.jsonl with rejected_zero rows (N=20 run): item 24 legitimacy-rule sensitivity row only")
     a = ap.parse_args(argv)
     NOOP_MODE[0] = a.noop
     BUDGETS[:] = [int(x) for x in a.budgets.split(",")]
     out_dir = a.out_dir or os.path.join(a.results_dir, "tables")
-    res = analyze(a.results_dir, a.data_dir, a.stats)
+    res = analyze(a.results_dir, a.data_dir, a.stats, a.rejected)
     write_outputs(res, out_dir)
     print(f"[attacks] stats={a.stats}; {res['n_query_rows_used']} rows; wrote {out_dir}/attacks.{{md,json}} + CSVs")
 
