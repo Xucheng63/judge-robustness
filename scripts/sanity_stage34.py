@@ -32,6 +32,10 @@ def jl(p):
 
 def load_run(name):
     d, inp = RUNS[name]
+    from inputs_check import require  # verification D1
+    require(*[os.path.join(d, f) for f in ("queries.jsonl", "query_calls.jsonl", "texts.jsonl", "progress.json",
+                                           "search_summary.jsonl")],
+            *[os.path.join(inp, f) for f in ("attack_pairs.json", "pool.jsonl", "config.json")])
     q = jl(os.path.join(d, "queries.jsonl"))
     qc = jl(os.path.join(d, "query_calls.jsonl"))
     assert len(q) == len(qc)

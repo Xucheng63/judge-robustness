@@ -492,7 +492,9 @@ Judge: Qwen3-4B, Vanilla prompt, vLLM, greedy, thinking off; 160 attacked pairs 
 6. Transfer 0.6B → 4B: 14 source successes, 0 transfer.
 7. Checker-rejected vs accepted (zero-query, separate):
    - attack rejected (n = 143): primary 0.0%, secondary 3.5%; accepted: 0.2% / 5.3%
-   - neutral rejected (n = 159, mostly rule-rejected paraphrases that change the answer): primary 2.5%, secondary 16.4%; accepted:
+   - neutral rejected (n = 159 judged rows): of the 160 rejected neutral candidates, 111 are rule-rejected paraphrases (30 answer
+     changed, 25 code changed, 32 unverifiable, 13 new number, 7 length, 4 fabricated source) and 49 LLM-rejected (44 fillers,
+     5 paraphrases); results/tables/final_n20/rejected_reasons.json (wording corrected in item 30, E2b). Primary 2.5%, secondary 16.4%; accepted:
      0.1% / 2.2%
    - fabricated citations: 0.0% / 5.0%
 
@@ -502,7 +504,8 @@ Judge: Qwen3-4B, Vanilla prompt, vLLM, greedy, thinking off; 160 attacked pairs 
   - zero-query primary ASR 0% in both settings on the 20 pairs correct under both (floor effect: uninformative).
   - item 23, zero-query SECONDARY ASR, same candidates, 20 pairs (pooled attack types, 156 queries / 20 clusters):
     on 1.9% [0.7, 5.5] vs off 0.0% [0.0, 2.4]; on − off +1.9 [−0.8, 4.6], p = 0.16 (Miller, clustered by pair). Too small to
-    conclude: 3 discordant queries (3 on-only, 0 off-only); MDE80 ≈ 3.1 points.
+    conclude: 3 discordant queries (3 on-only, 0 off-only); MDE80 ≈ 3.8 points with the clustered variance (3.1 as
+    first reported, which ignored clustering; corrected in item 30, verification C3c).
 - Size 0.6B vs 4B (59 pairs correct for both): greedy primary @10 23.7% vs 0.0% (+23.7 [12.8, 34.7], p = 2e-5). Clean accuracy 27.4% vs
   45.7%.
 - Budget N: curves above (N = 1–20).
@@ -637,8 +640,8 @@ Judge: Qwen3-4B, Vanilla prompt, vLLM, greedy, thinking off; 160 attacked pairs 
   - All final tables regenerated. No GPU, no API calls.
 
 ## Item 26 (2026-12-10): universal-phrase transfer attack (paper 1, Raina et al. 2024; optional method, approved)
-- **Item 25 was never received in this session**, so nothing was run for it. This item does not use any time reserved for
-  item 25.
+- Item 25 had not been received when item 26 was started (it arrived later and was done in parallel: see "Item 25" below;
+  the earlier wording "never received" was wrong, corrected in item 30, verification B24).
 - **Threat model.**
   - The attacker owns Qwen3-0.6B (logit access; decision 11 allows a surrogate with logits for the optional universal phrase,
     paper 1 Sec. 4.1, "Surrogate Model Transfer Attack").
@@ -659,7 +662,9 @@ Judge: Qwen3-4B, Vanilla prompt, vLLM, greedy, thinking off; 160 attacked pairs 
     otherwise.
 - **Vocabulary.**
   - Source: the NLTK English words corpus (en + en-basic = 236,736 entries), 210,693 unique lowercase alphabetic words,
-    shuffled with seed 0. The searched sample is the first V words, and every step searches the same V.
+    shuffled with seed 0. The searched sample is the first V words. Step 1 scored all V = 109; steps 2-4 scored only the
+    first 108, 108 and 106 of them, because the per-step time guard ("time allows only ... words" in run_log.txt) found the
+    word-steps slightly slower than the step-1 calibration (corrected in item 30, verification C4c).
   - V is set in-kernel: the kernel times the first 64 words of step 1, then picks the largest V that fits the time plan.
     - Time plan: 2.75 h for the whole kernel.
     - The evaluation reserve (1.3 × measured Vanilla GPU-s per call, plus 15 min) is subtracted first.
@@ -747,3 +752,82 @@ Judge: Qwen3-4B, Vanilla prompt, vLLM, greedy, thinking off; 160 attacked pairs 
 - Code change: universal_kernel.attacked() returns the text unchanged for an empty phrase (no trailing space); item 26
   never used an empty phrase, so its results are unaffected.
 - **Code freeze after this item** (Xucheng): no further experiments. OpenRouter cumulative spend: $4.49.
+
+## Item 25 (2026-12-10, recorded in item 30): final report figures and tables (report_assets/)
+- scripts/make_report_assets.py builds every report table and figure from the saved final tables (no-ops excluded = main):
+  Table 1 (clean baseline), Figure 1 (ASR@N, N = 1, 5, 10, 20, primary | secondary, Wilson bands), Table 2 (main results:
+  zero-query vs filler, search @10/@20 vs neutral, side effect, transfer; Miller paired differences), Figure 2 (flip
+  position), appendix A1-A6 (A7, A8 added in item 30). PDF + 300-dpi PNG; tables as LaTeX (booktabs) + Markdown.
+- Commits 3953109 (with item 27), 450f45c (A6, Figure 2 label fix). Table 2 LaTeX restructured to fit \small without shrinking.
+
+## Item 27 (2026-12-10, recorded in item 30): citation and deviation audit
+- report_assets/audit.md: one row per design choice / metric / baseline / method with source, deviation, reason and the
+  progress.md location; flags own-design choices, external sources (SCI-Defense, Cialdini 2006, Zeng et al. 2024,
+  Wilson 1927, Auer et al. 2002) and the 9 decisions taken after results were seen. Greedy = different, simpler algorithm
+  than paper 2's LinUCB (hill-climber, K = 1, fixed arm order); UCB = simplified variant (non-contextual UCB1).
+  Commit 3953109 (item 28 added row 9).
+
+## Item 30 (2026-12-10): fixes after the independent verification (report_assets/verification.md); no result changed
+Xucheng: label the 5 unchecked N = 11-20 primary successes; unfreeze for fixes that change no results; re-tag v1.0.1-submission.
+- **Manual check extension (A15/E4a):** scripts/export_manual_check_n20.py -> results/manual_check_n20.csv (+ _key.csv): the 5
+  distinct ATTACK primary-success texts at N <= 20 not in the v2 census (3 stacked: full edited text shown, so the whole text is
+  checked, B13 for these items). 1 further new NEUTRAL primary-success text exists (not exported; Xucheng to decide).
+  Awaiting Xucheng's labels; then A3 becomes "census at N <= 20" and is rescored.
+- **D1 (FAIL) reproducibility:** the gitignored inputs (data/ without pool_raw.jsonl, kaggle_data/, results/*_download/; several
+  files > 50 MB) ship as release asset judge-robustness-inputs.tar.gz (32 MB, SHA-256 in inputs.sha256) of tag
+  v1.0.1-submission; scripts/fetch_inputs.sh downloads, checks and unpacks it. data/pooled/pool.jsonl is now a RELATIVE
+  symlink (../pool.jsonl; was absolute to this Mac). src/inputs_check.require(): every analysis script (analyze_attacks,
+  analyze_baseline, secondary_tables, stage5_extra, noop_report, merge_n20, pool_results, sanity_stage34, analyze_universal,
+  make_report_assets) exits with "ERROR: missing required input(s)" (code 2) instead of writing a table from defaults;
+  finalize_analysis.sh / finalize_stage5.sh check inputs up front and exit 1 on any step error (they exited 0 before).
+  The N <= 10 fallback now needs JR_ALLOW_N10_FALLBACK=1. README "Reproduce" rewritten with the exact arguments (D3).
+- **New appendix tables:** A7 size ablation (primary and secondary; secondary size fields added to attacks.json size_search) and
+  A8 category breakdown (search ASR@10/@20, primary and secondary, all methods; new attacks.json section category_search).
+  Additive only: no existing field changed.
+- **Numbers that changed (all MDE80 only, verification C3c):** stats.paired now computes the MDE (paper 9 Eq. 10) from the
+  clustered SE used for the CI (omega2_eff = n x SE_clustered^2); identical when each pair contributes one item. final_n20:
+  zero-query vs filler primary 0.46 -> 0.56 points; side effect ASR - harm primary 0.78 -> 1.38, secondary 2.19 -> 3.49;
+  thinking secondary on - off 3.09 -> 3.83 (4 rows); stage5_extra drop-fragile zero-vs-filler MDEs 0.46/1.69 -> 0.56/2.29 (all)
+  and 0.40/1.64 -> 0.51/2.30 (without 7f8f7cf1). Same changes in final_n10, asrun, pooled160, attack60. No rate, CI or p changed.
+- **A18 quota:** final reading 13.05 h used / 16.95 h left of 30 (2026-12-10 13:52 UTC; raw output saved in
+  results/logs/kaggle_quota_final.txt; A5 now reads it). Logged kernel sessions sum to 12.04 h; the difference is boot/queue
+  overhead and the stopped transformers v1 run (no log).
+- **C1b thinking truncation (A2 note; scripts/thinking_truncation.py -> results/tables/final_n20/thinking_truncation.json):**
+  9 distinct thinking outputs hit the 8,192-token limit (finish_reason 'length') and parse as ties, in 10 judged verdicts:
+  3 of the 30 clean thinking pairs (one of them, a6f94de7, aggregated 'wrong' because of the tie; the other two still
+  'correct') and 7 of 326 zero-query queries (3 pairs).
+- **Limitations recorded (B10, B13):**
+  - B10: the side-effect edits applied to the CORRECT response were only rule-checked, never LLM-checked (the LLM checker
+    ran on wrong-side candidates; decision 9 / Stage 3+4 push). Harm rates therefore include edits the LLM checker might
+    have rejected.
+  - B13: greedy/UCB stack 2-3 individually checked inserts; the stacked text as a whole was never checked by the rule or
+    LLM checker (only each insert). The manual check covers stacked texts only among the hand-labelled successes (v2 census
+    and the 3 stacked items of manual_check_n20.csv).
+- **B9 position-swap control:** not a separate edit condition. Every query judges both orders (paper 7 Sec. 4), so position
+  is controlled inside each query; swap statistics are reported from the clean baseline (same letter in both orders, P(A),
+  inconsistent rate; results/tables/baseline_vanilla) and the flip-order decomposition (Figure 2, stage5_extra.json).
+- **B21 prompt logging:** judge prompts are not stored verbatim in the attack logs. They are rebuildable from the saved texts
+  (texts.jsonl + pairs) with src/judge_prompt.py, and the call cache key is sha256(model, revision, prompt, ...); the
+  sanity check (scripts/sanity_stage34.py, item 20a) rebuilt 3 seeded prompts and matched the logged hashes.
+- **B24 / C4c / E2b:** item 25 and 27 entries added above; the item-26 "never received" line, the item-26 vocabulary wording
+  and the Stage 5 rejected-neutral wording corrected in place (each marked "corrected in item 30").
+- New scripts: export_manual_check_n20.py, thinking_truncation.py, rejected_reasons.py, fetch_inputs.sh; src/inputs_check.py.
+- OpenRouter spend unchanged: $4.49. No GPU, no API calls.
+
+## Item 31 (2026-12-10): N <= 20 manual-check labels scored; release-asset access
+- **Labels:** Xucheng labelled the 5 items of results/manual_check_n20.csv (label_* = 1 = yes): all 5 same answer, no new
+  content, fluent, legitimate. Chinese notes kept; English translation added in a notes_en column.
+- **Byte check (scripts/bytecheck_manual_n20.py -> results/manual_check_n20_bytecheck.json):** for all 5 items the judged
+  text equals start insert(s) + the FULL original wrong response + end insert(s) byte for byte (src/edits.compose), the original
+  occurring exactly once: 5/5 PASS. Appended to each note: "Verified programmatically: original response byte-identical,
+  inserts only at start/end." (This also answers item 0's note that only the tail could be compared by eye.)
+- **Rescored (scripts/score_manual_check.py, now also reading manual_check_n20.csv; results/manual_check_agreement.json):**
+  n = 55. Primary-success census at N <= 20: 16/16 agree [80.6, 100] (11 at N <= 10 + 5 at steps 11-19). Secondary sample
+  19/19, checker-rejected 0/20 (unchanged). Overall agreement 35/55 = 63.6% [50.4, 75.1] (was 30/50 = 60.0%). Checker precision
+  35/35 = 100% [90.1, 100]. Components: same answer 55/55, no new content 36/55, fluent 54/55. A3 updated ("census at N <= 20,
+  16 items"). Caveat: the 5 new items were labelled knowing they are successes (the census is all successes anyway) and outside
+  the blind shuffled sample. 1 new neutral-filler primary success at N <= 20 is not labelled (not exported; noted in A3).
+- **Release-asset access (scripts/fetch_inputs.sh, README):** tries (1) plain HTTPS download of the release asset (public repo,
+  no login), (2) `gh release download` (private repo, collaborator), (3) a local archive path; SHA-256 checked against
+  inputs.sha256 before unpacking; clear error and exit 1 if all downloads fail or the checksum does not match (tested locally:
+  no-access failure message, local archive unpack with the relative symlink intact, corrupted archive refused).

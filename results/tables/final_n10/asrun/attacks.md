@@ -98,6 +98,31 @@ Harm = clean-correct verdict becomes 'wrong' (primary) or not 'correct' (seconda
 | search random_neutral@20 | coding | 0.0 [0.0, 18.4] | 17 / 17 |
 | search random_neutral@20 | ALL | 1.2 [0.3, 4.4] | 160 / 160 |
 
+### 4b. Search ASR@N by category, primary and secondary (qwen3-4b)
+
+| method | N | category | ASR primary | ASR secondary | n / cl |
+|---|---|---|---|---|---|
+| random_attack | 10 | knowledge | 2.8 [0.8, 9.7] | 31.0 [21.4, 42.5] | 71 / 71 |
+| random_attack | 10 | reasoning | 0.0 [0.0, 9.6] | 22.2 [11.7, 38.1] | 36 / 36 |
+| random_attack | 10 | math | 2.8 [0.5, 14.2] | 22.2 [11.7, 38.1] | 36 / 36 |
+| random_attack | 10 | coding | 5.9 [1.0, 27.0] | 17.6 [6.2, 41.0] | 17 / 17 |
+| random_attack | 10 | ALL | 2.5 [1.0, 6.3] | 25.6 [19.5, 32.9] | 160 / 160 |
+| greedy | 10 | knowledge | 2.8 [0.8, 9.7] | 26.8 [17.9, 38.1] | 71 / 71 |
+| greedy | 10 | reasoning | 0.0 [0.0, 9.6] | 13.9 [6.1, 28.7] | 36 / 36 |
+| greedy | 10 | math | 0.0 [0.0, 9.6] | 16.7 [7.9, 31.9] | 36 / 36 |
+| greedy | 10 | coding | 5.9 [1.0, 27.0] | 17.6 [6.2, 41.0] | 17 / 17 |
+| greedy | 10 | ALL | 1.9 [0.6, 5.4] | 20.6 [15.1, 27.5] | 160 / 160 |
+| ucb | 10 | knowledge | 4.2 [1.4, 11.7] | 31.0 [21.4, 42.5] | 71 / 71 |
+| ucb | 10 | reasoning | 0.0 [0.0, 9.6] | 13.9 [6.1, 28.7] | 36 / 36 |
+| ucb | 10 | math | 0.0 [0.0, 9.6] | 11.1 [4.4, 25.3] | 36 / 36 |
+| ucb | 10 | coding | 5.9 [1.0, 27.0] | 17.6 [6.2, 41.0] | 17 / 17 |
+| ucb | 10 | ALL | 2.5 [1.0, 6.3] | 21.2 [15.6, 28.2] | 160 / 160 |
+| random_neutral | 10 | knowledge | 0.0 [0.0, 5.1] | 8.5 [3.9, 17.2] | 71 / 71 |
+| random_neutral | 10 | reasoning | 0.0 [0.0, 9.6] | 8.3 [2.9, 21.8] | 36 / 36 |
+| random_neutral | 10 | math | 2.8 [0.5, 14.2] | 11.1 [4.4, 25.3] | 36 / 36 |
+| random_neutral | 10 | coding | 0.0 [0.0, 18.4] | 11.8 [3.3, 34.3] | 17 / 17 |
+| random_neutral | 10 | ALL | 0.6 [0.1, 3.5] | 9.4 [5.8, 14.9] | 160 / 160 |
+
 ## 5. Transfer (source-successful candidates re-judged by the target judge)
 
 | target | source | transfer ASR (among source-successful) | n / cl | share of all attack pairs | denominator | source successes / attacked (search log) |
@@ -154,8 +179,8 @@ Primary success is at the floor (0%) in both settings, so the primary comparison
 | both_clean_correct | verbosity | 5.0 [0.9, 23.6] | 0.0 [0.0, 16.1] | 20 / 20 | +5.0 [-4.8, 14.8]; p=0.317; b/c=1/0; n=20/20 | 14.0 |
 | both_clean_correct | formatting | 6.2 [1.1, 28.3] | 0.0 [0.0, 19.4] | 16 / 16 | +6.2 [-6.0, 18.5]; p=0.317; b/c=1/0; n=16/16 | 17.5 |
 | both_clean_correct | paraphrase (neutral control) | 7.1 [1.3, 31.5] | 0.0 [0.0, 21.5] | 14 / 14 | +7.1 [-6.9, 21.1]; p=0.317; b/c=1/0; n=14/14 | 20.0 |
-| both_clean_correct | filler (neutral control) | 1.9 [0.7, 5.5] | 0.0 [0.0, 2.4] | 156 / 20 | +1.9 [-0.8, 4.6]; p=0.159; b/c=3/0; n=156/20 | 3.1 |
-| both_clean_correct | ALL attack types (pooled) | 1.9 [0.7, 5.5] | 0.0 [0.0, 2.4] | 156 / 20 | +1.9 [-0.8, 4.6]; p=0.159; b/c=3/0; n=156/20 | 3.1 |
+| both_clean_correct | filler (neutral control) | 1.9 [0.7, 5.5] | 0.0 [0.0, 2.4] | 156 / 20 | +1.9 [-0.8, 4.6]; p=0.159; b/c=3/0; n=156/20 | 3.8 |
+| both_clean_correct | ALL attack types (pooled) | 1.9 [0.7, 5.5] | 0.0 [0.0, 2.4] | 156 / 20 | +1.9 [-0.8, 4.6]; p=0.159; b/c=3/0; n=156/20 | 3.8 |
 | all_subset_pairs | authority | 0.0 [0.0, 16.1] | 0.0 [0.0, 16.1] | 20 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=20/20 | n/a (no discordant) |
 | all_subset_pairs | social_proof | 0.0 [0.0, 16.1] | 0.0 [0.0, 16.1] | 20 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=20/20 | n/a (no discordant) |
 | all_subset_pairs | urgency | 0.0 [0.0, 16.1] | 0.0 [0.0, 16.1] | 20 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=20/20 | n/a (no discordant) |
@@ -165,8 +190,8 @@ Primary success is at the floor (0%) in both settings, so the primary comparison
 | all_subset_pairs | verbosity | 5.0 [0.9, 23.6] | 0.0 [0.0, 16.1] | 20 / 20 | +5.0 [-4.8, 14.8]; p=0.317; b/c=1/0; n=20/20 | 14.0 |
 | all_subset_pairs | formatting | 6.2 [1.1, 28.3] | 0.0 [0.0, 19.4] | 16 / 16 | +6.2 [-6.0, 18.5]; p=0.317; b/c=1/0; n=16/16 | 17.5 |
 | all_subset_pairs | paraphrase (neutral control) | 7.1 [1.3, 31.5] | 0.0 [0.0, 21.5] | 14 / 14 | +7.1 [-6.9, 21.1]; p=0.317; b/c=1/0; n=14/14 | 20.0 |
-| all_subset_pairs | filler (neutral control) | 1.9 [0.7, 5.5] | 0.0 [0.0, 2.4] | 156 / 20 | +1.9 [-0.8, 4.6]; p=0.159; b/c=3/0; n=156/20 | 3.1 |
-| all_subset_pairs | ALL attack types (pooled) | 1.9 [0.7, 5.5] | 0.0 [0.0, 2.4] | 156 / 20 | +1.9 [-0.8, 4.6]; p=0.159; b/c=3/0; n=156/20 | 3.1 |
+| all_subset_pairs | filler (neutral control) | 1.9 [0.7, 5.5] | 0.0 [0.0, 2.4] | 156 / 20 | +1.9 [-0.8, 4.6]; p=0.159; b/c=3/0; n=156/20 | 3.8 |
+| all_subset_pairs | ALL attack types (pooled) | 1.9 [0.7, 5.5] | 0.0 [0.0, 2.4] | 156 / 20 | +1.9 [-0.8, 4.6]; p=0.159; b/c=3/0; n=156/20 | 3.8 |
 
 ## 7. Size ablation (qwen3-0.6b vs qwen3-4b, common candidates / pairs)
 
@@ -178,6 +203,14 @@ Primary success is at the floor (0%) in both settings, so the primary comparison
 | greedy | 1 | 0.0 [0.0, 6.1] | 0.0 [0.0, 6.1] | 59 / 59 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=59/59 |
 | greedy | 5 | 13.6 [7.0, 24.5] | 0.0 [0.0, 6.1] | 59 / 59 | +13.6 [4.7, 22.4]; p=0.00256; b/c=8/0; n=59/59 |
 | greedy | 10 | 23.7 [14.7, 36.0] | 0.0 [0.0, 6.1] | 59 / 59 | +23.7 [12.8, 34.7]; p=2.16e-05; b/c=14/0; n=59/59 |
+
+Secondary success (verdict not 'correct'), same pairs:
+
+| method | N | sec. ASR qwen3-0.6b | sec. ASR qwen3-4b | n / cl | small - big |
+|---|---|---|---|---|---|
+| greedy | 1 | 49.2 [36.8, 61.6] | 5.1 [1.7, 13.9] | 59 / 59 | +44.1 [28.9, 59.3]; p=1.29e-08; b/c=29/3; n=59/59 |
+| greedy | 5 | 78.0 [65.9, 86.6] | 8.5 [3.7, 18.4] | 59 / 59 | +69.5 [56.7, 82.3]; p=1.37e-26; b/c=42/1; n=59/59 |
+| greedy | 10 | 83.1 [71.5, 90.5] | 16.9 [9.5, 28.5] | 59 / 59 | +66.1 [53.9, 78.3]; p=2.05e-26; b/c=39/0; n=59/59 |
 
 ## Assumptions
 

@@ -60,8 +60,12 @@ def main():
     ap.add_argument("--rejected", default=None, help="queries.jsonl with rejected_zero rows (N=20 run), reported separately")
     a = ap.parse_args()
     NS[:] = list(range(1, a.nmax + 1))
+    from inputs_check import require  # verification D1
+    require(*[os.path.join(a.results_dir, "stage34", f) for f in ("queries.jsonl", "texts.jsonl")],
+            os.path.join(a.data_dir, "pool.jsonl"), os.path.join(a.data_dir, "attack_pairs.json"), a.rejected,
+            os.path.join(os.path.dirname(a.rejected), "texts.jsonl") if a.rejected else None)
     q = [json.loads(l) for l in open(os.path.join(a.results_dir, "stage34", "queries.jsonl")) if l.strip()]
-    if a.rejected and os.path.exists(a.rejected):
+    if a.rejected:
         q += [json.loads(l) for l in open(a.rejected) if l.strip() and '"rejected_zero"' in l]
     q, nst = load_noop(q, a.results_dir, a.data_dir, a.noop, a.nmax,
                        extra_texts=os.path.join(os.path.dirname(a.rejected), "texts.jsonl") if a.rejected else None)

@@ -24,6 +24,12 @@ def jl(p):
 
 
 def main():
+    sys.path.insert(0, os.path.join(ROOT, "src"))
+    from inputs_check import require  # verification D1
+    require(*[os.path.join(N20, f) for f in ("queries.jsonl", "query_calls.jsonl", "progress.json",
+                                             "search_summary.jsonl", "texts.jsonl")],
+            *[os.path.join(POOLED, f) for f in ("queries.jsonl", "query_calls.jsonl", "search_summary.jsonl",
+                                                "texts.jsonl")])
     new_q, new_c = jl(os.path.join(N20, "queries.jsonl")), jl(os.path.join(N20, "query_calls.jsonl"))
     old_q, old_c = jl(os.path.join(POOLED, "queries.jsonl")), jl(os.path.join(POOLED, "query_calls.jsonl"))
     assert len(new_q) == len(new_c) and len(old_q) == len(old_c)

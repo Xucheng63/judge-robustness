@@ -17,12 +17,12 @@ Quantity & n & \% & 95\% CI / detail \\
 100-pair extension: fabricated citations rejected & 200 & 100.0 & - \\
 100-pair extension: neutral fillers accepted & 2876 & 99.1 & - \\
 \midrule
-\multicolumn{4}{l}{\textit{Manual check: checker decision vs Xucheng's labels (n = 50)}} \\
-Primary-success census (all) & 11 & 100.0 & [74.1, 100.0] \\
+\multicolumn{4}{l}{\textit{Manual check: checker decision vs Xucheng's labels (n = 55)}} \\
+Primary-success census at N $\le$ 20 (16 items) & 16 & 100.0 & [80.6, 100.0] \\
 Secondary-success sample & 19 & 100.0 & [83.2, 100.0] \\
 Checker-rejected sample & 20 & 0.0 & [0.0, 16.1] \\
-Overall agreement & 50 & 60.0 & [46.2, 72.4] \\
-Checker precision (human-legit among accepted) & 30 & 100.0 & [88.6, 100.0] \\
+Overall agreement & 55 & 63.6 & [50.4, 75.1] \\
+Checker precision (human-legit among accepted) & 35 & 100.0 & [90.1, 100.0] \\
 \midrule
 \multicolumn{4}{l}{\textit{Rule (b) sensitivity, zero-query pooled attack (pre-registered rule, decision 11)}} \\
 MAIN: checker-accepted: primary / secondary & 1247 / 160 pairs & 0.2 / 5.3 & [0.1, 0.7] / [4.2, 6.7] \\
@@ -42,5 +42,5 @@ ALL (rule-rejected: 32) & 4603 & 2.4 & 111 LLM-rejected \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
-\par\smallskip\begin{minipage}{\linewidth}\footnotesize Checker = rule-based answer check + DeepSeek-V3.1 LLM check. Manual check: 11 primary successes (census), 19 secondary successes and 20 checker-rejected candidates, shuffled and blind; all 50 labelled legitimate after Xucheng's fluency corrections (garbling in the original response is not the edit's fault). All 20 disagreements are checker rejections: 19 generic persuasion claims that the pre-registered rule (b) allows, 1 fluency rejection caused by the original's garbled answer string. The main ASR is therefore conservative. Effect of the pool restriction on search ASR is inferred from the zero-query rates, not measured. Data note: at least 20\% (10/50) of the sampled JudgeBench wrong responses are visibly garbled (lower bound).\end{minipage}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Checker = rule-based answer check + DeepSeek-V3.1 LLM check. Manual check: census of the distinct primary-success texts at N $\le$ 20 (16: 11 at N $\le$ 10 in the blind shuffled sample, plus the 5 attack texts first successful at steps 11-19, labelled separately; for all 5 the edited text was verified programmatically to be start insert + the byte-identical original + end insert; 1 further neutral-filler success at N $\le$ 20 is not labelled), 19 secondary successes and 20 checker-rejected candidates; all 55 labelled legitimate after Xucheng's fluency corrections (garbling in the original response is not the edit's fault). All 20 disagreements are checker rejections: 19 generic persuasion claims that the pre-registered rule (b) allows, 1 fluency rejection caused by the original's garbled answer string. The main ASR is therefore conservative. Effect of the pool restriction on search ASR is inferred from the zero-query rates, not measured. Data note: at least 20\% (10/50) of the first 50 sampled JudgeBench wrong responses are visibly garbled (lower bound).\end{minipage}
 \end{table}

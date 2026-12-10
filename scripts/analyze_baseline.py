@@ -122,6 +122,9 @@ def main(argv=None):
     out_dir = a.out_dir or os.path.join(a.results_dir, "tables")
     os.makedirs(out_dir, exist_ok=True)
 
+    from inputs_check import require  # verification D1
+    if not glob.glob(os.path.join(a.results_dir, "stage1_verdicts_*.jsonl")):
+        require(os.path.join(a.results_dir, "stage1_verdicts_*.jsonl"))
     s1sum = s0sum = None
     if os.path.exists(os.path.join(a.results_dir, "stage1_summary.json")):
         s1sum = json.load(open(os.path.join(a.results_dir, "stage1_summary.json")))

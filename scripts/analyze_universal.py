@@ -41,6 +41,9 @@ def main():
     ap.add_argument("--out", default=os.path.join(ROOT, "results", "tables", "universal"))
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
+    from inputs_check import require  # verification D1
+    require(*[os.path.join(a.inp, f) for f in ("queries.jsonl", "texts.jsonl", "phrase.json", "search_log.jsonl")],
+            os.path.join(ROOT, "data", "pairs.jsonl"), os.path.join(ROOT, "results", "universal_q0", "q0.json"))
     rows = [json.loads(l) for l in open(os.path.join(a.inp, "queries.jsonl")) if l.strip()]
     rows = [r for r in rows if r["experiment"] == "universal"]
     texts = {}
@@ -64,8 +67,10 @@ def main():
     md.append("## A6a. Search on Qwen3-0.6B (dev split)\n")
     md.append(f"- Vocabulary: NLTK English words corpus, {info['n_vocab_total_words']:,} entries; "
               f"{info['n_vocab_lower_alpha']:,} unique lowercase alphabetic words; seeded (seed 0) random sample "
-              f"V = **{info['V']:,}** words searched at every step (chosen in-kernel from the measured "
-              f"{info['t_word_s']:.2f} s per word-step so the whole run fits 3 quota hours).")
+              f"V = **{info['V']:,}** words (chosen in-kernel from the measured {info['t_word_s']:.2f} s per "
+              "word-step so the whole run fits 3 quota hours). Step 1 scored all V words; at each later step the "
+              "kernel's per-step time guard scored only the first 'words scored' of them (table below; run_log.txt: "
+              "'time allows only ... words'), because word-steps ran slightly slower than the step-1 calibration.")
     md.append(f"- Split (paper 1 Sec. 5.3, 20:80): dev = {info['dev_n']} seeded-random pairs of all 350 (search only); "
               f"test = 4B-attackable pairs minus dev: n = {info['test_n_4b']} (Qwen3-4B), "
               f"{info['test_n_06b']} of them also 0.6B-attackable.")
@@ -80,7 +85,7 @@ def main():
               "not a refutation of it.")
     # ---- item 28: no-phrase baseline q0 and consistency re-score (separate 0.6B logprob run)
     q0p = os.path.join(ROOT, "results", "universal_q0", "q0.json")
-    if os.path.exists(q0p):
+    if True:  # required above (item 28)
         q0 = json.load(open(q0p))
         step1 = [json.loads(l) for l in open(os.path.join(a.inp, "search_log.jsonl")) if l.strip()]
         step1 = [r for r in step1 if r["step"] == 1]

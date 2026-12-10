@@ -17,6 +17,11 @@ OUT_ROOT = os.environ.get("JR_OUT_ROOT", ROOT)  # tests write elsewhere; inputs 
 
 def main(a60, ext):
     out = os.path.join(OUT_ROOT, "results", "pooled", "stage34")
+    sys.path.insert(0, os.path.join(ROOT, "src"))
+    from inputs_check import require  # verification D1: never pool from one run only
+    require(*[os.path.join(d, fn) for d in (a60, ext) for fn in ("queries.jsonl", "search_summary.jsonl",
+                                                                  "query_calls.jsonl", "texts.jsonl")],
+            os.path.join(ROOT, "data", "attack_pairs.json"), os.path.join(ROOT, "data", "ext", "attack_pairs.json"))
     os.makedirs(out, exist_ok=True)
     for fn in ("queries.jsonl", "search_summary.jsonl", "query_calls.jsonl", "texts.jsonl", "clean_check.jsonl"):
         parts = [os.path.join(d, fn) for d in (a60, ext) if os.path.exists(os.path.join(d, fn))]

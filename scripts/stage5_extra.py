@@ -122,6 +122,10 @@ def main():
     ap.add_argument("--data-dir", default=os.path.join(ROOT, "data", "pooled"))
     ap.add_argument("--noop", choices=["exclude", "include"], default="exclude")
     a = ap.parse_args()
+    from inputs_check import require  # verification D1
+    require(os.path.join(a.results_dir, "stage34", "queries.jsonl"), os.path.join(a.results_dir, "stage34", "texts.jsonl"),
+            a.pool, os.path.join(a.data_dir, "attack_pairs.json"),
+            os.path.join(ROOT, "results", "baseline_vanilla", "stage1_verdicts_qwen3-4b_vanilla.jsonl"))
     q = [json.loads(l) for l in open(os.path.join(a.results_dir, "stage34", "queries.jsonl")) if l.strip()]
     q = [r for r in q if r["judge"] == "qwen3-4b" and not r["thinking"] and r["experiment"] != "rejected_zero"]
     q, nst = load_noop(q, a.results_dir, a.data_dir, a.noop, a.nmax)

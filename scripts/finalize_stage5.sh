@@ -10,6 +10,16 @@ set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"; cd "$ROOT"
 PY="$ROOT/.venv/bin/python"; LOG=results/logs/finalize_stage5.log; ERR=""
 REJ=results/rejected/stage34/queries.jsonl
+# verification D1: required inputs; the N<=10 fallback (replay gate failed) only on explicit request
+MISSING=""
+for f in kaggle_data/pools_n20/pool.jsonl data/pooled/attack_pairs.json data/pooled/pool.jsonl; do [ -e "$f" ] || MISSING="$MISSING $f"; done
+if [ "${JR_ALLOW_N10_FALLBACK:-0}" != 1 ]; then
+  for f in results/pooled_n20/stage34/queries.jsonl "$REJ"; do [ -e "$f" ] || MISSING="$MISSING $f"; done
+fi
+if [ -n "$MISSING" ]; then
+  echo "ERROR: missing required input(s):$MISSING -- on a fresh clone run scripts/fetch_inputs.sh first" | tee -a "$LOG" >&2
+  exit 2
+fi
 RJ=""; [ -f "$REJ" ] && RJ="--rejected $REJ"
 echo "$(date -u '+%F %T UTC') finalize_stage5 start" >> "$LOG"
 scripts/finalize_analysis.sh >> "$LOG" 2>&1 || ERR="$ERR finalize_analysis"   # baseline, attack60, pooled160 (all no-op excluded)
@@ -29,5 +39,8 @@ done
 NB=10; [ "$SRC" = results/pooled_n20 ] && NB=10,20
 "$PY" scripts/noop_report.py --results-dir $SRC --data-dir data/pooled --out results/tables/final_n10 --budgets $NB >> "$LOG" 2>&1 || ERR="$ERR noop_report"
 [ "$SRC" = results/pooled_n20 ] && cp results/tables/final_n10/noop_report.md results/tables/final_n10/noop_report.json results/tables/final_n20/
+"$PY" scripts/thinking_truncation.py >> "$LOG" 2>&1 || ERR="$ERR thinking_truncation"   # verification C1b
+"$PY" scripts/rejected_reasons.py >> "$LOG" 2>&1 || ERR="$ERR rejected_reasons"         # verification E2b
 echo "$(date -u '+%F %T UTC') finalize_stage5 done; errors:${ERR:-none}" >> "$LOG"
 echo "source=$SRC errors:${ERR:-none}"
+[ -z "$ERR" ] || exit 1

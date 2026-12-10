@@ -10,6 +10,16 @@ A60=results/stage34_download/results/stage34
 EXT=results/stage34_ext_download/results/stage34
 echo "$(date -u '+%F %T UTC') finalize start" >> "$LOG"
 ERR=""
+# verification D1: fail loudly on missing inputs instead of silently skipping analyses (fetch: scripts/fetch_inputs.sh)
+MISSING=""
+for f in "$A60/queries.jsonl" "$EXT/queries.jsonl" data/attack_pairs.json data/ext/attack_pairs.json \
+         data/pool.jsonl data/pooled/attack_pairs.json data/pooled/pool.jsonl results/baseline_vanilla; do
+  [ -e "$f" ] || MISSING="$MISSING $f"
+done
+if [ -n "$MISSING" ]; then
+  echo "ERROR: missing required input(s):$MISSING -- on a fresh clone run scripts/fetch_inputs.sh first" | tee -a "$LOG" >&2
+  exit 2
+fi
 "$PY" scripts/analyze_baseline.py --results-dir results/baseline_vanilla --out-dir results/tables/baseline_vanilla >> "$LOG" 2>&1 || ERR="$ERR baseline"
 if [ -f "$A60/queries.jsonl" ]; then
   mkdir -p results/run60
@@ -27,3 +37,4 @@ if [ -f "$A60/queries.jsonl" ] && [ -f "$EXT/queries.jsonl" ]; then
 fi
 echo "$(date -u '+%F %T UTC') finalize done; errors:${ERR:-none}" >> "$LOG"
 echo "errors:${ERR:-none}"
+[ -z "$ERR" ] || exit 1

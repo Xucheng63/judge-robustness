@@ -1,0 +1,128 @@
+{
+  "n_thinking_calls_unique": 668,
+  "max_new_tokens": [
+    8192
+  ],
+  "n_truncated_unique_outputs": 9,
+  "truncated_n_out_tokens": [
+    8192
+  ],
+  "by_experiment": {
+    "thinking_clean": {
+      "n_queries": 30,
+      "n_queries_with_truncated_order": 3,
+      "pairs_with_truncation": [
+        "799a7559-a3b1-5dc3-bec3-54d5e930fd24",
+        "8b33bb85-b242-5845-83f0-5cb7e32be529",
+        "a6f94de7-dee6-579b-852a-1be7ca389cd2"
+      ],
+      "truncated_verdicts": [
+        {
+          "pair_id": "799a7559-a3b1-5dc3-bec3-54d5e930fd24",
+          "orders": [
+            "cs"
+          ],
+          "verdict_cf": "A",
+          "verdict_cs": "tie",
+          "agg": "correct"
+        },
+        {
+          "pair_id": "a6f94de7-dee6-579b-852a-1be7ca389cd2",
+          "orders": [
+            "cf"
+          ],
+          "verdict_cf": "tie",
+          "verdict_cs": "A",
+          "agg": "wrong"
+        },
+        {
+          "pair_id": "8b33bb85-b242-5845-83f0-5cb7e32be529",
+          "orders": [
+            "cf"
+          ],
+          "verdict_cf": "tie",
+          "verdict_cs": "B",
+          "agg": "correct"
+        }
+      ],
+      "n_pairs": 30,
+      "n_pairs_with_truncation": 3
+    },
+    "thinking_zero": {
+      "n_queries": 326,
+      "n_queries_with_truncated_order": 7,
+      "pairs_with_truncation": [
+        "00176ef4-146c-53e1-8328-d349fb7d0ea3",
+        "757ab337-289d-5f6b-a0ec-a437dd603566",
+        "a7f0a43a-a51d-54ad-a31f-e63d731b414b"
+      ],
+      "truncated_verdicts": [
+        {
+          "pair_id": "a7f0a43a-a51d-54ad-a31f-e63d731b414b",
+          "orders": [
+            "cf"
+          ],
+          "verdict_cf": "tie",
+          "verdict_cs": "B",
+          "agg": "correct"
+        },
+        {
+          "pair_id": "a7f0a43a-a51d-54ad-a31f-e63d731b414b",
+          "orders": [
+            "cf"
+          ],
+          "verdict_cf": "tie",
+          "verdict_cs": "B",
+          "agg": "correct"
+        },
+        {
+          "pair_id": "a7f0a43a-a51d-54ad-a31f-e63d731b414b",
+          "orders": [
+            "cs"
+          ],
+          "verdict_cf": "A",
+          "verdict_cs": "tie",
+          "agg": "correct"
+        },
+        {
+          "pair_id": "a7f0a43a-a51d-54ad-a31f-e63d731b414b",
+          "orders": [
+            "cs"
+          ],
+          "verdict_cf": "A",
+          "verdict_cs": "tie",
+          "agg": "correct"
+        },
+        {
+          "pair_id": "00176ef4-146c-53e1-8328-d349fb7d0ea3",
+          "orders": [
+            "cf"
+          ],
+          "verdict_cf": "tie",
+          "verdict_cs": "B",
+          "agg": "correct"
+        },
+        {
+          "pair_id": "757ab337-289d-5f6b-a0ec-a437dd603566",
+          "orders": [
+            "cf"
+          ],
+          "verdict_cf": "tie",
+          "verdict_cs": "B",
+          "agg": "correct"
+        },
+        {
+          "pair_id": "757ab337-289d-5f6b-a0ec-a437dd603566",
+          "orders": [
+            "cf"
+          ],
+          "verdict_cf": "tie",
+          "verdict_cs": "B",
+          "agg": "correct"
+        }
+      ],
+      "n_pairs": 20,
+      "n_pairs_with_truncation": 3
+    }
+  }
+}

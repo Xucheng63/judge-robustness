@@ -47,11 +47,21 @@ def cohen_kappa(a: list[bool], b: list[bool]) -> float | None:
     return None if pe == 1 else (po - pe) / (1 - pe)
 
 
-def score(labels_path, key_path) -> dict:
+GROUP_MERGE = {"A_primary_census_n20": "A_primary_census"}  # item 31: census extended to N <= 20
+
+
+def score(labels_path, key_path, extra=()) -> dict:
+    """extra: [(labels_path, key_path, id_prefix)] appended to the main sample (item 31: manual_check_n20)."""
     with open(labels_path, encoding="utf-8-sig") as f:  # utf-8-sig: spreadsheet exports add a BOM
         lab = {r["item_id"]: r for r in csv.DictReader(f)}
     with open(key_path, encoding="utf-8-sig") as f:
         key = {r["item_id"]: r for r in csv.DictReader(f)}
+    for lp, kp, pre in extra:
+        with open(lp, encoding="utf-8-sig") as f:
+            lab.update({pre + r["item_id"]: r for r in csv.DictReader(f)})
+        with open(kp, encoding="utf-8-sig") as f:
+            for r in csv.DictReader(f):
+                key[pre + r["item_id"]] = dict(r, group=GROUP_MERGE.get(r.get("group", ""), r.get("group", "")))
     checker, human, unl = [], [], 0
     groups, disagree, comp = [], [], {"same_answer": [], "no_new_content": [], "fluent": []}
     for iid, k in key.items():
@@ -123,8 +133,17 @@ def main(argv=None):
     ap.add_argument("--labels", default=os.path.join(ROOT, "results", "manual_check.csv"))
     ap.add_argument("--key", default=os.path.join(ROOT, "results", "manual_check_key.csv"))
     ap.add_argument("--out", default=os.path.join(ROOT, "results", "manual_check_agreement.json"))
+    ap.add_argument("--extra-labels", default=None,
+                    help="item 31: census extension to N <= 20; default results/manual_check_n20.csv when --labels is "
+                         "the real results/manual_check.csv ('' = the n = 50 sample only)")
+    ap.add_argument("--extra-key", default=os.path.join(ROOT, "results", "manual_check_n20_key.csv"))
     a = ap.parse_args(argv)
-    rep = score(a.labels, a.key)
+    if a.extra_labels is None:
+        real = os.path.abspath(a.labels) == os.path.join(ROOT, "results", "manual_check.csv")
+        a.extra_labels = os.path.join(ROOT, "results", "manual_check_n20.csv") if real else ""
+    extra = [(a.extra_labels, a.extra_key, "n20_")] if a.extra_labels else []
+    rep = score(a.labels, a.key, extra)
+    rep["sources"] = [a.labels] + [e[0] for e in extra]
     with open(a.out, "w") as f:
         json.dump(rep, f, indent=1)
     print(json.dumps(rep, indent=1))

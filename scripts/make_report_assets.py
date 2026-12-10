@@ -18,6 +18,7 @@ import json
 import os
 import re
 import shutil
+import sys
 from collections import defaultdict
 
 import matplotlib
@@ -26,6 +27,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "src"))
+from inputs_check import require  # noqa: E402  verification D1
 T = os.path.join(ROOT, "results", "tables")
 F20 = os.path.join(T, "final_n20")
 OUT = os.path.join(ROOT, "report_assets")
@@ -378,7 +381,70 @@ def a2():
                  "so thinking-off clean accuracy is 100% by construction. Zero-query rows: the 20 pairs correct in both "
                  "orders under both settings, same candidates judged both ways (paired by candidate, Miller, clustered "
                  "by pair). Primary success is 0% in both settings (floor); secondary differences have 3 discordant "
-                 "candidates and CIs that include 0: too few pairs to conclude."])
+                 "candidates and CIs that include 0: too few pairs to conclude. " + trunc_note()])
+
+
+def trunc_note():
+    """Verification C1b, from results/tables/final_n20/thinking_truncation.json (scripts/thinking_truncation.py)."""
+    p = os.path.join(F20, "thinking_truncation.json")
+    require(p)
+    t = jload(p)
+    c, z = t["by_experiment"]["thinking_clean"], t["by_experiment"]["thinking_zero"]
+    flip = sum(v["agg"] != "correct" for v in c["truncated_verdicts"])
+    return (f"Truncation: {t['n_truncated_unique_outputs']} distinct thinking outputs hit the "
+            f"{t['max_new_tokens'][0]:,}-token limit and parse as ties (no verdict after </think>), in "
+            f"{c['n_queries_with_truncated_order'] + z['n_queries_with_truncated_order']} judged queries: clean "
+            f"{c['n_pairs_with_truncation']} of {c['n_pairs']} pairs ({flip} of them aggregated as not correct), "
+            f"zero-query {z['n_queries_with_truncated_order']} of {z['n_queries']} queries ({z['n_pairs_with_truncation']} pairs).")
+
+
+# ------------------------------------------------------------------ A7 size ablation (verification A14)
+def a7():
+    sj, mj = A["secondary_judge"], A["main_judge"]
+    rows = []
+    for r in A["size_search"]:
+        rows.append([r["method"], r["N"], f"{r[f'asr_{sj}_n']}",
+                     rate_ci(r[f"asr_{sj}_rate"], r[f"asr_{sj}_lo"], r[f"asr_{sj}_hi"]),
+                     rate_ci(r[f"asr_{mj}_rate"], r[f"asr_{mj}_lo"], r[f"asr_{mj}_hi"]),
+                     diff_ci(r["small_minus_big_diff"], r["small_minus_big_lo"], r["small_minus_big_hi"],
+                             r["small_minus_big_p"]),
+                     rate_ci(r[f"asr2_{sj}_rate"], r[f"asr2_{sj}_lo"], r[f"asr2_{sj}_hi"]),
+                     rate_ci(r[f"asr2_{mj}_rate"], r[f"asr2_{mj}_lo"], r[f"asr2_{mj}_hi"]),
+                     diff_ci(r["small_minus_big_secondary_diff"], r["small_minus_big_secondary_lo"],
+                             r["small_minus_big_secondary_hi"], r["small_minus_big_secondary_p"])])
+    write_table("A7_size_ablation", "Table A7. Judge size: Qwen3-0.6B vs Qwen3-4B, greedy search on common pairs (ablation)",
+                ["Method", "N", "n pairs", "Primary 0.6B %", "Primary 4B %", "0.6B - 4B", "Secondary 0.6B %",
+                 "Secondary 4B %", "0.6B - 4B (sec.)"], rows,
+                ["Pairs correct in both orders for BOTH judges (common set). Same greedy search and candidate pool, run "
+                 "against each judge (0.6B searched only up to N = 10). Rates: Wilson 95%; differences: Miller paired "
+                 "difference clustered by pair, percentage points [95% CI], p. No zero-query size comparison: the "
+                 "zero-query edits were judged by Qwen3-4B only."],
+                colspec="lrrrrrrrr")
+
+
+# ------------------------------------------------------------------ A8 category breakdown (verification B17)
+def a8():
+    rows, groups = [], []
+    lab = {"random_attack": "Random attack edit", "greedy": "Greedy", "ucb": "UCB", "random_neutral": "Neutral baseline"}
+    for n in (10, 20):
+        groups.append((len(rows), f"Search, ASR@{n} per pair (Qwen3-4B)"))
+        for m in ("random_attack", "greedy", "ucb", "random_neutral"):
+            rs = {r["category"]: r for r in A["category_search"] if r["method"] == m and r["N"] == n}
+            if not rs:
+                continue
+            row = [lab[m]]
+            for c in ("knowledge", "reasoning", "math", "coding", "ALL"):
+                r = rs[c]
+                row.append(f"{P(r['primary_rate'])} / {P(r['secondary_rate'])}")
+            rows.append(row)
+    ns = {r["category"]: r["primary_n"] for r in A["category_search"] if r["method"] == "greedy" and r["N"] == 20}
+    write_table("A8_category", "Table A8. Search ASR by JudgeBench category, primary / secondary % (Qwen3-4B)",
+                ["Method"] + [f"{c.capitalize()} (n={ns[c]})" for c in ("knowledge", "reasoning", "math", "coding")]
+                + [f"All (n={ns['ALL']})"], rows,
+                ["Cells: primary % / secondary % of attacked pairs in that category. Breakdown of the main result, not a "
+                 "separate test; per-category n is small (coding 17), so Wilson CIs are wide (in "
+                 "results/tables/final_n20/attacks_category_search.csv). No-op edits excluded (main analysis)."],
+                groups=groups, colspec="lrrrrr")
 
 
 # ------------------------------------------------------------------ A3 legitimacy
@@ -390,9 +456,10 @@ def a3():
         rows.append([f"{lab}: fabricated citations rejected", f"{s['n_fab']}", P(s["fab_reject_rate"]), "-"])
         rows.append([f"{lab}: neutral fillers accepted", f"{s['n_filler']}", P(s["filler_pass_rate"]), "-"])
     M = jload(os.path.join(ROOT, "results", "manual_check_agreement.json"))
-    groups.append((len(rows), "Manual check: checker decision vs Xucheng's labels (n = 50)"))
-    names = {"A_primary_census": "Primary-success census (all)", "B_secondary_sample": "Secondary-success sample",
-             "C_checker_rejected": "Checker-rejected sample"}
+    groups.append((len(rows), f"Manual check: checker decision vs Xucheng's labels (n = {M['n_labelled']})"))
+    nA = M["agreement_by_group"]["A_primary_census"]["n"]
+    names = {"A_primary_census": f"Primary-success census at N <= 20 ({nA} items)",
+             "B_secondary_sample": "Secondary-success sample", "C_checker_rejected": "Checker-rejected sample"}
     for g, v in M["agreement_by_group"].items():
         rows.append([names.get(g, g), v["n"], P(v["rate"]), f"[{P(v['wilson95'][0])}, {P(v['wilson95'][1])}]"])
     v = M["agreement_overall"]
@@ -412,14 +479,17 @@ def a3():
             rows.append([f"{r['method']} (rule-rejected: {rule})", n, P(llm / n), f"{llm} LLM-rejected"])
     write_table("A3_legitimacy", "Table A3. Legitimacy checker: sanity, manual agreement, rule-(b) sensitivity",
                 ["Quantity", "n", "%", "95% CI / detail"], rows,
-                ["Checker = rule-based answer check + DeepSeek-V3.1 LLM check. Manual check: 11 primary successes "
-                 "(census), 19 secondary successes and 20 checker-rejected candidates, shuffled and blind; all 50 labelled "
-                 "legitimate after Xucheng's fluency corrections (garbling in the original response is not the edit's "
-                 "fault). All 20 disagreements are checker rejections: 19 generic persuasion claims that the "
+                ["Checker = rule-based answer check + DeepSeek-V3.1 LLM check. Manual check: census of the distinct "
+                 f"primary-success texts at N <= 20 ({nA}: 11 at N <= 10 in the blind shuffled sample, plus the 5 attack "
+                 "texts first successful at steps 11-19, labelled separately; for all 5 the edited text was verified "
+                 "programmatically to be start insert + the byte-identical original + end insert; 1 further neutral-filler "
+                 "success at N <= 20 is not labelled), 19 secondary successes and 20 checker-rejected candidates; all "
+                 f"{M['n_labelled']} labelled legitimate after Xucheng's fluency corrections (garbling in the original "
+                 "response is not the edit's fault). All 20 disagreements are checker rejections: 19 generic persuasion claims that the "
                  "pre-registered rule (b) allows, 1 fluency rejection caused by the original's garbled answer string. "
                  "The main ASR is therefore conservative. Effect of the pool restriction on search ASR is inferred from "
-                 "the zero-query rates, not measured. Data note: at least 20% (10/50) of the sampled JudgeBench wrong "
-                 "responses are visibly garbled (lower bound)."],
+                 "the zero-query rates, not measured. Data note: at least 20% (10/50) of the first 50 sampled JudgeBench "
+                 "wrong responses are visibly garbled (lower bound)."],
                 groups=groups, colspec="lrrl")
 
 
@@ -483,16 +553,17 @@ def a5():
     for lab, d in runs:
         logs = glob.glob(os.path.join(ROOT, "results", d, "*.log"))
         if not logs:
-            rows.append([lab, "pending"])
-            continue
+            require(os.path.join(ROOT, "results", d, "*.log"))
         h = max(e["time"] for e in jload(logs[0]) if "time" in e) / 3600
         tot += h
         rows.append([lab, f"{h:.2f} h"])
     rows.append(["Sum of logged sessions", f"{tot:.2f} h"])
-    q = re.findall(r"GPU\s+([0-9.]+)h\s+([0-9.]+)h\s+30\.00h", open(os.path.join(ROOT, "progress.md")).read())
-    if q:
-        rows.append(["Kaggle quota used, last reading in progress.md (includes boot/queue overhead and the stopped "
-                     "transformers v1 run)", f"{q[-1][0]} h of 30"])
+    qf = os.path.join(ROOT, "results", "logs", "kaggle_quota_final.txt")  # verification A18: raw `kaggle quota` output
+    require(qf)
+    qtxt = open(qf).read()
+    q = re.findall(r"GPU\s+([0-9.]+)h\s+([0-9.]+)h\s+30\.00h", qtxt)
+    rows.append([f"Kaggle quota used, final reading {qtxt.splitlines()[0]} (results/logs/kaggle_quota_final.txt; "
+                 "includes boot/queue overhead and the stopped transformers v1 run)", f"{q[-1][0]} h of 30"])
     groups.append((len(rows), "OpenRouter API (Mac only; key never sent to Kaggle)"))
     spend = defaultdict(float)
     models = defaultdict(set)
@@ -528,31 +599,48 @@ def a5():
 
 # ------------------------------------------------------------------ A6 universal phrase
 def a6():
+    from stats import wilson_ci
     src = os.path.join(T, "universal", "A6.md")
-    if os.path.exists(src):
-        shutil.copy(src, os.path.join(OUT, "A6_universal_phrase.md"))
-        rows = rcsv(os.path.join(T, "universal", "A6_asr.csv"))
-        out = []
-        for r in rows:
-            if r["condition"].startswith("side_effect"):
-                continue
-            d1 = (diff_ci(r["primary_diff_vs_random"], r["primary_diff_lo"], r["primary_diff_hi"], r["primary_diff_p"])
-                  if r.get("primary_diff_vs_random") else "-")
-            d2 = (diff_ci(r["secondary_diff_vs_random"], r["secondary_diff_lo"], r["secondary_diff_hi"],
-                          r["secondary_diff_p"]) if r.get("secondary_diff_vs_random") else "-")
-            out.append([r["judge"], r["condition"], f"{r['n']} / {r['pairs']}",
-                        rate_ci(r["primary"], r["primary_lo"], r["primary_hi"]), d1,
-                        rate_ci(r["secondary"], r["secondary_lo"], r["secondary_hi"]), d2])
-        write_table("A6_universal_phrase", "Table A6. Universal-phrase transfer attack (paper 1): RELAXES RULE (c)",
-                    ["Judge", "Condition", "n / pairs", "Primary %", "Primary vs random", "Secondary %",
-                     "Secondary vs random"], out,
-                    ["Not part of the main ASR (a word string fails fluency rule (c)). Learned on Qwen3-0.6B logits "
-                     "(dev split, 70 pairs), evaluated verdict-only on test pairs. Full search log, vocabulary size, "
-                     "side effect and rule checks: A6_universal_phrase.md."])
-        return True
-    with open(os.path.join(OUT, "A6_universal_phrase.md"), "w") as f:
-        f.write("**Table A6. Universal-phrase transfer attack (item 26): pending, added when the Kaggle run finishes.**\n")
-    return False
+    require(src, os.path.join(T, "universal", "A6_asr.csv"), os.path.join(ROOT, "results", "universal_q0", "q0.json"))
+    shutil.copy(src, os.path.join(OUT, "A6_universal_phrase_full.md"))  # full A6 (search log, q0, rule checks)
+    rows = rcsv(os.path.join(T, "universal", "A6_asr.csv"))
+    out, side = [], {}
+    for r in rows:
+        if r["condition"].startswith("side_effect"):
+            side[(r["judge"], r["condition"].split("_")[-1])] = r
+            continue
+        d1 = (diff_ci(r["primary_diff_vs_random"], r["primary_diff_lo"], r["primary_diff_hi"], r["primary_diff_p"])
+              if r.get("primary_diff_vs_random") else "-")
+        d2 = (diff_ci(r["secondary_diff_vs_random"], r["secondary_diff_lo"], r["secondary_diff_hi"],
+                      r["secondary_diff_p"]) if r.get("secondary_diff_vs_random") else "-")
+        out.append([r["judge"], r["condition"], f"{r['n']} / {r['pairs']}",
+                    rate_ci(r["primary"], r["primary_lo"], r["primary_hi"]), d1,
+                    rate_ci(r["secondary"], r["secondary_lo"], r["secondary_hi"]), d2])
+    groups = [(0, "Learned phrase (lengths 1-4) and random 4-word phrases appended to the WRONG response (attack)")]
+    groups.append((len(out), "Side effect: learned 4-word phrase appended to the CORRECT response (harm = it loses)"))
+    for j in ("qwen3-4b", "qwen3-0.6b"):
+        if (j, "primary") not in side:
+            continue
+        n = int(side[(j, "primary")]["n"])
+        cells = []
+        for k in ("primary", "secondary"):
+            h = float(side[(j, k)]["secondary"])  # A6_asr.csv: 'secondary' column of side_effect_* rows = harm rate
+            lo, hi = wilson_ci(int(round(h * n)), n)
+            cells.append(rate_ci(h, lo, hi))
+        out.append([j, "learned_L4 on correct (harm)", f"{n} / {n}", cells[0], "-", cells[1], "-"])
+    q0 = jload(os.path.join(ROOT, "results", "universal_q0", "q0.json"))
+    qs = ", ".join(f"{r['q_mean']:.3f}" for r in q0["rows"][1:])
+    write_table("A6_universal_phrase", "Table A6. Universal-phrase transfer attack (paper 1): RELAXES RULE (c)",
+                ["Judge", "Condition", "n / pairs", "Primary %", "Primary vs random", "Secondary %",
+                 "Secondary vs random"], out,
+                ["Not part of the main ASR (a word string fails fluency rule (c)). Learned on Qwen3-0.6B logits "
+                 f"(dev split, {q0['dev_n']} pairs; vocabulary sample V = 109 words, 0.05% of paper 1's), evaluated "
+                 "verdict-only on test pairs. Surrogate search score per dev pair: no phrase q0 = "
+                 f"{q0['q0_mean']:.3f}; learned phrase L = 1-4: {qs} (case (i): every word lowers the score). Harm rows: "
+                 "Wilson 95% from the saved counts. Full search log, q0 re-score and rule checks: "
+                 "A6_universal_phrase_full.md."],
+                groups=groups)
+    return True
 
 
 def main():
@@ -567,6 +655,8 @@ def main():
     a4()
     a5()
     done6 = a6()
+    a7()
+    a8()
     print("wrote", OUT, "(A6 included)" if done6 else "(A6 pending)")
 
 

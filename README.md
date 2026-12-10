@@ -13,24 +13,47 @@ python3 -m venv .venv && .venv/bin/pip install datasets transformers kaggle six 
 ```
 
 ## Reproduce the main table and figure from the saved logs (no GPU, no API calls)
-The Kaggle outputs are in `results/stage34_download`, `results/stage34_ext_download`, `results/stage34_n20_download`;
-the clean baseline in `results/baseline_vanilla` (gitignored large caches excepted).
+The merged query logs (`results/pooled*/`, `results/rejected/`, `results/baseline_vanilla/`, `results/universal*/`) are in
+git. The other inputs are gitignored because several files exceed 50 MB: `data/` (pairs, candidate pools with checker
+decisions, attack pairs), `kaggle_data/` (Kaggle input datasets) and `results/*_download/` (raw Kaggle kernel outputs and
+logs). They ship as the release asset `judge-robustness-inputs.tar.gz` (32 MB, SHA-256 in `inputs.sha256`) of tag
+`v1.0.1-submission`. Every analysis script stops with "ERROR: missing required input(s)" if any of them is absent; no
+table is written from partial inputs.
+Getting the inputs (`scripts/fetch_inputs.sh` tries these in order and checks the SHA-256 before unpacking anything;
+if every download fails it prints what to do and exits 1 without unpacking):
+- **Public repo, no login:** plain HTTPS download of the release asset,
+  `https://github.com/Xucheng63/judge-robustness/releases/download/v1.0.1-submission/judge-robustness-inputs.tar.gz`.
+- **Private repo (collaborators):** `gh auth login` with an account that has access, then the script runs
+  `gh release download v1.0.1-submission --repo Xucheng63/judge-robustness --pattern judge-robustness-inputs.tar.gz`.
+- **Local copy:** `scripts/fetch_inputs.sh /path/to/judge-robustness-inputs.tar.gz`.
+- Manual check of the archive: `shasum -a 256 -c inputs.sha256` (expects the file in the repo root).
 ```bash
-scripts/finalize_analysis.sh                       # clean baseline + 60-only fallback + pooled 160 (N <= 10)
-.venv/bin/python scripts/merge_n20.py              # replay gate; merges the N=20 search rows -> results/pooled_n20
-.venv/bin/python scripts/analyze_attacks.py --results-dir results/pooled_n20 --data-dir data/pooled \
-    --out-dir results/tables/final_n20 --budgets 1,5,10,20            # MAIN TABLE: results/tables/final_n20/attacks.md
-.venv/bin/python scripts/make_figures.py --results-dir results/pooled_n20 --data-dir data/pooled \
-    --fig-dir figures/final_n20 --budgets 1,5,10,20                   # MAIN FIGURE: figures/final_n20/asr_primary_secondary.pdf
-.venv/bin/python scripts/secondary_tables.py --results-dir results/pooled_n20 --data-dir data/pooled \
-    --out results/tables/final_n20 --nmax 20 --rejected results/rejected/stage34/queries.jsonl
-.venv/bin/python scripts/stage5_extra.py --results-dir results/pooled_n20 --out results/tables/final_n20 --nmax 20
-scripts/finalize_stage5.sh                         # all of the above for N<=10 and N=20, MAIN (no-ops excluded) + asrun/ sensitivity
-.venv/bin/python scripts/sanity_stage34.py         # prompt/position/row-count checks -> results/sanity_stage34.md
-.venv/bin/python scripts/score_manual_check.py     # after labelling results/manual_check.csv
+scripts/fetch_inputs.sh                            # download (public HTTPS, else gh) + SHA-256 check + unpack
+scripts/finalize_analysis.sh                       # clean baseline + 60-only fallback + pooled 160 (N <= 10); exit 1 on any error
+.venv/bin/python scripts/merge_n20.py              # replay gate; merges the N=20 search rows -> results/pooled_n20 (+ results/rejected)
+scripts/finalize_stage5.sh                         # ALL final tables/figures: N<=10 and N=20, MAIN (no-ops excluded) + asrun/ sensitivity
+.venv/bin/python scripts/analyze_universal.py      # appendix A6 (universal phrase + q0) -> results/tables/universal
+.venv/bin/python scripts/make_report_assets.py     # report_assets/: Table 1-2, Figure 1-2, A1-A6 (PDF/PNG, LaTeX/Markdown)
 ```
+The individual steps inside `finalize_stage5.sh` for the main analysis (N = 20, no-ops excluded), with its exact arguments:
+```bash
+RJ="--rejected results/rejected/stage34/queries.jsonl"
+.venv/bin/python scripts/analyze_attacks.py --results-dir results/pooled_n20 --data-dir data/pooled \
+    --out-dir results/tables/final_n20 --budgets 1,5,10,20 --noop exclude $RJ     # MAIN TABLE: results/tables/final_n20/attacks.md
+.venv/bin/python scripts/make_figures.py --results-dir results/pooled_n20 --data-dir data/pooled \
+    --fig-dir figures/final_n20 --budgets 1,5,10,20 --noop exclude               # MAIN FIGURE data: attacks_search_curves.csv
+.venv/bin/python scripts/secondary_tables.py --results-dir results/pooled_n20 --data-dir data/pooled \
+    --out results/tables/final_n20 --nmax 20 --noop exclude $RJ
+.venv/bin/python scripts/stage5_extra.py --results-dir results/pooled_n20 --data-dir data/pooled \
+    --pool kaggle_data/pools_n20/pool.jsonl --out results/tables/final_n20 --nmax 20 --noop exclude
+.venv/bin/python scripts/noop_report.py --results-dir results/pooled_n20 --data-dir data/pooled \
+    --pool kaggle_data/pools_n20/pool.jsonl --out results/tables/final_n10 --budgets 10,20
+```
+Report-ready versions: `report_assets/table2_main_results.{md,tex}` and `report_assets/fig1_asr_vs_budget.{pdf,png}`.
+Other checks: `.venv/bin/python scripts/sanity_stage34.py` (needs the Qwen3-4B tokenizer from Hugging Face) and
+`.venv/bin/python scripts/score_manual_check.py` (manual-check agreement).
 If the N=20 replay gate fails, the final tables are the N <= 10 ones in `results/tables/pooled160` (60-only fallback:
-`results/tables/attack60`).
+`results/tables/attack60`); run `JR_ALLOW_N10_FALLBACK=1 scripts/finalize_stage5.sh` in that case.
 
 ## Full pipeline (exact commands, in order)
 | Step | Where | Command |
@@ -46,7 +69,7 @@ If the N=20 replay gate fails, the final tables are the N <= 10 ones in `results
 | Pool the 60 + 100 runs | Mac | `python scripts/pool_results.py results/stage34_download/results/stage34 results/stage34_ext_download/results/stage34` |
 | Universal-phrase transfer attack (item 26, paper 1; relaxes rule (c), appendix A6) | Mac + Kaggle | `curl -sSfL -o words.zip https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/words.zip && unzip words.zip` → `python scripts/build_universal_inputs.py --words-dir words && kaggle datasets create -p kaggle_data/universal` → `python scripts/build_kernel.py universal && kaggle kernels push -p kaggle/universal --accelerator NvidiaTeslaT4` → `scripts/poll_kaggle_universal.sh` (downloads to `results/universal/`) → `python scripts/analyze_universal.py` (→ `results/tables/universal/A6.md`) |
 | No-phrase baseline q0 + re-score of the learned phrase (item 28, A6a) | Kaggle | `python scripts/build_kernel.py universal_q0 && kaggle kernels push -p kaggle/universal_q0 --accelerator NvidiaTeslaT4` → `scripts/poll_kaggle_universal_q0.sh` (→ `results/universal_q0/q0.json`) → `python scripts/analyze_universal.py` |
-| Manual legitimacy check | Mac | `python scripts/export_manual_check_v2.py` → label `results/manual_check.csv` → `python scripts/score_manual_check.py` |
+| Manual legitimacy check | Mac | `python scripts/export_manual_check_v2.py` → label `results/manual_check.csv` → `python scripts/score_manual_check.py` (item 31: `python scripts/export_manual_check_n20.py` → label `results/manual_check_n20.csv` → `python scripts/bytecheck_manual_n20.py`; `score_manual_check.py` then scores both, n = 55) |
 
 Pollers used during the runs: `scripts/poll_kaggle.sh`, `scripts/poll_kaggle_ext.sh`, `scripts/poll_kaggle_n20.sh`,
 `scripts/push_ah_after_attacks.sh`, `scripts/poll_kaggle_universal.sh`, `scripts/poll_kaggle_universal_q0.sh` (nohup; logs in `results/logs/`).

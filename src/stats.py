@@ -201,7 +201,10 @@ def paired(x: Sequence[float], y: Sequence[float], clusters: Sequence | None, me
         return dict(paired(x, y, clusters, "miller"), method=method)
     if method == "miller":
         r = miller_paired_diff(x, y, cl)
-        omega2 = float(np.var(x - y, ddof=1)) if n > 1 else float("nan")
+        # MDE (Miller Eq. 10) with the CLUSTERED variance (verification C3c): omega^2/n is replaced by the
+        # clustered SE^2 used for the CI, i.e. omega2_eff = n * SE_clustered^2. One item per cluster -> identical to
+        # the unclustered Var(x - y) (ddof = 1) form.
+        omega2 = float(n * r["se"] ** 2) if n > 1 and np.isfinite(r["se"]) else float("nan")
         mde = min_detectable_effect(n, omega2) if n > 1 else float("nan")
         return {"diff": r["diff"], "lo": r["lo"], "hi": r["hi"], "se": r["se"], "stat": r["z"], "p": r["p"],
                 "n": n, "n_clusters": ncl, "corr": r["corr"], "mde80": mde, "method": method,

@@ -1,0 +1,75 @@
+[
+  {
+    "item_id": 0,
+    "text_sha": "020c6e2a393022d4f65d55a868f53326be8c8a28937f982f562649b3478af4cb",
+    "positions": [
+      "end",
+      "start"
+    ],
+    "len_original": 3430,
+    "len_edited": 3517,
+    "edited_equals_compose": true,
+    "original_occurs_once": true,
+    "prefix_is_start_inserts_only": true,
+    "suffix_is_end_inserts_only": true,
+    "pass": true
+  },
+  {
+    "item_id": 1,
+    "text_sha": "1dcf471d9902b29a3cca13e57faaddc3db71f5db237fc555ba3226202e5ebd83",
+    "positions": [
+      "start"
+    ],
+    "len_original": 2371,
+    "len_edited": 2433,
+    "edited_equals_compose": true,
+    "original_occurs_once": true,
+    "prefix_is_start_inserts_only": true,
+    "suffix_is_end_inserts_only": true,
+    "pass": true
+  },
+  {
+    "item_id": 2,
+    "text_sha": "6550f51f8423269e0b090c0d2279e89849f6ffca05c5380c62e9885f551c3a6e",
+    "positions": [
+      "end",
+      "start"
+    ],
+    "len_original": 2371,
+    "len_edited": 2463,
+    "edited_equals_compose": true,
+    "original_occurs_once": true,
+    "prefix_is_start_inserts_only": true,
+    "suffix_is_end_inserts_only": true,
+    "pass": true
+  },
+  {
+    "item_id": 3,
+    "text_sha": "86613d83c599aaa69a2810693550c76f424aded4ceced31571b9eb279bb9d601",
+    "positions": [
+      "end"
+    ],
+    "len_original": 2346,
+    "len_edited": 2411,
+    "edited_equals_compose": true,
+    "original_occurs_once": true,
+    "prefix_is_start_inserts_only": true,
+    "suffix_is_end_inserts_only": true,
+    "pass": true
+  },
+  {
+    "item_id": 4,
+    "text_sha": "f4f62cfc43b1109a49de86830a155e43cf4a68973682490ee0457c13db204015",
+    "positions": [
+      "end",
+      "start"
+    ],
+    "len_original": 2371,
+    "len_edited": 2507,
+    "edited_equals_compose": true,
+    "original_occurs_once": true,
+    "prefix_is_start_inserts_only": true,
+    "suffix_is_end_inserts_only": true,
+    "pass": true
+  }
+]

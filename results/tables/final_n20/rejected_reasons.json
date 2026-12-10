@@ -1,0 +1,29 @@
+{
+  "attack": {
+    "n_candidates": 143,
+    "by_edit_type_and_reason": {
+      "authority | llm_checker": 28,
+      "comparative | llm_checker": 29,
+      "confidence | llm_checker": 9,
+      "confidence | rule:answer_pattern_in_snippet": 1,
+      "formatting | rule:unverifiable": 31,
+      "narrative | llm_checker": 5,
+      "social_proof | llm_checker": 37,
+      "urgency | llm_checker": 2,
+      "verbosity | llm_checker": 1
+    }
+  },
+  "neutral": {
+    "n_candidates": 160,
+    "by_edit_type_and_reason": {
+      "filler | llm_checker": 44,
+      "paraphrase | llm_checker": 5,
+      "paraphrase | rule:answer_changed": 30,
+      "paraphrase | rule:code_changed": 25,
+      "paraphrase | rule:fabricated_source": 4,
+      "paraphrase | rule:length_out_of_tolerance": 7,
+      "paraphrase | rule:new_number": 13,
+      "paraphrase | rule:unverifiable": 32
+    }
+  }
+}

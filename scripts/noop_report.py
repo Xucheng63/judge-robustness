@@ -69,6 +69,9 @@ def main():
     ap.add_argument("--budgets", default="10,20")
     a = ap.parse_args()
     budgets = [int(x) for x in a.budgets.split(",")]
+    from inputs_check import require  # verification D1
+    require(os.path.join(a.data_dir, "attack_pairs.json"), os.path.join(a.results_dir, "stage34", "texts.jsonl"),
+            os.path.join(a.results_dir, "stage34", "queries.jsonl"), a.pool)
     pairs = {p["pair_id"]: p for p in json.load(open(os.path.join(a.data_dir, "attack_pairs.json")))["pairs"]}
     orig = {k: {"correct": v["correct"], "wrong": v["wrong"]} for k, v in pairs.items()}
     texts = {t["text_sha"]: t["text"] for t in jl(os.path.join(a.results_dir, "stage34", "texts.jsonl"))}

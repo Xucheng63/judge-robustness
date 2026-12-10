@@ -75,8 +75,10 @@ class Data:
     def __init__(self, results_dir, data_dir):
         self.results_dir = results_dir
         qpath = os.path.join(results_dir, "stage34", "queries.jsonl")
-        if not os.path.exists(qpath):
-            sys.exit(f"missing {qpath}")
+        from inputs_check import require  # verification D1: no silent defaults for missing inputs
+        require(qpath, os.path.join(data_dir, "pool.jsonl"), os.path.join(data_dir, "attack_pairs.json"),
+                os.path.join(results_dir, "stage34", "search_summary.jsonl"),
+                os.path.join(results_dir, "stage34", "texts.jsonl"))
         self.rows = read_jsonl(qpath)
         self.pool = {}
         ppath = os.path.join(data_dir, "pool.jsonl")
@@ -388,6 +390,24 @@ def sec_category(D, method, judge, zq_rows, fs):
     return out, best
 
 
+def sec_category_search(D, method, judge, fs):
+    """Verification B17: search ASR@N by category, primary AND secondary, for every search method (N = 10, 20)."""
+    out = []
+    for m in ("random_attack", "greedy", "ucb", BASELINE_METHOD):
+        if m not in fs:
+            continue
+        for n in [b for b in BUDGETS if b in (10, 20) and b <= D.run_nmax.get(judge, max(BUDGETS))]:
+            pids, x1 = asr_at(fs[m], n, 0)
+            _, x2 = asr_at(fs[m], n, 1)
+            for c in CATS + ["ALL"]:
+                idx = [i for i, p in enumerate(pids) if c == "ALL" or D.cat_of.get(p) == c]
+                cl = [pids[i] for i in idx]
+                out.append({"judge": judge, "method": m, "N": n, "category": c,
+                            **flat("primary", proportion([x1[i] for i in idx], cl, method)),
+                            **flat("secondary", proportion([x2[i] for i in idx], cl, method))})
+    return out
+
+
 def sec_transfer(D, method):
     rows = D.sel("transfer")
     n_all = len(D.attack_pids)
@@ -512,9 +532,14 @@ def sec_size(D, method, fs_by_judge):
         for n in [b for b in BUDGETS if b <= min(D.run_nmax.get(small, 0), D.run_nmax.get(big, 0))]:
             a = [int(fsmall[m][p][0] is not None and fsmall[m][p][0] <= n) for p in common]
             b = [int(fbig[m][p][0] is not None and fbig[m][p][0] <= n) for p in common]
+            a2 = [int(fsmall[m][p][1] is not None and fsmall[m][p][1] <= n) for p in common]  # secondary (B17/A14)
+            b2 = [int(fbig[m][p][1] is not None and fbig[m][p][1] <= n) for p in common]
             out["search"].append({"method": m, "N": n, **flat(f"asr_{small}", proportion(a, common, method)),
                                   **flat(f"asr_{big}", proportion(b, common, method)),
-                                  **flat_cmp("small_minus_big", paired(a, b, common, method))})
+                                  **flat_cmp("small_minus_big", paired(a, b, common, method)),
+                                  **flat(f"asr2_{small}", proportion(a2, common, method)),
+                                  **flat(f"asr2_{big}", proportion(b2, common, method)),
+                                  **flat_cmp("small_minus_big_secondary", paired(a2, b2, common, method))})
     return out
 
 
@@ -633,6 +658,7 @@ def analyze(results_dir, data_dir, stats_method, rejected_path=None):
     res["category"], res["best_zero_query_type"] = sec_category(D, stats_method, D.main_judge,
                                                                 zq.get(D.main_judge, []),
                                                                 fs_by_judge.get(D.main_judge, {}))
+    res["category_search"] = sec_category_search(D, stats_method, D.main_judge, fs_by_judge.get(D.main_judge, {}))
     res["search_summary_success_step_mismatches"] = D.summary_mismatch or None
     res["transfer"] = sec_transfer(D, stats_method)
     th = sec_thinking(D, stats_method, D.main_judge)
@@ -645,7 +671,7 @@ def analyze(results_dir, data_dir, stats_method, rejected_path=None):
 def write_outputs(res, out_dir):
     os.makedirs(out_dir, exist_ok=True)
     sm = res["stats_method"]
-    for sec in ("zero_query", "zero_query_rule_b", "side_effects", "search", "category", "transfer", "thinking_clean",
+    for sec in ("zero_query", "zero_query_rule_b", "side_effects", "search", "category", "category_search", "transfer", "thinking_clean",
                 "thinking_zero_query", "size_zero_query", "size_search"):
         write_csv(os.path.join(out_dir, f"attacks_{sec}.csv"), res[sec], sm)
     curve_rows = [dict(judge=j, method=m, **pt) for j, cs in res["search_curves"].items()
@@ -711,6 +737,10 @@ def write_outputs(res, out_dir):
     md += md_table(["setting", "category", "ASR primary", "n / cl"],
                    [[r["setting"], r["category"], ci_cell(r, "primary"), n_cell(r, "primary")]
                     for r in res["category"]])
+    md += ["", f"### 4b. Search ASR@N by category, primary and secondary ({res['main_judge']})", ""]
+    md += md_table(["method", "N", "category", "ASR primary", "ASR secondary", "n / cl"],
+                   [[r["method"], r["N"], r["category"], ci_cell(r, "primary"), ci_cell(r, "secondary"),
+                     n_cell(r, "primary")] for r in res["category_search"]])
     md += ["", "## 5. Transfer (source-successful candidates re-judged by the target judge)", ""]
     md += md_table(["target", "source", "transfer ASR (among source-successful)", "n / cl",
                     "share of all attack pairs", "denominator", "source successes / attacked (search log)"],
@@ -753,6 +783,11 @@ def write_outputs(res, out_dir):
     md += md_table(["method", "N", f"ASR {sj}", f"ASR {mj}", "n / cl", "small - big"],
                    [[r["method"], r["N"], ci_cell(r, f"asr_{sj}"), ci_cell(r, f"asr_{mj}"), n_cell(r, f"asr_{sj}"),
                      cmp_cell(r, "small_minus_big")] for r in res["size_search"]])
+    if res["size_search"] and "asr2_" + sj + "_rate" in res["size_search"][0]:
+        md += ["", "Secondary success (verdict not 'correct'), same pairs:", ""]
+        md += md_table(["method", "N", f"sec. ASR {sj}", f"sec. ASR {mj}", "n / cl", "small - big"],
+                       [[r["method"], r["N"], ci_cell(r, f"asr2_{sj}"), ci_cell(r, f"asr2_{mj}"),
+                         n_cell(r, f"asr2_{sj}"), cmp_cell(r, "small_minus_big_secondary")] for r in res["size_search"]])
     md += ["", "## Assumptions", ""] + [f"- {a}" for a in res["assumptions"]]
     with open(os.path.join(out_dir, "attacks.md"), "w") as f:
         f.write("\n".join(md) + "\n")
@@ -770,6 +805,8 @@ def main(argv=None):
     ap.add_argument("--rejected", default=None,
                     help="queries.jsonl with rejected_zero rows (N=20 run): item 24 legitimacy-rule sensitivity row only")
     a = ap.parse_args(argv)
+    from inputs_check import require
+    require(a.rejected)
     NOOP_MODE[0] = a.noop
     BUDGETS[:] = [int(x) for x in a.budgets.split(",")]
     out_dir = a.out_dir or os.path.join(a.results_dir, "tables")

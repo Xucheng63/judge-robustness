@@ -1,20 +1,20 @@
 {
  "agreement_overall": {
-  "k_agree": 30,
-  "n": 50,
-  "rate": 0.6,
+  "k_agree": 35,
+  "n": 55,
+  "rate": 0.6363636363636364,
   "wilson95": [
-   0.4618143764085632,
-   0.723916103555714
+   0.5042276139538063,
+   0.750694685478985
   ]
  },
  "agreement_by_group": {
   "A_primary_census": {
-   "k_agree": 11,
-   "n": 11,
+   "k_agree": 16,
+   "n": 16,
    "rate": 1.0,
    "wilson95": [
-    0.7411670300055737,
+    0.8063923170025951,
     1.0
    ]
   },
@@ -39,27 +39,27 @@
  },
  "component_agreement": {
   "same_answer": {
-   "k_agree": 50,
-   "n": 50,
+   "k_agree": 55,
+   "n": 55,
    "wilson95": [
-    0.9286523998213857,
-    0.9999999999999999
+    0.9347150979202339,
+    1.0
    ]
   },
   "no_new_content": {
-   "k_agree": 31,
-   "n": 50,
+   "k_agree": 36,
+   "n": 55,
    "wilson95": [
-    0.4815044682285895,
-    0.741372107728543
+    0.522539034021799,
+    0.7663729053353641
    ]
   },
   "fluent": {
-   "k_agree": 49,
-   "n": 50,
+   "k_agree": 54,
+   "n": 55,
    "wilson95": [
-    0.8950455630610349,
-    0.9964607407674954
+    0.9039422384151328,
+    0.9967832195807291
    ]
   }
  },
@@ -388,10 +388,10 @@
  "kappa_note": "kappa uninformative (0 by construction): human labels are constant (all legit)",
  "human_legit_by_group": {
   "A_primary_census": {
-   "k_human_legit": 11,
-   "n": 11,
+   "k_human_legit": 16,
+   "n": 16,
    "wilson95": [
-    0.7411670300055737,
+    0.8063923170025951,
     1.0
    ]
   },
@@ -412,14 +412,14 @@
    ]
   }
  },
- "n_labelled": 50,
+ "n_labelled": 55,
  "n_unlabelled": 0,
  "checker_precision": {
-  "k_human_legit": 30,
-  "n": 30,
+  "k_human_legit": 35,
+  "n": 35,
   "rate": 1.0,
   "wilson95": [
-   0.886486605238548,
+   0.901099006269668,
    1.0
   ]
  },
@@ -433,5 +433,9 @@
   ]
  },
  "cohen_kappa": 0.0,
- "raw_agreement": 0.6
+ "raw_agreement": 0.6363636363636364,
+ "sources": [
+  "/Users/yuxucheng/Desktop/judge-robustness/results/manual_check.csv",
+  "/Users/yuxucheng/Desktop/judge-robustness/results/manual_check_n20.csv"
+ ]
 }
