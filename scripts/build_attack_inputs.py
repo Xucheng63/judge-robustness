@@ -101,6 +101,37 @@ def folder_ext():
            dataset="judge-robustness-pools-ext", run={"thinking": False})
 
 
+def folder_n20():
+    """Item 21 (Xucheng-approved): N=20 for all 160 pairs (4B, thinking off) + checker-rejected candidates.
+    Inputs: pooled pairs (data/pooled/attack_pairs.json), the union of both pushed pools, config with budgets
+    [1,5,10,20] and run {search, rejected}, and the call caches of BOTH attack runs (flat names) so steps 1-10 replay."""
+    dst = os.path.join(ROOT, "kaggle_data", "pools_n20")
+    os.makedirs(dst, exist_ok=True)
+    shutil.copy(os.path.join(DATA, "pooled", "attack_pairs.json"), os.path.join(dst, "attack_pairs.json"))
+    n = 0
+    seen = set()
+    with open(os.path.join(dst, "pool.jsonl"), "w") as g:
+        for sub in ("pools", "pools_ext"):
+            for line in open(os.path.join(ROOT, "kaggle_data", sub, "pool.jsonl")):
+                cid = json.loads(line)["cand_id"]
+                if cid not in seen:
+                    seen.add(cid)
+                    g.write(line)
+                    n += 1
+    cfg = json.load(open(os.path.join(ROOT, "kaggle_data", "pools", "config.json")))
+    cfg.update(budgets=[1, 5, 10, 20], max_hours=6.0,
+               run={"zero": False, "search": True, "transfer": False, "thinking": False, "rejected": True})
+    json.dump(cfg, open(os.path.join(dst, "config.json"), "w"), indent=1)
+    for tag, d in (("run60", "stage34_download"), ("ext100", "stage34_ext_download")):
+        src = os.path.join(ROOT, "results", d, "results", "stage34")
+        for fn in sorted(os.listdir(src)):
+            if fn.startswith("calls_qwen3-4b_gpu") and fn.endswith(".jsonl"):
+                shutil.copy(os.path.join(src, fn), os.path.join(dst, fn.replace("calls_", f"calls_{tag}_")))
+    json.dump({"title": "judge-robustness-pools-n20", "id": "xuchengyu/judge-robustness-pools-n20",
+               "licenses": [{"name": "CC0-1.0"}]}, open(os.path.join(dst, "dataset-metadata.json"), "w"), indent=1)
+    print(f"folder {dst}: 160 pairs, {n} pool rows; config {cfg}")
+
+
 def folder(src=None, dst_name="pools", dataset="judge-robustness-pools", run=None):
     ap = json.load(open(src or os.path.join(DATA, "attack_pairs.json")))
     ids = {r["pair_id"] for r in ap["pairs"]}
@@ -133,5 +164,7 @@ if __name__ == "__main__":
         select_rest()
     elif cmd == "folder_ext":
         folder_ext()
+    elif cmd == "folder_n20":
+        folder_n20()
     else:
         folder()

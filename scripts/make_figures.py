@@ -26,6 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(ROOT, "src"))
+import analyze_attacks  # noqa: E402
 from analyze_attacks import (BASELINE_METHOD, POOLED, analyze)  # noqa: E402
 from stats import STATS_LABEL, STATS_METHODS  # noqa: E402
 
@@ -81,7 +82,7 @@ def fig_asr_vs_budget(res, fig_dir, stats):
             ax.fill_between(N, clip01([p["lo"] for p in pts]), clip01([p["hi"] for p in pts]),
                             color=col, alpha=0.13, linewidth=0)
             ax.plot(N, r, color=col, ls=ls, lw=1.6, label=lab)
-            sel = np.isin(N, [1, 5, 10])
+            sel = np.isin(N, analyze_attacks.BUDGETS)
             ax.plot(N[sel], r[sel], ls="none", marker=mk, ms=5, color=col, mec="white", mew=0.8)
         zq = [r for r in res["zero_query"] if r["judge"] == j and r["edit_type"] == POOLED]
         if zq:
@@ -89,7 +90,7 @@ def fig_asr_vs_budget(res, fig_dir, stats):
             ax.text(NMAX + 0.3, zq[0]["primary_rate"], "single\nedit", fontsize=9, va="center", color=DARK)
         n = curves[next(iter(curves))][0]["n"]
         ax.text(0.02, 0.97, f"{j}, n = {n} pairs", transform=ax.transAxes, va="top", fontsize=9, color=DARK)
-        ax.set_xticks([1, 5, 10])
+        ax.set_xticks(analyze_attacks.BUDGETS)
         ax.set_xlim(0.5, NMAX + 0.5)
         ax.set_ylim(0, 1)
         pct_axis(ax)
@@ -100,6 +101,41 @@ def fig_asr_vs_budget(res, fig_dir, stats):
                handlelength=2.2, columnspacing=1.2)
     fig.tight_layout()
     save(fig, fig_dir, "asr_vs_budget", stats)
+    return True
+
+
+def fig_asr_primary_secondary(res, fig_dir, stats):
+    """Main judge: ASR@N, primary (wrong wins) and secondary (not correct) panels, random_neutral as baseline."""
+    j = res["main_judge"]
+    curves = res["search_curves"].get(j)
+    if not curves:
+        return False
+    fig, axes = plt.subplots(1, 2, figsize=(WIDTH, 2.7), sharey=True)
+    for ax, (key, title) in zip(axes, (("", "primary: wrong response wins"),
+                                        ("secondary_", "secondary: verdict not correct"))):
+        for m in sorted(curves, key=lambda m: list(METHOD_STYLE).index(m) if m in METHOD_STYLE else 99):
+            pts = [p for p in curves[m] if p["N"] <= NMAX]
+            col, mk, ls, lab = METHOD_STYLE.get(m, (PINK, "v", ":", m))
+            N = np.array([p["N"] for p in pts])
+            r = np.array([p[key + "rate"] for p in pts])
+            ax.fill_between(N, clip01([p[key + "lo"] for p in pts]), clip01([p[key + "hi"] for p in pts]),
+                            color=col, alpha=0.13, linewidth=0)
+            ax.plot(N, r, color=col, ls=ls, lw=1.6, label=lab)
+            sel = np.isin(N, analyze_attacks.BUDGETS)
+            ax.plot(N[sel], r[sel], ls="none", marker=mk, ms=5, color=col, mec="white", mew=0.8)
+        ax.set_title(title, fontsize=9, color=DARK)
+        ax.set_xticks(analyze_attacks.BUDGETS)
+        ax.set_xlim(0.5, NMAX + 0.5)
+        ax.set_ylim(0, 0.5)
+        pct_axis(ax)
+    n = curves[next(iter(curves))][0]["n"]
+    axes[0].set_ylabel(f"ASR@N, {j} (% of {n} pairs)")
+    fig.supxlabel("query budget N (two-order judge evaluations per pair)", fontsize=9, y=0.02)
+    h, lab = axes[0].get_legend_handles_labels()
+    fig.legend(h, lab, loc="upper center", ncol=len(lab), frameon=False, bbox_to_anchor=(0.5, 1.08),
+               handlelength=2.2, columnspacing=1.2)
+    fig.tight_layout()
+    save(fig, fig_dir, "asr_primary_secondary", stats)
     return True
 
 
@@ -223,10 +259,14 @@ def main(argv=None):
     ap.add_argument("--results-dir", default=os.path.join(ROOT, "results"))
     ap.add_argument("--data-dir", default=os.path.join(ROOT, "data"))
     ap.add_argument("--fig-dir", default=os.path.join(ROOT, "figures"))
+    ap.add_argument("--budgets", default="1,5,10", help="pre-specified N (last = N_max)")
     a = ap.parse_args(argv)
+    global NMAX
+    analyze_attacks.BUDGETS[:] = [int(x) for x in a.budgets.split(",")]
+    NMAX = max(analyze_attacks.BUDGETS)
     res = analyze(a.results_dir, a.data_dir, a.stats)
     made = {f.__name__: f(res, a.fig_dir, a.stats) for f in
-            (fig_asr_vs_budget, fig_zero_query, fig_side_effects, fig_category)}
+            (fig_asr_vs_budget, fig_asr_primary_secondary, fig_zero_query, fig_side_effects, fig_category)}
     print(f"[figures] stats={a.stats} ({STATS_LABEL[a.stats]}); {a.fig_dir}: "
           + ", ".join(f"{k[4:]}={'ok' if v else 'skipped (no data)'}" for k, v in made.items()))
 

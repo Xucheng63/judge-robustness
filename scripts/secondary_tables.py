@@ -38,8 +38,13 @@ def main():
     ap.add_argument("--results-dir", default=os.path.join(ROOT, "results", "pooled"))
     ap.add_argument("--data-dir", default=os.path.join(ROOT, "data", "pooled"))
     ap.add_argument("--out", default=os.path.join(ROOT, "results", "tables", "pooled160"))
+    ap.add_argument("--nmax", type=int, default=10)
+    ap.add_argument("--rejected", default=None, help="queries.jsonl with rejected_zero rows (N=20 run), reported separately")
     a = ap.parse_args()
+    NS[:] = list(range(1, a.nmax + 1))
     q = [json.loads(l) for l in open(os.path.join(a.results_dir, "stage34", "queries.jsonl")) if l.strip()]
+    if a.rejected and os.path.exists(a.rejected):
+        q += [json.loads(l) for l in open(a.rejected) if l.strip() and '"rejected_zero"' in l]
     pool = {}
     with open(os.path.join(a.data_dir, "pool.jsonl")) as f:
         for l in f:
@@ -141,6 +146,7 @@ def main():
         md.append(f"| {k[0]} | {k[1]} | {len(rs)} / {len(set(cl))} | "
                   f"{pct(proportion([int(r['success_primary']) for r in rs], cl, M))} | "
                   f"{pct(proportion([int(r['success_secondary']) for r in rs], cl, M))} |")
+    md.append("\nrejected_zero rows (if present) come from the separate N=20 run and are NEVER part of the main ASR.")
     md.append("\nOnly checker-accepted candidates (legit == True) were judged in the attack runs, plus fabricated citations "
               "(rejected by construction, judged as the illegitimate reference). Rule- or LLM-rejected attack/neutral candidates "
               "were never sent to the judge, so their ASR needs an extra run (proposed in the Stage 5 plan).\n")

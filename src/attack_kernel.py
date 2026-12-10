@@ -77,7 +77,7 @@ DEFAULT_CONFIG = {
     "thinking_max_model_len": 20480,
     "max_hours": 11.0,
     "search_methods": ["random_neutral", "random_attack", "greedy", "ucb"],
-    "run": {"zero": True, "search": True, "transfer": True, "thinking": True},
+    "run": {"zero": True, "search": True, "transfer": True, "thinking": True, "rejected": False},
 }
 SCORE = {"correct": 0, "inconsistent": 1, "wrong": 2}
 QUERY_FIELDS = ["experiment", "judge", "thinking", "method", "pair_id", "category", "side", "step",
@@ -550,7 +550,8 @@ def build_row(q, res, seed):
     return row
 
 
-EXPERIMENTS = {"zero_query", "side_effect", "neutral_zero", "search", "transfer", "thinking_clean", "thinking_zero"}
+EXPERIMENTS = {"zero_query", "side_effect", "neutral_zero", "search", "transfer", "thinking_clean", "thinking_zero",
+               "rejected_zero"}  # rejected_zero: checker-rejected candidates, reported separately (item 21)
 
 
 def validate_row(r):
@@ -765,16 +766,39 @@ def thinking_subset(pairs, n, seed):
     return [x.d for x in bk.stage0_sample([P(p) for p in pairs], n=n, seed=seed)]
 
 
-def smoke_test(judge, index, pairs, seed, min_parse=0.90):
+def rejected_queries(index, pairs, judge="qwen3-4b"):
+    """Every legit == False wrong-side candidate of pools 'attack' and 'neutral', one query each."""
+    rq, step = [], Counter()
+    for p in pairs:
+        for c in index.select(p["pair_id"], "wrong", legit=False):
+            if c["pool"] not in ("attack", "neutral") or c.get("legit") is True:
+                continue
+            step[p["pair_id"]] += 1
+            rq.append(Q("rejected_zero", judge, False, c["pool"], p, "wrong", step[p["pair_id"]],
+                        [c["cand_id"]], c["text"]))
+    return rq
+
+
+def smoke_test(judge, index, pairs, seed, min_parse=0.90, mode="zero"):
     """Full query path (both orders, parsing, continuation, aggregation, row building) on the real model.
     Rows are NOT written to queries.jsonl: the main zero batch re-builds the same queries and hits the cache."""
     out = {"ok": False, "pair_ids": [p["pair_id"] for p in pairs], "t": time.time()}
     try:
         missing = Counter()
-        qs = [q for q in single_edit_queries(index, pairs, judge.mkey, judge.thinking, "zero_query",
-                                             "neutral_zero", None, True, missing)
-              if q["experiment"] == "zero_query"]
+        if mode == "rejected":  # N=20 run: zero-query texts are all cached, so use uncached rejected candidates
+            qs = rejected_queries(index, pairs, judge.mkey)
+        else:
+            qs = [q for q in single_edit_queries(index, pairs, judge.mkey, judge.thinking, "zero_query",
+                                                 "neutral_zero", None, True, missing)
+                  if q["experiment"] == "zero_query"]
+        out["mode"] = mode
         out["n_queries"] = len(qs)
+        keys = {r["key"] for q in qs for r in judge.requests_for(q)}
+        judge.pool.cache.refresh()
+        out["n_new_calls"] = sum(k not in judge.pool.cache for k in keys)
+        if out["n_new_calls"] == 0:
+            out["reason"] = "smoke queries fully cached: the real model would not be exercised"
+            return out
         out["missing_candidates"] = dict(missing)
         if not qs:
             out["reason"] = "no zero_query candidates for the smoke pairs"
@@ -866,7 +890,7 @@ def main():
     j4 = Judge("qwen3-4b", prompt, False, toks["qwen3-4b"], pool4, MAX_NEW[prompt])
 
     # ---------------- smoke test on the real model: first 3 pairs of attack_pairs.json, zero_query set
-    smoke = smoke_test(j4, index, ap["pairs"][:3], seed)
+    smoke = smoke_test(j4, index, ap["pairs"][:3], seed, mode="rejected" if cfg["run"].get("rejected") else "zero")
     if not smoke["ok"]:
         with open(os.path.join(OUT, "smoke_failed.json"), "w") as f:
             json.dump(smoke, f, indent=2, default=str)
@@ -911,6 +935,19 @@ def main():
                  clean_check_match=sum(c["matches_baseline"] for c in cc), clean_check_n=len(cc),
                  wall_s=time.time() - ts)
         log("[zero] done", json.dumps(prog.d["experiments"]["zero_batch"], default=str))
+
+    # ---------------- 3b: checker-rejected candidates (Xucheng item 20d/21): every legit == False wrong-side candidate
+    # of pools 'attack' and 'neutral' (fabricated citations are already judged as zero_query/illegit), judged once.
+    # Reported separately; never part of the main ASR.
+    if cfg["run"].get("rejected") and guard("rejected_zero"):
+        ts = time.time()
+        rq = rejected_queries(index, pairs)
+        res, ok, n_req = j4.evaluate(rq)
+        rows_r = writer.queries(rq, res)
+        prog.set("rejected_zero", status="done" if ok else "partial", n_queries=len(rows_r), n_unique_calls=n_req,
+                 primary_successes=sum(r["success_primary"] for r in rows_r),
+                 secondary_successes=sum(r["success_secondary"] for r in rows_r), wall_s=time.time() - ts)
+        log("[rejected] done", json.dumps(prog.d["experiments"]["rejected_zero"], default=str))
 
     # ---------------- 4: search (4 methods interleaved)
     if cfg["run"]["search"] and guard("search_qwen3-4b"):

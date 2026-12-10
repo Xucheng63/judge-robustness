@@ -40,3 +40,5 @@
 - success_primary = (agg == "wrong"); success_secondary = (agg != "correct")   [progress.md, decision 7]
 - For side_effect rows the edit is on the correct response; "success" fields are still from the correct
   response's perspective (a flip to wrong/inconsistent = harmful side effect).
+
+- `rejected_zero` (N=20 run, item 21): every checker-rejected (legit == False) wrong-side candidate of pools attack/neutral, judged once; method = pool. Reported separately, never in the main ASR.

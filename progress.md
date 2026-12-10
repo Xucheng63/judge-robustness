@@ -363,3 +363,43 @@ Edit taxonomy and per-type sources: `src/edits.py`. Pool generator: `scripts/mak
 - **20e:** N=20 extra run proposed (notes/stage5_plan.md S5.1): about 1.6 quota hours expected, 4.4 upper; not pushed.
 - **20f:** zero-query tables and figures label per-type rows as 8 parallel comparisons with the best type chosen post hoc. The thinking
   section states the selection effect (pairs selected on thinking-off). Category figure notes that 'best type' is post hoc.
+
+## Item 21 (Xucheng-approved 2026-12-10): N=20 + rejected run pushed; Stage 5 analyses
+- **Approved:**
+  - N=20 for all 160 pairs (4B, thinking off), plus judging the 303 checker-rejected candidates. The rejected results are reported
+    separately and never enter the main ASR.
+  - The merge needs replayed steps 1–10 identical to the original logs.
+  - Ablations: thinking on/off, size 0.6B/4B, budget N. Edit family is NOT an ablation: per-type results are a breakdown of the main
+    result (labelled post hoc).
+  - Analyses: concentration (incl. dropping 7f8f7cf1) and flip-order decomposition.
+- **Kernel changes (src/attack_kernel.py):**
+  - New `rejected_zero` experiment (run flag `rejected`, default off): every legit == False wrong-side candidate of pools attack/neutral,
+    judged once.
+  - Smoke test: with all zero-query texts cached the old smoke would not have called the model (it would violate item 15a). It now uses
+    the uncached rejected candidates of the first 3 pairs and fails if n_new_calls == 0.
+- **Local replay test before the push (mock backend + real caches):** the first try found 156 logged call keys missing from the attack-run
+  caches. They were in the Stage 1 cache, because those "paraphrase" candidates are byte-identical to the original response (see below).
+  With the Stage 1 cache added, all 6,355 search rows at steps ≤ 10 replay identically, and successes at step 10 match (1/4/3/4).
+- **New data issue found (logged as a failed check of pool generation):** 82 of 480 paraphrase candidates for the 160 pairs
+  (wrong side 49 legit + 1 rejected, correct side 31 + 1) are byte-identical to the original response.
+  - They were judged in 31 neutral_zero rows, 31 side_effect rows, 5 thinking rows and 16 random_neutral search queries (15 pairs).
+  - They waste neutral-baseline queries, which biases the neutral baseline down. Sensitivity analysis in stage5_extra.md section C:
+    excluded from the paraphrase control, and the neutral search re-scored with no-ops not counted against N.
+  - List: results/identical_paraphrases.json.
+- **Pushed:** `xuchengyu/judge-robustness-attack-n20` at 10:44 Beijing. Dataset `judge-robustness-pools-n20`: pooled 160 pairs, union of
+  both pools, config budgets [1,5,10,20], run {search, rejected}, max_hours 6, call caches of both attack runs + Stage 1.
+  - Expected about 1.6 quota hours (finish ≈ 12:30 Beijing), upper bound 4.4 h.
+  - Poller scripts/poll_kaggle_n20.sh (nohup, every 10 min) → scripts/merge_n20.py (gate; results/n20_replay_check.json) → analyses
+    into results/tables/pooled160_n20 and figures/pooled160_n20. If the gate fails, the N ≤ 10 tables stay final.
+- **New analyses on N ≤ 10 (results/tables/pooled160/stage5_extra.md):**
+  - Concentration:
+    - 4B primary successes come from 5 distinct pairs (zero-query 3 successes in 2 pairs); secondary from 46 pairs (search) and
+      29 pairs (zero-query).
+    - Dropping 7f8f7cf1 leaves every secondary result unchanged (random_attack +16.4, greedy +11.3, ucb +11.9).
+    - Primary differences stay n.s. except ucb@10 vs neutral: +2.5 [0.1, 5.0], p = 0.044. The neutral baseline's only primary success
+      was that pair. This is a post-hoc exclusion among many tests, so it is not a finding.
+  - Flip order: 80–86% of secondary-only (inconsistent) successes are 'both B'. The judge prefers the edited text when it is shown
+    second, for attack (zero-query 85.7%, search 79.8%) and neutral edits (filler 80.8%, neutral search 80.5%) alike. Clean reference:
+    74.1% of the clean position-driven pairs are 'both B'; P(A) = 42.6%. So edits mostly tip pairs in the direction of the existing
+    position preference.
+- New figure figures/pooled160/asr_primary_secondary.{pdf,png} (two panels, 4B).
