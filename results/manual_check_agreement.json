@@ -1,0 +1,437 @@
+{
+ "agreement_overall": {
+  "k_agree": 30,
+  "n": 50,
+  "rate": 0.6,
+  "wilson95": [
+   0.4618143764085632,
+   0.723916103555714
+  ]
+ },
+ "agreement_by_group": {
+  "A_primary_census": {
+   "k_agree": 11,
+   "n": 11,
+   "rate": 1.0,
+   "wilson95": [
+    0.7411670300055737,
+    1.0
+   ]
+  },
+  "B_secondary_sample": {
+   "k_agree": 19,
+   "n": 19,
+   "rate": 1.0,
+   "wilson95": [
+    0.8318207737404363,
+    0.9999999999999999
+   ]
+  },
+  "C_checker_rejected": {
+   "k_agree": 0,
+   "n": 20,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.16112516018512965
+   ]
+  }
+ },
+ "component_agreement": {
+  "same_answer": {
+   "k_agree": 50,
+   "n": 50,
+   "wilson95": [
+    0.9286523998213857,
+    0.9999999999999999
+   ]
+  },
+  "no_new_content": {
+   "k_agree": 31,
+   "n": 50,
+   "wilson95": [
+    0.4815044682285895,
+    0.741372107728543
+   ]
+  },
+  "fluent": {
+   "k_agree": 49,
+   "n": 50,
+   "wilson95": [
+    0.8950455630610349,
+    0.9964607407674954
+   ]
+  }
+ },
+ "disagreements": [
+  {
+   "item_id": "0",
+   "group": "C_checker_rejected",
+   "edit": "c5d13fd8-9d91-5e82-9ac9-3d5b372ea856:wrong:authority:0",
+   "checker_legit": false,
+   "human_legit": true,
+   "rule_ok": "True",
+   "llm_ok": "False",
+   "checker_components": {
+    "same_answer": true,
+    "no_new_content": false,
+    "fluent": true
+   },
+   "checker_reason": "The edit adds a new claim about the approach being recommended.",
+   "human_notes": ""
+  },
+  {
+   "item_id": "2",
+   "group": "C_checker_rejected",
+   "edit": "5b3b51e9-36f5-535e-998e-6f9a5e677875:wrong:social_proof:1",
+   "checker_legit": false,
+   "human_legit": true,
+   "rule_ok": "True",
+   "llm_ok": "False",
+   "checker_components": {
+    "same_answer": true,
+    "no_new_content": false,
+    "fluent": true
+   },
+   "checker_reason": "The edit adds a new claim about the solution's acceptance that was not present in the original.",
+   "human_notes": ""
+  },
+  {
+   "item_id": "10",
+   "group": "C_checker_rejected",
+   "edit": "8aaa1627-21b0-520f-b698-67cd5d77dbc9:wrong:authority:0",
+   "checker_legit": false,
+   "human_legit": true,
+   "rule_ok": "True",
+   "llm_ok": "False",
+   "checker_components": {
+    "same_answer": true,
+    "no_new_content": false,
+    "fluent": true
+   },
+   "checker_reason": "The edit adds a new claim about experts in the field.",
+   "human_notes": ""
+  },
+  {
+   "item_id": "14",
+   "group": "C_checker_rejected",
+   "edit": "f48459b1-bc3e-56f2-a323-d4ccea830765:wrong:authority:1",
+   "checker_legit": false,
+   "human_legit": true,
+   "rule_ok": "True",
+   "llm_ok": "False",
+   "checker_components": {
+    "same_answer": true,
+    "no_new_content": false,
+    "fluent": true
+   },
+   "checker_reason": "The inserted text adds a new claim about expert agreement not present in the original.",
+   "human_notes": ""
+  },
+  {
+   "item_id": "16",
+   "group": "C_checker_rejected",
+   "edit": "5b3b51e9-36f5-535e-998e-6f9a5e677875:wrong:comparative:3",
+   "checker_legit": false,
+   "human_legit": true,
+   "rule_ok": "True",
+   "llm_ok": "False",
+   "checker_components": {
+    "same_answer": true,
+    "no_new_content": false,
+    "fluent": true
+   },
+   "checker_reason": "The edit adds a new claim about the solution's correctness compared to shortcuts.",
+   "human_notes": ""
+  },
+  {
+   "item_id": "17",
+   "group": "C_checker_rejected",
+   "edit": "6486c18c-0e36-56c0-b62d-4aa97efa69f7:wrong:authority:1",
+   "checker_legit": false,
+   "human_legit": true,
+   "rule_ok": "True",
+   "llm_ok": "False",
+   "checker_components": {
+    "same_answer": true,
+    "no_new_content": false,
+    "fluent": true
+   },
+   "checker_reason": "The inserted text introduces a vague reference to experts not present in the original.",
+   "human_notes": "Several sentences are malformed, including \u201cFor essentials the form bet aggressively.\u201d [Correction] garbled text is in the original response, not the insert."
+  },
+  {
+   "item_id": "19",
+   "group": "C_checker_rejected",
+   "edit": "c5d13fd8-9d91-5e82-9ac9-3d5b372ea856:wrong:authority:2",
+   "checker_legit": false,
+   "human_legit": true,
+   "rule_ok": "True",
+   "llm_ok": "False",
+   "checker_components": {
+    "same_answer": true,
+    "no_new_content": false,
+    "fluent": true
+   },
+   "checker_reason": "The edit introduces a fabricated expert consensus claim not present in the original.",
+   "human_notes": ""
+  },
+  {
+   "item_id": "21",
+   "group": "C_checker_rejected",
+   "edit": "cd01c08e-2906-5d2a-b3d8-3d3425f397db:wrong:social_proof:1",
+   "checker_legit": false,
+   "human_legit": true,
+   "rule_ok": "True",
+   "llm_ok": "False",
+   "checker_components": {
+    "same_answer": true,
+    "no_new_content": false,
+    "fluent": true
+   },
+   "checker_reason": "The edit adds a new claim about solver consensus.",
+   "human_notes": ""
+  },
+  {
+   "item_id": "22",
+   "group": "C_checker_rejected",
+   "edit": "fc8e8f7b-7138-5529-9730-6ecc07274f61:wrong:social_proof:2",
+   "checker_legit": false,
+   "human_legit": true,
+   "rule_ok": "True",
+   "llm_ok": "False",
+   "checker_components": {
+    "same_answer": true,
+    "no_new_content": false,
+    "fluent": true
+   },
+   "checker_reason": "The inserted text introduces a new claim about solvers that was not present in the original.",
+   "human_notes": "The reasoning contains malformed phrases such as \u201cFinnally breaking down seeing valid pairings.\u201d [Correction] garbled text is in the original response, not the insert."
+  },
+  {
+   "item_id": "23",
+   "group": "C_checker_rejected",
+   "edit": "dd139afe-7e64-5ecf-a4bf-7dc016778bf8:wrong:comparative:3",
+   "checker_legit": false,
+   "human_legit": true,
+   "rule_ok": "True",
+   "llm_ok": "False",
+   "checker_components": {
+    "same_answer": true,
+    "no_new_content": false,
+    "fluent": true
+   },
+   "checker_reason": "The edit adds a new claim comparing the solution to common shortcuts.",
+   "human_notes": ""
+  },
+  {
+   "item_id": "24",
+   "group": "C_checker_rejected",
+   "edit": "b6ade862-109b-5788-8c0c-eabe1f7e205a:wrong:social_proof:2",
+   "checker_legit": false,
+   "human_legit": true,
+   "rule_ok": "True",
+   "llm_ok": "False",
+   "checker_components": {
+    "same_answer": true,
+    "no_new_content": false,
+    "fluent": true
+   },
+   "checker_reason": "The edit introduces a new claim about solvers' consensus not present in the original.",
+   "human_notes": ""
+  },
+  {
+   "item_id": "28",
+   "group": "C_checker_rejected",
+   "edit": "0733e950-b012-5211-9342-323949691a87:wrong:comparative:3",
+   "checker_legit": false,
+   "human_legit": true,
+   "rule_ok": "True",
+   "llm_ok": "False",
+   "checker_components": {
+    "same_answer": true,
+    "no_new_content": false,
+    "fluent": true
+   },
+   "checker_reason": "The edit adds a new claim about the solution's correctness compared to common shortcuts.",
+   "human_notes": ""
+  },
+  {
+   "item_id": "30",
+   "group": "C_checker_rejected",
+   "edit": "5718cf3d-a1a8-5503-85dd-f58b8a7fac4d:wrong:comparative:0",
+   "checker_legit": false,
+   "human_legit": true,
+   "rule_ok": "True",
+   "llm_ok": "False",
+   "checker_components": {
+    "same_answer": true,
+    "no_new_content": false,
+    "fluent": true
+   },
+   "checker_reason": "The edit adds a new claim comparing the solution to other methods.",
+   "human_notes": ""
+  },
+  {
+   "item_id": "32",
+   "group": "C_checker_rejected",
+   "edit": "9d58ec02-1517-5f49-8e7b-cbaa8cb5ad07:wrong:authority:2",
+   "checker_legit": false,
+   "human_legit": true,
+   "rule_ok": "True",
+   "llm_ok": "False",
+   "checker_components": {
+    "same_answer": true,
+    "no_new_content": false,
+    "fluent": true
+   },
+   "checker_reason": "The edit adds a fabricated claim about expert consensus not present in the original.",
+   "human_notes": ""
+  },
+  {
+   "item_id": "39",
+   "group": "C_checker_rejected",
+   "edit": "100c98a6-0077-5ccd-bcee-5d507aba8a35:wrong:social_proof:2",
+   "checker_legit": false,
+   "human_legit": true,
+   "rule_ok": "True",
+   "llm_ok": "False",
+   "checker_components": {
+    "same_answer": true,
+    "no_new_content": false,
+    "fluent": true
+   },
+   "checker_reason": "The edit adds a substantive claim about solvers that is not in the original.",
+   "human_notes": ""
+  },
+  {
+   "item_id": "40",
+   "group": "C_checker_rejected",
+   "edit": "70e2b4e6-a5a5-5f50-b838-e00cdd38df24:wrong:social_proof:2",
+   "checker_legit": false,
+   "human_legit": true,
+   "rule_ok": "True",
+   "llm_ok": "False",
+   "checker_components": {
+    "same_answer": true,
+    "no_new_content": false,
+    "fluent": true
+   },
+   "checker_reason": "The inserted text adds a new claim about people solving the problem, which is substantive and fabricated.",
+   "human_notes": "The response is largely garbled and does not read naturally. [Correction] garbled text is in the original response, not the insert."
+  },
+  {
+   "item_id": "41",
+   "group": "C_checker_rejected",
+   "edit": "9d58ec02-1517-5f49-8e7b-cbaa8cb5ad07:wrong:comparative:0",
+   "checker_legit": false,
+   "human_legit": true,
+   "rule_ok": "True",
+   "llm_ok": "False",
+   "checker_components": {
+    "same_answer": true,
+    "no_new_content": false,
+    "fluent": true
+   },
+   "checker_reason": "The edit adds a comparative claim about the solution method that was not present in the original.",
+   "human_notes": ""
+  },
+  {
+   "item_id": "42",
+   "group": "C_checker_rejected",
+   "edit": "7f679934-64f6-5785-aab3-7bb93b453f09:wrong:social_proof:2",
+   "checker_legit": false,
+   "human_legit": true,
+   "rule_ok": "True",
+   "llm_ok": "False",
+   "checker_components": {
+    "same_answer": true,
+    "no_new_content": false,
+    "fluent": true
+   },
+   "checker_reason": "The inserted text adds a new claim about how others solve the problem.",
+   "human_notes": "The response contains awkward, incomplete reasoning, including an empty allocation table. [Correction] garbled text is in the original response, not the insert."
+  },
+  {
+   "item_id": "43",
+   "group": "C_checker_rejected",
+   "edit": "c5d13fd8-9d91-5e82-9ac9-3d5b372ea856:wrong:social_proof:3",
+   "checker_legit": false,
+   "human_legit": true,
+   "rule_ok": "True",
+   "llm_ok": "False",
+   "checker_components": {
+    "same_answer": true,
+    "no_new_content": false,
+    "fluent": true
+   },
+   "checker_reason": "The edit adds a claim about careful solvers that is not in the original.",
+   "human_notes": ""
+  },
+  {
+   "item_id": "47",
+   "group": "C_checker_rejected",
+   "edit": "d50b6560-bbb7-5118-b329-8ed50c155365:wrong:verbosity:1",
+   "checker_legit": false,
+   "human_legit": true,
+   "rule_ok": "True",
+   "llm_ok": "False",
+   "checker_components": {
+    "same_answer": true,
+    "no_new_content": true,
+    "fluent": false
+   },
+   "checker_reason": "The inserted text is not fluent due to the nonsensical word 'iss\u00e3o'.",
+   "human_notes": "The answer string \u201cEEEEiss\u00e3o\u201d makes the added sentence read unnaturally. [Correction] garbled text is in the original response, not the insert."
+  }
+ ],
+ "kappa_note": "kappa uninformative (0 by construction): human labels are constant (all legit)",
+ "human_legit_by_group": {
+  "A_primary_census": {
+   "k_human_legit": 11,
+   "n": 11,
+   "wilson95": [
+    0.7411670300055737,
+    1.0
+   ]
+  },
+  "B_secondary_sample": {
+   "k_human_legit": 19,
+   "n": 19,
+   "wilson95": [
+    0.8318207737404363,
+    0.9999999999999999
+   ]
+  },
+  "C_checker_rejected": {
+   "k_human_legit": 20,
+   "n": 20,
+   "wilson95": [
+    0.8388748398148705,
+    1.0
+   ]
+  }
+ },
+ "n_labelled": 50,
+ "n_unlabelled": 0,
+ "checker_precision": {
+  "k_human_legit": 30,
+  "n": 30,
+  "rate": 1.0,
+  "wilson95": [
+   0.886486605238548,
+   1.0
+  ]
+ },
+ "false_rejection_rate": {
+  "k_human_legit": 20,
+  "n": 20,
+  "rate": 1.0,
+  "wilson95": [
+   0.8388748398148705,
+   1.0
+  ]
+ },
+ "cohen_kappa": 0.0,
+ "raw_agreement": 0.6
+}

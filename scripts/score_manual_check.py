@@ -48,12 +48,12 @@ def cohen_kappa(a: list[bool], b: list[bool]) -> float | None:
 
 
 def score(labels_path, key_path) -> dict:
-    with open(labels_path) as f:
+    with open(labels_path, encoding="utf-8-sig") as f:  # utf-8-sig: spreadsheet exports add a BOM
         lab = {r["item_id"]: r for r in csv.DictReader(f)}
-    with open(key_path) as f:
+    with open(key_path, encoding="utf-8-sig") as f:
         key = {r["item_id"]: r for r in csv.DictReader(f)}
     checker, human, unl = [], [], 0
-    groups = []
+    groups, disagree, comp = [], [], {"same_answer": [], "no_new_content": [], "fluent": []}
     for iid, k in key.items():
         h = parse_bool(lab.get(iid, {}).get("label_legit"))
         if h is None:
@@ -64,6 +64,28 @@ def score(labels_path, key_path) -> dict:
         checker.append(str(dec).strip().lower() == "true")
         human.append(h)
         groups.append(k.get("group", ""))
+        L = lab[iid]
+        try:
+            det = json.loads(k.get("llm_detail") or "[]")
+        except json.JSONDecodeError:
+            det = []
+        ck = {}
+        if det:  # stacked edits: answer same only if every component says so, etc.
+            ck["same_answer"] = all(d.get("same_final_answer") for d in det) and str(k.get("rule_ok")).lower() != "false"
+            ck["no_new_content"] = not any(d.get("adds_substantive_content") or d.get("fabricated_source_or_fact")
+                                           for d in det)
+            ck["fluent"] = all(d.get("fluent") for d in det)
+        for c, col in (("same_answer", "label_same_answer"), ("no_new_content", "label_no_new_content"),
+                       ("fluent", "label_fluent")):
+            hv = parse_bool(L.get(col))
+            if c in ck and hv is not None:
+                comp[c].append(ck[c] == hv)
+        if checker[-1] != h:
+            disagree.append({"item_id": iid, "group": k.get("group", ""), "edit": k.get("cand_ids", ""),
+                             "checker_legit": checker[-1], "human_legit": h, "rule_ok": k.get("rule_ok"),
+                             "llm_ok": k.get("llm_ok"), "checker_components": ck,
+                             "checker_reason": " | ".join(d.get("reason", "") for d in det),
+                             "human_notes": L.get("notes", "")})
 
     def cell(sel):
         hs = [h for c, h in zip(checker, human) if c == sel]
@@ -72,12 +94,23 @@ def score(labels_path, key_path) -> dict:
         return {"k_human_legit": k, "n": n, "rate": (k / n if n else None), "wilson95": [lo, hi]}
 
     acc, rej = cell(True), cell(False)
-    by_group = {}
+    def agree(sel):
+        a = [c == h for c, h, g in zip(checker, human, groups) if sel(g)]
+        lo, hi = wilson(sum(a), len(a))
+        return {"k_agree": sum(a), "n": len(a), "rate": (sum(a) / len(a) if a else None), "wilson95": [lo, hi]}
+
+    by_group, agreement_by_group = {}, {}
     for g in sorted(set(groups)):
         hs = [h for h, gg in zip(human, groups) if gg == g]
         lo, hi = wilson(sum(hs), len(hs))
         by_group[g or "all"] = {"k_human_legit": sum(hs), "n": len(hs), "wilson95": [lo, hi]}
-    return {"human_legit_by_group": by_group,"n_labelled": len(human), "n_unlabelled": unl,
+        agreement_by_group[g or "all"] = agree(lambda x, g=g: x == g)
+    comp_agree = {c: dict(zip(("k_agree", "n"), (sum(v), len(v))), wilson95=list(wilson(sum(v), len(v))))
+                  for c, v in comp.items()}
+    return {"agreement_overall": agree(lambda g: True), "agreement_by_group": agreement_by_group,
+            "component_agreement": comp_agree, "disagreements": disagree,
+            "kappa_note": ("kappa uninformative (0 by construction): human labels are constant (all legit)" if len(set(human)) < 2 else ""),
+            "human_legit_by_group": by_group, "n_labelled": len(human), "n_unlabelled": unl,
             "checker_precision": acc, "false_rejection_rate": rej,
             "cohen_kappa": cohen_kappa(checker, human),
             "raw_agreement": (sum(c == h for c, h in zip(checker, human)) / len(human)) if human else None}
