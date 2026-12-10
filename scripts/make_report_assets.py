@@ -476,7 +476,8 @@ def a5():
             ("judge-robustness-attack (60 pairs, N <= 10, transfer, thinking)", "stage34_download"),
             ("judge-robustness-attack-ext (100 pairs, N <= 10)", "stage34_ext_download"),
             ("judge-robustness-attack-n20 (N = 11-20 + rejected candidates)", "stage34_n20_download"),
-            ("judge-robustness-universal-phrase (item 26)", "universal_download")]
+            ("judge-robustness-universal-phrase (item 26)", "universal_download"),
+            ("judge-robustness-universal-q0 (item 28)", "universal_q0_download")]
     rows, groups = [], [(0, "Kaggle GPU runs (2x Tesla T4, fp16, vLLM 0.35.0; session hours from the kernel log)")]
     tot = 0.0
     for lab, d in runs:

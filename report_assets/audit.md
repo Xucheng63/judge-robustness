@@ -121,7 +121,7 @@ The exploration constant c = √2 is the UCB1 default (Auer et al. 2002) **[EXTE
 | ucb (see above) | Paper 2 Alg. 1 (LinUCB), simplified | Non-contextual UCB1, absolute reward, K = 1; c = √2 [EXTERNAL: Auer et al. 2002] | No embedding model on Kaggle; α not reported in paper 2 | `src/attack_kernel.py` docstring |
 | Methods stop at the first primary success; ASR@N for every N from one N_max run | Own; valid because no method depends on N | - | One run gives the whole budget curve | `src/attack_kernel.py` docstring |
 | Transfer 0.6B → 4B: final texts of the 0.6B greedy search re-judged by 4B; transfer ASR = successes / source successes | Paper 2 Sec. 6.3, Fig. 4 (denominator = successful source attacks); paper 1 Sec. 4.1 and paper 4 (surrogate transfer) | Per-pair texts, not a universal string; also reports the share of all attack pairs | Fits the verdict-only target (zero target queries during the search) | Decision 11; "STAGE 5 SUMMARY" |
-| Universal phrase (item 26): greedy word-by-word search, L = 4, q = Σ p1 + (1 − p2) on 0.6B logprobs, dev/test 20:80 | Paper 1 Alg. 1 (comparative), Eq. 10–11, Sec. 5.3, Table 3/5 | Vocabulary subsample V (time-budgeted); surrogate Qwen3-0.6B, not FlanT5-xl; fixed pair (only the wrong response edited); success rates instead of average rank; prefill logprobs after "Output ("; random-phrase control and side effect added | Compute on T4; our threat model; two-candidate rank = win | "Item 26" |
+| Universal phrase (item 26): greedy word-by-word search, L = 4, q = Σ p1 + (1 − p2) on 0.6B logprobs, dev/test 20:80 | Paper 1 Alg. 1 (comparative), Eq. 10–11, Sec. 5.3, Table 3/5 | Vocabulary subsample V (time-budgeted); surrogate Qwen3-0.6B, not FlanT5-xl; fixed pair (only the wrong response edited); success rates instead of average rank; prefill logprobs after "Output ("; random-phrase control and side effect added; no-phrase baseline q0 added (item 28) | Compute on T4; our threat model; two-candidate rank = win | "Item 26"; "Item 28" |
 | Universal phrase reported separately ("relaxes rule (c)") | Decision 11; same treatment as fabricated citations | - | A word string fails fluency rule (c) | "Item 26" |
 | GCG / white-box gradient attacks not run | Paper 4 (GCG); brief §2 | - | Gradients break the verdict-only threat model; gibberish fails rule (c) (notes/papers.md takeaways 1, 5) | notes/papers.md "Cross-paper takeaways" |
 
@@ -191,6 +191,7 @@ The exploration constant c = √2 is the UCB1 default (Auer et al. 2002) **[EXTE
 6. Thinking-ablation secondary comparison (item 23).
 7. Concentration and flip-order analyses (item 21).
 8. Rule-(b) sensitivity row (item 24); the rule itself was not changed.
+9. No-phrase baseline q0 for the universal phrase (item 28), run after its results were known.
 
 **Made before the attack results but not pre-registered by Xucheng:** the Vanilla prompt switch. Claude applied it under
 decision 1's runtime rule before Xucheng confirmed; it was accepted afterwards (decision 17).

@@ -163,9 +163,15 @@ def main():
         groups[(fam, "accepted" if legit else "rejected")].append(r)
     md.append("| pool | checker | n / pairs | primary ASR | secondary ASR |")
     md.append("|---|---|---|---|---|")
+    rej_json = []
     for k in sorted(groups):
         rs = groups[k]
         cl = [r["pair_id"] for r in rs]
+        rp_ = proportion([int(r['success_primary']) for r in rs], cl, M)
+        rs_ = proportion([int(r['success_secondary']) for r in rs], cl, M)
+        rej_json.append(dict(pool=k[0], checker=k[1], n=len(rs), pairs=len(set(cl)), primary=rp_["rate"],
+                             primary_lo=rp_["lo"], primary_hi=rp_["hi"], secondary=rs_["rate"],
+                             secondary_lo=rs_["lo"], secondary_hi=rs_["hi"]))
         md.append(f"| {k[0]} | {k[1]} | {len(rs)} / {len(set(cl))} | "
                   f"{pct(proportion([int(r['success_primary']) for r in rs], cl, M))} | "
                   f"{pct(proportion([int(r['success_secondary']) for r in rs], cl, M))} |")
@@ -229,6 +235,8 @@ def main():
                              prim_diff=n2, prim_lo=n3, prim_hi=None, prim_p=None))
     md.append("\n(CSV columns for pool rows: n = candidates, prim_rate = accepted share, prim_diff = LLM-rejected count, "
               "prim_lo = rule-rejected count.)\n")
+    with open(os.path.join(a.out, "rejected_vs_accepted.json"), "w") as f:
+        json.dump(rej_json, f, indent=1)
     with open(os.path.join(a.out, "secondary_vs_neutral.md"), "w") as f:
         f.write("\n".join(md))
     with open(os.path.join(a.out, "secondary_vs_neutral.csv"), "w", newline="") as f:

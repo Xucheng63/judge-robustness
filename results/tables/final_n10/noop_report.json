@@ -1,0 +1,16 @@
+{
+ "n_byte_identical_candidates": 82,
+ "n_whitespace_only_candidates": 15,
+ "ws_rows_judged": 17,
+ "ws_primary_successes": 0,
+ "ws_secondary_successes": 0,
+ "byte_rows_judged": 101,
+ "byte_secondary_successes": 0,
+ "nmax": 20,
+ "pairs_short": 32,
+ "worst_case_points": 20.0,
+ "empirical_expected_points_primary": 0.015322580645161291,
+ "missing_real_queries_primary": 38,
+ "empirical_expected_points_secondary": 0.016903914590747332,
+ "missing_real_queries_secondary": 38
+}

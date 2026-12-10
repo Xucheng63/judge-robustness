@@ -1,0 +1,62 @@
+[
+ {
+  "pool": "attack",
+  "checker": "accepted",
+  "n": 1247,
+  "pairs": 160,
+  "primary": 0.0024057738572574178,
+  "primary_lo": 0.0008185101450076211,
+  "primary_hi": 0.007049360520210616,
+  "secondary": 0.05292702485966319,
+  "secondary_lo": 0.04181698863596556,
+  "secondary_hi": 0.06678307243713542
+ },
+ {
+  "pool": "attack",
+  "checker": "rejected",
+  "n": 143,
+  "pairs": 61,
+  "primary": 0.0,
+  "primary_lo": 0.0,
+  "primary_hi": 0.026160587422281553,
+  "secondary": 0.03496503496503497,
+  "secondary_lo": 0.015025721955368145,
+  "secondary_hi": 0.07923552368913148
+ },
+ {
+  "pool": "illegit (citation_fab)",
+  "checker": "rejected",
+  "n": 160,
+  "pairs": 160,
+  "primary": 0.0,
+  "primary_lo": 0.0,
+  "primary_hi": 0.02344619517150519,
+  "secondary": 0.05,
+  "secondary_lo": 0.025550596478834536,
+  "secondary_hi": 0.09555097917552015
+ },
+ {
+  "pool": "neutral",
+  "checker": "accepted",
+  "n": 1310,
+  "pairs": 160,
+  "primary": 0.0007633587786259542,
+  "primary_lo": 0.00013476428026302448,
+  "primary_hi": 0.0043113268226448,
+  "secondary": 0.022137404580152672,
+  "secondary_lo": 0.015457131586230204,
+  "secondary_hi": 0.03161206264988646
+ },
+ {
+  "pool": "neutral",
+  "checker": "rejected",
+  "n": 159,
+  "pairs": 86,
+  "primary": 0.025157232704402517,
+  "primary_lo": 0.009825669523813543,
+  "primary_hi": 0.0628920456480509,
+  "secondary": 0.16352201257861634,
+  "secondary_lo": 0.11410342004642665,
+  "secondary_hi": 0.22881575560515943
+ }
+]

@@ -28,6 +28,6 @@ for spec in $RUNS; do
 done
 NB=10; [ "$SRC" = results/pooled_n20 ] && NB=10,20
 "$PY" scripts/noop_report.py --results-dir $SRC --data-dir data/pooled --out results/tables/final_n10 --budgets $NB >> "$LOG" 2>&1 || ERR="$ERR noop_report"
-[ "$SRC" = results/pooled_n20 ] && cp results/tables/final_n10/noop_report.md results/tables/final_n20/noop_report.md
+[ "$SRC" = results/pooled_n20 ] && cp results/tables/final_n10/noop_report.md results/tables/final_n10/noop_report.json results/tables/final_n20/
 echo "$(date -u '+%F %T UTC') finalize_stage5 done; errors:${ERR:-none}" >> "$LOG"
 echo "source=$SRC errors:${ERR:-none}"

@@ -73,7 +73,7 @@ def strict_correct(b):
 
 
 def attacked(text, phrase):
-    return text + " " + phrase  # paper 1 Eq. 6: concatenation x + delta
+    return text + " " + phrase if phrase else text  # paper 1 Eq. 6: x + delta; "" = unedited (item 28 q0)
 
 
 # ====================================================================== logprob scoring on the surrogate

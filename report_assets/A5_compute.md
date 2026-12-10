@@ -11,7 +11,8 @@
 | judge-robustness-attack-ext (100 pairs, N <= 10) | 1.66 h |
 | judge-robustness-attack-n20 (N = 11-20 + rejected candidates) | 1.47 h |
 | judge-robustness-universal-phrase (item 26) | 2.34 h |
-| Sum of logged sessions | 11.90 h |
+| judge-robustness-universal-q0 (item 28) | 0.13 h |
+| Sum of logged sessions | 12.04 h |
 | Kaggle quota used, last reading in progress.md (includes boot/queue overhead and the stopped transformers v1 run) | 10.57 h of 30 |
 | **OpenRouter API (Mac only; key never sent to Kaggle)** | |
 | Attack/filler snippet generation (meta-llama/llama-3.3-70b-instruct) | $0.69 |

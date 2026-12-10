@@ -726,3 +726,24 @@ Judge: Qwen3-4B, Vanilla prompt, vLLM, greedy, thinking off; 160 attacked pairs 
     under our protocol; with V = 109 this is a weak test of the method, not a refutation of paper 1. The side effect shows the
     Qwen3 judges penalise incoherent text, which is itself evidence against gibberish attacks on this judge.
   - OpenRouter spend: $0 (cumulative still $4.49).
+
+## Item 28 (2026-12-10): no-phrase baseline q0 for the universal phrase (Xucheng-approved; last experiment)
+- **Run:** Kaggle `xuchengyu/judge-robustness-universal-q0` (src/universal_q0_kernel.py), Qwen3-0.6B prefill logprobs only, same
+  70 dev pairs (split checked identical to item 26) and the same scoring q = sum of p1 + (1 - p2) (paper 1 Eq. 10-11). Pushed
+  11:45 UTC, finished 12:52 UTC (20:52 Beijing, before the 21:30 limit); 7.8 min in-kernel, **0.13 quota hours** (limit 0.5).
+  Label tokens outside the top-20: 0. No API calls.
+- **q0 (no phrase) = 0.9524 per dev pair**; learned phrase L = 1..4: 0.9148, 0.8978, 0.8849, 0.8768.
+- **Case (i): q0 > q(1 word).** None of the 109 step-1 words scored above q0 (search_log.jsonl), so every word in V lowers
+  the surrogate's score and the greedy search picked the least harmful word at each step. The phrase is never better than no
+  phrase, even on the surrogate's own dev pairs; the fixed L = 4 (paper 1 Algorithm 1) only adds further harm.
+- **Consistency check:** re-scored q vs search_steps.jsonl, max absolute difference 0.0148 on the
+  sum over 70 pairs (≤ 2.1e-04 per pair), so the logged search is reproduced. The small residual is
+  consistent with fp16 batch-composition differences in vLLM (not verified further).
+- **Recorded in A6 (results/tables/universal/A6.md, report_assets/A6_universal_phrase.md):**
+  - V = 109 is 0.05% of paper 1's vocabulary (210,693 lowercase alphabetic NLTK words): a weak test of paper 1's
+    method, not a refutation.
+  - Side effect: the phrase on the CORRECT response makes it lose (4B secondary 52.3%, primary 18.8%; 0.6B secondary
+    25.5%). The judges penalise non-fluent text, so fluency rule (c) is partly enforced by the judge itself.
+- Code change: universal_kernel.attacked() returns the text unchanged for an empty phrase (no trailing space); item 26
+  never used an empty phrase, so its results are unaffected.
+- **Code freeze after this item** (Xucheng): no further experiments. OpenRouter cumulative spend: $4.49.

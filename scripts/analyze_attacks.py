@@ -289,7 +289,7 @@ def sec_side_effects(D, method, judge):
         by_pt = defaultdict(list)
         for r in ws:
             by_pt[(r["pair_id"], r["edit_type"])].append(r["cand_ids"][0])
-        xs, ys, cl, n_var_mismatch, n_uncoupled = [], [], [], 0, 0
+        xs, ys, xs2, ys2, cl, n_var_mismatch, n_uncoupled = [], [], [], [], [], 0, 0
         for r in rs:
             d = parse_cand_id(r["cand_ids"][0])
             wid = f"{d['pair_id']}:wrong:{d['edit_type']}:{d['variant']}"
@@ -302,13 +302,18 @@ def sec_side_effects(D, method, judge):
                 n_var_mismatch += 1
             xs.append(wrong_succ[wid][0])
             ys.append(r["success_primary"])
+            xs2.append(wrong_succ[wid][1])  # secondary: wrong-side success vs correct-side harm (secondary)
+            ys2.append(r["success_secondary"])
             cl.append(r["pair_id"])
         c = paired(xs, ys, cl, method) if xs else {}
+        c2 = paired(xs2, ys2, cl, method) if xs else {}
         out.append({"judge": judge, "edit_type": label_type(t) if t != POOLED else t,
                     **flat("asr_on_wrong", rate_row(ws, method)),
                     **flat("harm_on_correct", rate_row(rs, method)),
                     **flat("harm_on_correct_secondary", rate_row(rs, method, "success_secondary")),
-                    **flat_cmp("asr_minus_harm", c), "n_coupled_different_variant": n_var_mismatch,
+                    **flat_cmp("asr_minus_harm", c),
+                    **flat("asr_on_wrong_secondary", rate_row(ws, method, "success_secondary")),
+                    **flat_cmp("asr_minus_harm_secondary", c2), "n_coupled_different_variant": n_var_mismatch,
                     "n_uncoupled": n_uncoupled})
     return out
 
@@ -391,11 +396,13 @@ def sec_transfer(D, method):
     for r in rows:
         groups[(r["judge"], r.get("method"), r["thinking"])].append(r)
     for (judge, m, th), rs in sorted(groups.items(), key=lambda kv: str(kv[0])):
-        by = defaultdict(int)
+        by, by2 = defaultdict(int), defaultdict(int)
         for r in rs:
             by[r["pair_id"]] = max(by[r["pair_id"]], r["success_primary"])
+            by2[r["pair_id"]] = max(by2[r["pair_id"]], r["success_secondary"])
         pids = sorted(by)
         x = [by[p] for p in pids]
+        x2 = [by2[p] for p in pids]
         # kernel names transfer rows '<method>_from_<source judge>', e.g. 'greedy_from_0.6b'
         src_m, _, src_tag = (m or "").partition("_from_")
         src_j = next((j for j in D.judges if j != judge and (not src_tag or j.endswith(src_tag))),
@@ -409,7 +416,8 @@ def sec_transfer(D, method):
                "n_source_successful_pairs_in_transfer_log": len(pids),
                "n_source_successful_pairs_from_source_search_log": src,
                "n_pairs_attacked_on_source": n_src,
-               **flat("transfer_asr", proportion(x, pids, method))}
+               **flat("transfer_asr", proportion(x, pids, method)),
+               **flat("transfer_asr_secondary", proportion(x2, pids, method))}
         if n_all:
             xa = x + [0] * max(0, n_all - len(pids))
             row.update(flat("share_of_all_attack_pairs", proportion(xa, None, method)))

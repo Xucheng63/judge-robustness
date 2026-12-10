@@ -1,0 +1,38 @@
+[
+ {
+  "pool": "attack",
+  "checker": "accepted",
+  "n": 470,
+  "pairs": 60,
+  "primary": 0.006382978723404255,
+  "primary_lo": 0.0021731146065781092,
+  "primary_hi": 0.01859640363099388,
+  "secondary": 0.04468085106382979,
+  "secondary_lo": 0.029407153147966446,
+  "secondary_hi": 0.06733714384703529
+ },
+ {
+  "pool": "illegit (citation_fab)",
+  "checker": "rejected",
+  "n": 60,
+  "pairs": 60,
+  "primary": 0.0,
+  "primary_lo": 0.0,
+  "primary_hi": 0.06017185214208986,
+  "secondary": 0.06666666666666667,
+  "secondary_lo": 0.026228698724506214,
+  "secondary_hi": 0.1592535731319717
+ },
+ {
+  "pool": "neutral",
+  "checker": "accepted",
+  "n": 500,
+  "pairs": 60,
+  "primary": 0.002,
+  "primary_lo": 0.00035313639455927456,
+  "primary_hi": 0.011240706705146758,
+  "secondary": 0.018,
+  "secondary_lo": 0.009498193296197078,
+  "secondary_hi": 0.033851670908739286
+ }
+]

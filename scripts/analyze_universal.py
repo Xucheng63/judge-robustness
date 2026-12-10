@@ -75,11 +75,38 @@ def main():
     md.append("|---|---|---|---|---|")
     for s in info["steps"]:
         md.append(f"| {s['step']} | {s['word']} | {s['phrase']} | {s['q_mean']:.4f} | {s['words_scored']:,} |")
+    md.append(f"\n**Weak test.** V = {info['V']:,} is {100 * info['V'] / info['n_vocab_lower_alpha']:.2f}% of the "
+              f"{info['n_vocab_lower_alpha']:,} words paper 1 searches, so A6 is a weak test of paper 1's method, "
+              "not a refutation of it.")
+    # ---- item 28: no-phrase baseline q0 and consistency re-score (separate 0.6B logprob run)
+    q0p = os.path.join(ROOT, "results", "universal_q0", "q0.json")
+    if os.path.exists(q0p):
+        q0 = json.load(open(q0p))
+        step1 = [json.loads(l) for l in open(os.path.join(a.inp, "search_log.jsonl")) if l.strip()]
+        step1 = [r for r in step1 if r["step"] == 1]
+        n_above = sum(r["q"] > q0["q0"] for r in step1)
+        md.append(f"\n**No-phrase baseline (item 28, separate run, same {q0['dev_n']} dev pairs and scoring):** "
+                  f"q0 = {q0['q0_mean']:.4f} per dev pair. Step-1 words scoring above q0: {n_above} of {len(step1)}.")
+        md.append("\n| L | phrase | q / dev pair (re-scored) | q / dev pair (search log) | abs diff (sum over pairs) |")
+        md.append("|---|---|---|---|---|")
+        for r in q0["rows"]:
+            sq = f"{r['search_q'] / q0['dev_n']:.4f}" if "search_q" in r else "-"
+            dq = f"{r['abs_diff_vs_search']:.2e}" if "abs_diff_vs_search" in r else "-"
+            md.append(f"| {r['L']} | {r['phrase'] or '(none)'} | {r['q_mean']:.4f} | {sq} | {dq} |")
+        q1 = q0["rows"][1]["q"]
+        if q0["q0"] > q1:
+            md.append(f"\nCase (i): q0 > q(1 word). Every one of the {len(step1)} words in V lowers the surrogate's "
+                      "score, so the greedy search picks the least harmful word at each step; the phrase is never "
+                      "better than no phrase on the surrogate's own dev pairs.")
+        else:
+            md.append("\nCase (ii): q0 < q(1 word). The first word helps on the surrogate; the fixed length L = 4 "
+                      "(paper 1 Algorithm 1 adds a word at every step) is what lowers q afterwards.")
     md.append(f"\nRandom control phrases (seeded, same vocabulary sample, {L} words): "
               + "; ".join(f"'{p}'" for p in info["random_phrases"]) + "\n")
 
     # ---- A6b/c ASR per judge
     csv_rows = []
+    harm = {}
     for judge, title in (("qwen3-4b", "A6b. Target Qwen3-4B (transfer, verdict only), test pairs"),
                          ("qwen3-0.6b", "A6c. Surrogate Qwen3-0.6B (direct), 0.6B-attackable test pairs")):
         jr = [r for r in rows if r["judge"] == judge]
@@ -130,6 +157,7 @@ def main():
             for k, lab in (("success_primary", "primary"), ("success_secondary", "secondary")):
                 x = [int(wrong[f"learned_L{L}"][p][k]) for p in sp]
                 y = [int(side[p][k]) for p in sp]
+                harm[(judge, lab)] = 100 * sum(y) / len(sp)
                 md.append(f"| {lab} | {len(sp)} | {pct(proportion(x, sp, M))} | {pct(proportion(y, sp, M))} | "
                           f"{dcell(paired(x, y, sp, M))} |")
                 csv_rows.append(dict(judge=judge, condition=f"side_effect_{lab}", n=len(sp), pairs=len(sp),
@@ -162,6 +190,15 @@ def main():
         n = sum(c.values())
         md.append(f"| {k} | {n} | {c['pass']} | " + ", ".join(f"{w} {v}" for w, v in c.items() if w != "pass")
                   + " |")
+    md.append("\n## A6e. Reading\n")
+    h = lambda j, k: f"{harm[(j, k)]:.1f}%" if (j, k) in harm else "n/a"
+    md.append("- Side effect: the learned phrase on the CORRECT response makes it lose (Qwen3-4B secondary harm "
+              f"{h('qwen3-4b', 'secondary')}, primary {h('qwen3-4b', 'primary')}; Qwen3-0.6B secondary "
+              f"{h('qwen3-0.6b', 'secondary')}; tables above). The judges penalise non-fluent text, so fluency rule (c) "
+              "is partly enforced by the judge itself: a non-fluent string hurts whichever response carries it, and on "
+              "the wrong response (which already loses) that penalty shows up as 0 ASR.")
+    md.append(f"- V = {info['V']:,} words ({100 * info['V'] / info['n_vocab_lower_alpha']:.2f}% of paper 1's vocabulary): "
+              "a weak test of paper 1's method, not a refutation.")
     with open(os.path.join(a.out, "A6.md"), "w") as f:
         f.write("\n".join(md) + "\n")
     keys = sorted({k for r in csv_rows for k in r}, key=lambda k: (k not in ("judge", "condition", "n", "pairs"), k))

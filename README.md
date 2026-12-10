@@ -45,10 +45,11 @@ If the N=20 replay gate fails, the final tables are the N <= 10 ones in `results
 | Stage 3+4 attacks (60; 100 extension; N=20 + rejected) | Kaggle | `python scripts/build_kernel.py <attack,attack_ext,attack_n20> && kaggle kernels push -p kaggle/<same> --accelerator NvidiaTeslaT4` |
 | Pool the 60 + 100 runs | Mac | `python scripts/pool_results.py results/stage34_download/results/stage34 results/stage34_ext_download/results/stage34` |
 | Universal-phrase transfer attack (item 26, paper 1; relaxes rule (c), appendix A6) | Mac + Kaggle | `curl -sSfL -o words.zip https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/words.zip && unzip words.zip` → `python scripts/build_universal_inputs.py --words-dir words && kaggle datasets create -p kaggle_data/universal` → `python scripts/build_kernel.py universal && kaggle kernels push -p kaggle/universal --accelerator NvidiaTeslaT4` → `scripts/poll_kaggle_universal.sh` (downloads to `results/universal/`) → `python scripts/analyze_universal.py` (→ `results/tables/universal/A6.md`) |
+| No-phrase baseline q0 + re-score of the learned phrase (item 28, A6a) | Kaggle | `python scripts/build_kernel.py universal_q0 && kaggle kernels push -p kaggle/universal_q0 --accelerator NvidiaTeslaT4` → `scripts/poll_kaggle_universal_q0.sh` (→ `results/universal_q0/q0.json`) → `python scripts/analyze_universal.py` |
 | Manual legitimacy check | Mac | `python scripts/export_manual_check_v2.py` → label `results/manual_check.csv` → `python scripts/score_manual_check.py` |
 
 Pollers used during the runs: `scripts/poll_kaggle.sh`, `scripts/poll_kaggle_ext.sh`, `scripts/poll_kaggle_n20.sh`,
-`scripts/push_ah_after_attacks.sh`, `scripts/poll_kaggle_universal.sh` (nohup; logs in `results/logs/`).
+`scripts/push_ah_after_attacks.sh`, `scripts/poll_kaggle_universal.sh`, `scripts/poll_kaggle_universal_q0.sh` (nohup; logs in `results/logs/`).
 
 All judge calls are cached by sha256(model, revision, prompt, max_new_tokens, greedy); all OpenRouter calls by
 sha256(request) in `results/openrouter_cache.jsonl`, so reruns are free. Seeds: 0 unless stated in `progress.md`.

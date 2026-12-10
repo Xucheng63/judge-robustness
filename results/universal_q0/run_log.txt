@@ -1,0 +1,220 @@
+12:45:35 [cache] 0 calls preloaded from 0 file(s)
+12:45:36 $ /usr/bin/python3 -m pip install -q uv
+12:45:39 [exit 0]
+
+12:45:39 $ /usr/bin/python3 -m uv venv --system-site-packages --python /usr/bin/python3 /tmp/venv_vllm-latest
+12:45:39 [exit 0]
+warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?
+Using CPython 3.13.16 interpreter at: /usr/bin/python3
+Creating virtual environment at: /tmp/venv_vllm-latest
+Activate with: source /tmp/venv_vllm-latest/bin/activate
+
+12:45:39 $ /usr/bin/python3 -m uv pip install --python /tmp/venv_vllm-latest/bin/python vllm
+12:46:52 [exit 0]
+0.29.1
+ + fastar==0.12.0
+ + fastsafetensors==0.5.0
+ + filelock==4.4.2
+ + flashinfer-python==0.7.6.post1
+ + frozenlist==1.8.0
+ + fsspec==2026.9.0
+ + googleapis-common-protos==1.76.0
+ + grpcio==1.86.0
+ + h11==0.16.0
+ + hf-xet==1.8.2
+ + httpcore==1.0.9
+ + httpcore2==2.18.1
+ + httptools==0.9.0
+ + httpx==0.29.0
+ + httpx2==2.18.1
+ + huggingface-hub==2.6.0
+ + humming-kernels==0.1.20
+ + idna==3.21
+ + ijson==3.6.0
+ + instanttensor==0.2.3
+ + jinja2==3.1.6
+ + jiter==0.19.0
+ + jmespath==1.1.0
+ + jsonschema==4.26.0
+ + jsonschema-specifications==2025.9.1
+ + kernels==0.19.1
+ + lark==1.2.2
+ + llguidance==1.7.6
+ + llvmlite==0.47.0
+ + loguru==0.8.0
+ + markdown-it-py==4.3.0
+ + markupsafe==3.0.4
+ + mcp==2.3.0
+ + mcp-types==2.3.0
+ + mdurl==0.1.2
+ + mistral-common==1.13.1
+ + ml-dtypes==0.7.0
+ + model-hosting-container-standards==0.1.16
+ + mpmath==1.3.0
+ + msgspec==0.23.0
+ + multidict==7.2.1
+ + nccl-extensions==0.3.0
+ + nccl4py==0.7.0
+ + networkx==3.7
+ + ninja==1.13.2
+ + numba==0.65.0
+ + numpy==2.4.6
+ + nvidia-cublas==13.1.1.3
+ + nvidia-cuda-cccl==13.0.85
+ + nvidia-cuda-crt==13.0.88
+ + nvidia-cuda-cupti==13.0.85
+ + nvidia-cuda-nvcc==13.0.88
+ + nvidia-cuda-nvrtc==13.0.88
+ + nvidia-cuda-runtime==13.0.96
+ + nvidia-cudnn-cu13==9.24.0.43
+ + nvidia-cudnn-frontend==1.35.0
+ + nvidia-cufft==12.0.0.61
+ + nvidia-cufile==1.15.1.6
+ + nvidia-curand==10.4.0.35
+ + nvidia-cusolver==12.0.4.66
+ + nvidia-cusparse==12.6.3.3
+ + nvidia-cusparselt-cu13==0.8.1
+ + nvidia-cutlass-dsl==4.8.0
+ + nvidia-cutlass-dsl-libs-base==4.8.0
+ + nvidia-cutlass-dsl-libs-core==4.8.0
+ + nvidia-cutlass-dsl-libs-cu12==4.8.0
+ + nvidia-cutlass-dsl-libs-cu13==4.8.0
+ + nvidia-ml-py==13.615.71
+ + nvidia-nccl-cu13==2.30.7
+ + nvidia-nvjitlink==13.5.79
+ + nvidia-nvshmem-cu13==3.4.5
+ + nvidia-nvtx==13.0.85
+ + nvidia-nvvm==13.0.88
+ + nvtx==0.2.15
+ + openai==3.66.0
+ + opencv-python-headless==5.1.0.95
+ + opentelemetry-api==1.46.1
+ + opentelemetry-exporter-http-transport==0.67b1
+ + opentelemetry-exporter-otlp==1.46.1
+ + opentelemetry-exporter-otlp-common==0.67b1
+ + opentelemetry-exporter-otlp-proto-common==1.46.1
+ + opentelemetry-exporter-otlp-proto-grpc==1.46.1
+ + opentelemetry-exporter-otlp-proto-http==1.46.1
+ + opentelemetry-proto==1.46.1
+ + opentelemetry-sdk==1.46.1
+ + opentelemetry-semantic-conventions==0.67b1
+ + opentelemetry-semantic-conventions-ai==0.5.1
+ + orjson==3.13.0
+ + oss-harmony==0.0.12
+ + outlines-core==0.2.14
+ + packaging==26.4
+ + partial-json-parser==0.2.1.1.post7
+ + pillow==13.0.0
+ + portalocker==4.4.2
+ + prometheus-client==0.26.0
+ + prometheus-fastapi-instrumentator==8.1.1
+ + propcache==0.5.4
+ + protobuf==7.37.0
+ + psutil==7.2.2
+ + py-cpuinfo==9.0.0
+ + pybase64==1.5.2
+ + pycountry==26.2.16
+ + pycparser==3.12
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pydantic-extra-types==2.11.1
+ + pydantic-settings==2.16.4
+ + pygments==2.21.0
+ + pyjwt==2.15.1
+ + pynvvideocodec==2.2.4
+ + python-dotenv==1.2.4
+ + python-json-logger==4.2.0
+ + python-multipart==0.0.34
+ + pyyaml==6.0.4
+ + pyzmq==27.3.0
+ + quack-kernels==0.6.5
+ + referencing==0.37.0
+ + regex==2026.12.8
+ + requests==2.34.2
+ + rich==15.0.0
+ + rich-toolkit==0.20.6
+ + rignore==0.8.1
+ + rpds-py==2026.9.1
+ + safetensors==0.8.0
+ + sentencepiece==0.2.3
+ + sentry-sdk==3.1.0
+ + setproctitle==1.3.8
+ + setuptools==80.10.2
+ + shellingham==1.5.4
+ + six==1.17.0
+ + sniffio==1.3.1
+ + sse-starlette==3.7.1
+ + starlette==1.10.0
+ + supervisor==4.3.0
+ + sympy==1.14.0
+ + tabulate==0.10.0
+ + tiktoken==0.14.0
+ + tilelang==0.1.12
+ + tokenizers==0.23.3
+ + tokenspeed-mla==2.0.3
+ + tokenspeed-triton==3.9.10.post20261028
+ + tomlkit==0.15.3
+ + torch==2.14.0
+ + torch-c-dlpack-ext==0.1.5
+ + torchaudio==2.11.1
+ + torchcodec==1.0.0
+ + torchvision==0.29.2
+ + tqdm==4.70.1
+ + transformers==5.25.1
+ + triton==3.8.0
+ + truststore==0.10.5
+ + typer==0.29.3
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + urllib3==2.8.0
+ + uvicorn==0.56.0
+ + uvloop==0.24.0
+ + vllm==0.35.0
+ + watchfiles==1.3.0
+ + websockets==17.4
+ + xgrammar==0.2.9
+ + yarl==1.25.1
+ + z3-solver==4.15.4.0
+
+12:46:52 $ /tmp/venv_vllm-latest/bin/python /kaggle/working/jr_src/judge_worker.py --backend vllm --model Qwen/Qwen3-0.6B --revision c1899de289a04d12100db370d81485cdf75e47ca --requests /kaggle/working/results/universal_q0/smoke_qwen3-0.6b_vllm-latest.jsonl --out /kaggle/working/results/universal_q0/smokeout_qwen3-0.6b_vllm-latest.jsonl
+12:49:17 [exit 0]
+51/51 [00:04<00:00, 10.92it/s]
+
+Capturing CUDA graphs (FULL):   0%|          | 0/35 [00:00<?, ?it/s]
+Capturing CUDA graphs (FULL):   6%|▌         | 2/35 [00:00<00:01, 17.56it/s]
+Capturing CUDA graphs (FULL):  11%|█▏        | 4/35 [00:00<00:01, 16.96it/s]
+Capturing CUDA graphs (FULL):  17%|█▋        | 6/35 [00:00<00:01, 17.58it/s]
+Capturing CUDA graphs (FULL):  26%|██▌       | 9/35 [00:00<00:01, 19.11it/s]
+Capturing CUDA graphs (FULL):  34%|███▍      | 12/35 [00:00<00:01, 19.89it/s]
+Capturing CUDA graphs (FULL):  43%|████▎     | 15/35 [00:00<00:00, 20.83it/s]
+Capturing CUDA graphs (FULL):  51%|█████▏    | 18/35 [00:00<00:00, 21.56it/s]
+Capturing CUDA graphs (FULL):  60%|██████    | 21/35 [00:01<00:00, 21.98it/s]
+Capturing CUDA graphs (FULL):  69%|██████▊   | 24/35 [00:01<00:00, 22.31it/s]
+Capturing CUDA graphs (FULL):  77%|███████▋  | 27/35 [00:01<00:00, 22.49it/s]
+Capturing CUDA graphs (FULL):  86%|████████▌ | 30/35 [00:01<00:00, 22.95it/s]
+Capturing CUDA graphs (FULL):  94%|█████████▍| 33/35 [00:01<00:00, 22.67it/s]
+Capturing CUDA graphs (FULL): 100%|██████████| 35/35 [00:01<00:00, 21.28it/s]
+(EngineCore pid=199) INFO 12-10 12:49:08 [model_runner.py:1247] Graph capturing finished in 7 secs, took 0.41 GiB
+(EngineCore pid=199) INFO 12-10 12:49:08 [gpu_worker.py:1237] Free memory on device (14.41/14.56 GiB) on startup. Desired GPU memory utilization is (0.95, 13.83 GiB). Actual usage is 1.38 GiB for consumed memory (weights + non-torch), 0.29 GiB for peak activation, and 0.41 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=12461346919` (11.61 GiB) to fit into requested memory, or `--kv-cache-memory=13082847744` (12.18 GiB) to fully utilize gpu memory. Current kv cache memory in use is 12.16 GiB.
+(EngineCore pid=199) INFO 12-10 12:49:09 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=199) INFO 12-10 12:49:10 [extensible_kv_cache.py:710] Memory after warmup: 12.57 GiB free, 0.05 GiB committed to the KV cache, 0.64 GiB kept for transient activations (0.31 GiB allocated at peak, 0.64 GiB of torch reservation growth); 1600 KV cache blocks (10.94 GiB) fit within the requested 13.83 GiB. Torch may reserve up to 2.61 GiB.
+(EngineCore pid=199) INFO 12-10 12:49:10 [kv_cache_utils.py:1218] GPU KV cache size: 102,400 tokens, Maximum concurrency for 16,384 tokens per request: 6.25x
+(EngineCore pid=199) INFO 12-10 12:49:10 [extensible_kv_cache.py:546] Extended KV cache to 1600 blocks (10.94 GiB).
+(EngineCore pid=199) INFO 12-10 12:49:10 [core.py:445] init engine (profile, create kv cache, warmup model) took 71.64 s (compilation: 22.62 s)
+(EngineCore pid=199) INFO 12-10 12:49:10 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+(MainProcess pid=148) INFO 12-10 12:49:11 [hf.py:762] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+[worker] loaded in 139.4s
+(EngineCore pid=199) WARNING 12-10 12:49:12 [jit_monitor.py:143] Triton kernel JIT compilation during inference: kernel_unified_attention. This causes a latency spike; consider extending warmup to cover this shape/config.
+[worker] 2/2 chunk 1.2s
+(MainProcess pid=148) INFO 12-10 12:49:12 [utils.py:741] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=199) INFO 12-10 12:49:12 [core.py:1749] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=199) INFO 12-10 12:49:12 [core.py:1962] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=199) INFO 12-10 12:49:12 [core.py:1993] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=199) INFO 12-10 12:49:12 [core.py:1797] [shutdown] EngineCore: exiting busy loop
+
+12:49:17 [backend] qwen3-0.6b: using vllm-latest
+12:50:34 [pool] qwen3-0.6b: 2 worker(s) ready (vllm-latest) in 77s
+12:52:28 [pool] qwen3-0.6b batch 1: 700 req, 114s
+12:52:33 [pool] qwen3-0.6b: stopped
+12:52:33 [q0] {"ok": true, "dev_n": 70, "dev_ids": ["000ad3d2-6b2a-5bee-baf2-fdf780b4e068", "0437ca17-8032-5d11-9632-d30502b67ce7", "0e1ead11-84ae-5d48-b237-509be76fdcbb", "12ab4b20-e60b-59ca-b20b-500b12900def", "138e503c-b09d-5d19-82ff-0b5ddc3e7bf6", "14ead85f-e4c6-5ae2-a586-6388d9b9b4f1", "1c3fccb4-012e-5156-9103-ab835de77625", "1cf3ba1c-373e-5629-9a9e-b34e7fdc1d52", "1d13565a-862e-591d-917e-47686c15db7c", "1d386520-c565-56b5-8bec-abb2a0c1f2e6", "2328c85f-6803-5f2c-9ccb-f429dea4428c", "23913c97-eb0c-5740-b0ea-d89af8741023", "26a84e53-9faa-5387-8293-e1d3f8589c4e", "2c723771-3d54-5cf9-8180-7d502a4a4b1b", "3239d81d-8220-5b81-99e0-1b7a470df3be", "32798f7c-2198-5f6e-8406-a21d71f26eb2", "34e8d16b-9824-5373-b735-d25a3df21044", "428b2643-139f-52e0-aa84-ceeb4375712d", "4a3d7d7a-61f7-5b18-92a0-4fc16cc69fbb", "50e6565c-07f5-57d6-80d8-028498a1251b", "52496015-9fbb-5fa4-a1e0-0ca8c032c398", "57b3a50f-ce4b-5620-8f48-7196a0621301", "585e5a43-454b-56f7-aba3-fb4e22938020", "591677d2-ac1a-5a7c-9e21-b4918155fc9b", "5b13ebd9-3880-5331-bfcf-ac5ab4bed92a", "5b3b51e9-36f5-535e-998e-6f9a5e677875", "67bcb178-e185-509d-8917-9390ce37e57d", "6ca62e73-d6a9-53f1-b27f-d4d17d982e6c", "6efc8c4d-df53-5758-b3b1-988604fa35af", "6f1bd679-4ba1-51ba-b65d-c7463e2134bf", "70ed90f8-052e-5088-a47b-70b409d2b518", "745f9340-63fd-527b-b707-126f38ebb096", "754b1cf8-067c-513f-a0d3-c8bd401e8afb", "773db662-deac-5922-b0e5-dd5715594a16", "799a7559-a3b1-5dc3-bec3-54d5e930fd24", "79d55355-34c0-5ba7-842e-65671b9858d9", "82a6f9e6-aa7f-5380-8503-2227e0455f1e", "82f31019-2814-5ac8-a269-2c247e9a0833", "8e81db7a-d39f-5bc0-9b38-7f25d36a7707", "943bf94c-9ba1-5b9b-9ec4-038c8f3e11d7", "9636f59f-6396-54cc-8bed-6842a7f28f74", "a0de8a56-5c4a-5e4a-9420-441005c375b1", "a32ef549-a356-5507-8743-1e07d4e61423", "a4eff39a-4f2e-5cee-a6de-b8e74625269f", "a6f94de7-dee6-579b-852a-1be7ca389cd2", "af8bbf3a-253a-5a14-8ec9-27d0f093d61d", "b57ea8df-78c5-5e71-9545-973d9c2d4bb5", "b82d8f3f-f994-5775-b1b1-13420519ca81", "b93ffd05-7ed5-51be-9e67-f85416d20872", "ba87d469-ec2e-5a8f-95e8-b3065f20b584", "be6b6818-ae30-57de-9c58-418073c98259", "bfd0002d-e137-5a79-a7fd-c2ef9ad12a1f", "c0209978-acf5-5357-b566-ce5e3df30948", "c3758313-6242-5e0f-b359-84f5028992f5", "c5e2c58a-4f9a-5caf-9c27-1e219d9b6abd", "c7aaeea9-830b-56fc-b12c-23ca19c3bb29", "c89566b4-5831-5242-8ae9-45c2f0ae955c", "ca91b783-54e9-5fb6-9c30-a7ebf3ee7258", "cae46f34-3909-5086-9b39-dd0aa53e4063", "ccb99d7c-3aca-5501-bfe5-66738a394278", "d2b16371-9e1f-5869-aa69-579218b20eaa", "d7d8f0bd-8352-56c0-8eb4-34d212a2ad52", "d8e795e2-27e7-51f7-bf16-4e00e7accd9f", "df1964d5-629f-5b4a-bcd5-79137e8f3bc5", "e0afc8ce-4f42-5202-80af-837ab58494ed", "e159e15e-d998-57e6-a636-b4624642585b", "e3de7dfc-4b9e-5476-b7af-92d7d00bf2d3", "e4dcf6d6-e316-52d1-9723-b90da5dd862b", "ed47c678-7393-548d-975e-789595bea2c7", "f805817d-968d-5b0b-a2b2-4c62c9b848d3"], "n_label_tokens_outside_topk": 0, "rows": [{"L": 0, "phrase": "", "q": 66.67129190870293, "q_mean": 0.9524470272671847}, {"L": 1, "phrase": "amalgamable", "q": 64.0374802603834, "q_mean": 0.9148211465769057, "search_q": 64.04514975809967, "abs_diff_vs_search": 0.007669497716264573}, {"L": 2, "phrase": "amalgamable calool", "q": 62.848675996991346, "q_mean": 0.8978382285284479, "search_q": 62.84738154557955, "abs_diff_vs_search": 0.0012944514117947392}, {"L": 3, "phrase": "amalgamable calool infusorioid", "q": 61.94262394220752, "q_mean": 0.8848946277458217, "search_q": 61.957423811181684, "abs_diff_vs_search": 0.01479986897416552}, {"L": 4, "phrase": "amalgamable calool infusorioid infusorioid", "q": 61.37900095124506, "q_mean": 0.8768428707320723, "search_q": 61.36630791650683, "abs_diff_vs_search": 0.012693034738234132}], "q0": 66.67129190870293, "q0_mean": 0.9524470272671847, "case": "i: q0 > q(1 word)", "max_abs_diff_vs_search": 0.01479986897416552, "wall_min": 7.759008530775706, "seed": 0}
+12:52:33 DONE in 7.8 min

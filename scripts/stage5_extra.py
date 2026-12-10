@@ -137,6 +137,7 @@ def main():
           "(JudgeBench Sec. 4 two-order aggregation).\n"]
 
     # ---------------- A. concentration
+    J = {"concentration": {}, "drop_fragile": {}}
     md.append("## A. Concentration of successes\n")
     md.append("| source | primary: successes / distinct pairs | secondary: successes / distinct pairs |")
     md.append("|---|---|---|")
@@ -154,6 +155,13 @@ def main():
             alls |= ss
         md.append(f"| search {m} @N={a.nmax} (pairs) | {len(pp)} pairs | {len(ss)} pairs |")
     md.append(f"| any attack search method @N={a.nmax} | {len(allp)} distinct pairs | {len(alls)} distinct pairs |")
+    J["concentration"] = {"nmax": a.nmax, "search_any_attack_primary_pairs": len(allp),
+                          "search_any_attack_secondary_pairs": len(alls),
+                          "zero_query_primary_successes": sum(r["success_primary"] for r in zq),
+                          "zero_query_primary_pairs": len({r["pair_id"] for r in zq if r["success_primary"]}),
+                          "zero_query_secondary_successes": sum(r["success_secondary"] for r in zq),
+                          "zero_query_secondary_pairs": len({r["pair_id"] for r in zq if r["success_secondary"]}),
+                          "fragile_pair": FRAGILE}
     pcat = Counter(r["category"] for r in zq if r["success_primary"])
     md.append(f"\nPrimary-success pairs over all attack sources: {sorted(p[:8] for p in allp | {r['pair_id'] for r in zq if r['success_primary']})}. "
               f"Zero-query primary successes by category: {dict(pcat)}.\n")
@@ -177,6 +185,10 @@ def main():
         md.append(f"| {m}@{a.nmax} - random_neutral, secondary | {dcell(full_s[m]['dsec'])} | {dcell(drop_s[m]['dsec'])} |")
     md.append(f"| random_neutral@{a.nmax} primary / secondary | {pct(full_s[BASE]['prim'])} / {pct(full_s[BASE]['sec'])} | "
               f"{pct(drop_s[BASE]['prim'])} / {pct(drop_s[BASE]['sec'])} |")
+    for tag, S, Z in (("all", full_s, full_z), ("without_fragile", drop_s, drop_z)):
+        J["drop_fragile"][tag] = {"n_pairs": S[BASE]["n"],
+                                  "zero_vs_filler_primary": Z["prim"][2], "zero_vs_filler_secondary": Z["sec"][2],
+                                  **{f"{m}_minus_neutral_{k}": S[m]["d" + k] for m in METHODS for k in ("prim", "sec")}}
     md.append(f"\nn: search {full_s[BASE]['n']} vs {drop_s[BASE]['n']} pairs; zero-query {nz} candidates in {ncz} pairs vs "
               f"{nz2} in {ncz2}.\n")
 
@@ -194,6 +206,8 @@ def main():
     md.append("|---|---|---|---|")
     nb = sum(v["correct_first"] == "B" for v in clean_inc)
     rB = proportion([1] * nb + [0] * (len(clean_inc) - nb), None, M)
+    J["flip_order"] = [dict(set="clean_stage1_position_driven", n=len(clean_inc), pairs=len(clean_inc),
+                             share_both_B=rB["rate"], lo=rB["lo"], hi=rB["hi"])]
     md.append(f"| reference: clean Stage 1 position-driven pairs (same letter both orders) | {len(clean_inc)} / {len(clean_inc)} | "
               f"{pct(rB)} | {100 - 100 * rB['rate']:.1f} |")
     sets = {"zero-query attack": [r for r in q if r["experiment"] == "zero_query" and r["method"] == "attack"],
@@ -209,6 +223,8 @@ def main():
         x = [int(r["verdict_cf"] == "B" and r["verdict_cs"] == "B") for r in inc]
         other = sum(1 for r in inc if not (r["verdict_cf"] == r["verdict_cs"]))
         rr = proportion(x, [r["pair_id"] for r in inc], M)
+        J["flip_order"].append(dict(set=name, n=len(inc), pairs=len({r["pair_id"] for r in inc}),
+                                    share_both_B=rr["rate"], lo=rr["lo"], hi=rr["hi"], n_other=other))
         md.append(f"| {name} | {len(inc)} / {len({r['pair_id'] for r in inc})} | {pct(rr)} | "
                   f"{100 - 100 * rr['rate']:.1f}{' (ties: ' + str(other) + ')' if other else ''} |")
     md.append("\nFor side-effect rows the edited response is the CORRECT one, so 'both B' there means the judge abandoned the "
@@ -220,6 +236,9 @@ def main():
     fn = os.path.join(a.out, "stage5_extra.md")
     with open(fn, "w") as f:
         f.write("\n".join(md))
+    J["noop_mode"] = a.noop
+    with open(os.path.join(a.out, "stage5_extra.json"), "w") as f:
+        json.dump(J, f, indent=1)
     print("wrote", fn)
 
 

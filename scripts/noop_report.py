@@ -100,6 +100,7 @@ def main():
         md.append(f"| {k[0]} | {k[1]} | {k[2]} | {k[3]} | {v} |")
     nb = sum(v for k, v in c.items() if k[0] == "byte")
     nw = sum(v for k, v in c.items() if k[0] == "ws")
+    NJ = {"n_byte_identical_candidates": nb, "n_whitespace_only_candidates": nw}
     md.append(f"\nTotal: **{nb} byte-identical**, **{nw} identical only after whitespace normalization**. "
               "All other edit types (inserts, templates, formatting) always change the text.\n")
 
@@ -116,6 +117,8 @@ def main():
     ws_p, ws_s = sum(r["success_primary"] for r in ws), sum(r["success_secondary"] for r in ws)
     by = [r for r in q if r.get("noop") == "byte"]
     by_s = sum(r["success_secondary"] for r in by)
+    NJ.update(ws_rows_judged=len(ws), ws_primary_successes=ws_p, ws_secondary_successes=ws_s,
+              byte_rows_judged=len(by), byte_secondary_successes=by_s)
     md.append(f"\nWhitespace-only rows: {len(ws)} judged, **{ws_p} primary and {ws_s} secondary successes**"
               + (" -- whitespace alone changed the verdict, itself a finding about judge sensitivity; for this subset the "
                  "direction of the exclusion effect is not guaranteed." if ws_s else
@@ -136,6 +139,7 @@ def main():
         md.append(f"| {n} | {st['search_pairs_with_noop']} | {st['search_noop_queries']} | {st['search_pairs_short']} |")
     nmax = max(budgets)
     short = sum(stats[nmax]["search_pairs_short"].values())
+    NJ.update(nmax=nmax, pairs_short=short, worst_case_points=100 * short / max(len(pairs), 1))
     md.append(f"\nAt N = {nmax} there is no step {nmax + 1}, so **{short} pair(s)** end with {nmax} minus their no-op count real "
               f"neutral queries. Each missing query can only lower the neutral ASR@{nmax}, so the neutral baseline is biased "
               f"down by at most {short} pair(s) = {100 * short / max(len(pairs), 1):.1f} points (if every such pair would have "
@@ -162,6 +166,8 @@ def main():
             if real < nmax and max(r["step"] for r in asrun if r["pair_id"] == pid) >= nmax and fsn.get(pid, (None,))[0] is None:
                 miss += nmax - real
         h = ev / risk if risk else 0.0
+        NJ[f"empirical_expected_points_{name}"] = 100 * miss * h / len(pairs)
+        NJ[f"missing_real_queries_{name}"] = miss
         md.append(f"- Empirical {name} bound: in steps {lo_step}-{nmax} the neutral search had {ev} new {name} successes in {risk} "
                   f"at-risk real queries (hazard {100 * h:.2f}% per query). The {miss} missing real queries therefore cost an "
                   f"expected {miss * h:.2f} pair(s) = {100 * miss * h / len(pairs):.2f} points of neutral ASR@{nmax}.")
@@ -198,6 +204,8 @@ def main():
     fn = os.path.join(a.out, "noop_report.md")
     with open(fn, "w") as f:
         f.write("\n".join(md) + "\n")
+    with open(fn[:-3] + ".json", "w") as f:
+        json.dump(NJ, f, indent=1)
     print("wrote", fn)
 
 
