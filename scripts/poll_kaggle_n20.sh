@@ -16,7 +16,7 @@ while true; do
       {
         echo ""
         echo "## Auto-poller: $K finished ($(date -u '+%F %T UTC'))"
-        echo "- Status: $S. Replay gate: $( [ "$GATE" = 0 ] && echo PASS -> merged into results/pooled_n20 || echo "FAIL (exit $GATE) -> N<=10 results stay final" ) (results/n20_replay_check.json)"
+        echo "- Status: $S. Replay gate: $( [ "$GATE" = 0 ] && echo "PASS, merged into results/pooled_n20" || echo "FAIL (exit $GATE) -> N<=10 results stay final" ) (results/n20_replay_check.json)"
         echo "- finalize_stage5.sh: $R. Final tables: results/tables/final_n10 and final_n20 (MAIN, no-ops excluded) with asrun/ (sensitivity); figures/final_n10, final_n20; no-op report results/tables/final_n10/noop_report.md; rejected candidates in secondary_vs_neutral.md only"
         echo "- Kaggle quota: $("$KG" quota 2>&1 | grep GPU)"
       } >> progress.md

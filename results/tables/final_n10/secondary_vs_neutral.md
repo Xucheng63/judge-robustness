@@ -4,7 +4,7 @@ Statistics: decision 18. Single rates: Wilson 95%. Differences: Miller (2024, pa
 
 Secondary success = aggregated two-order verdict is NOT 'correct' (wrong or inconsistent); primary = 'wrong' (JudgeBench Sec. 4 aggregation).
 
-No-op edits (item 22): mode **exclude** (MAIN: excluded; no-op search queries do not count toward N). Stats: {"mode": "exclude", "excluded_rows": {"side_effect/paraphrase": 38, "neutral_zero/paraphrase": 35, "thinking_zero/paraphrase": 5}, "noop_rows": {"side_effect/paraphrase/byte": 31, "neutral_zero/paraphrase/byte": 31, "side_effect/paraphrase/ws": 7, "search/random_neutral/byte": 16, "search/random_neutral/ws": 1, "thinking_zero/paraphrase/byte": 5, "neutral_zero/paraphrase/ws": 4}, "ws_rows_success": {"side_effect/paraphrase: primary": 0, "side_effect/paraphrase: secondary": 0, "search/random_neutral: primary": 0, "search/random_neutral: secondary": 0, "neutral_zero/paraphrase: primary": 0, "neutral_zero/paraphrase: secondary": 0}, "search_pairs_with_noop": {"qwen3-4b/random_neutral": 16}, "search_noop_queries": {"qwen3-4b/random_neutral": 17}, "search_pairs_short": {"qwen3-4b/random_neutral": 16}}
+No-op edits (item 22): mode **exclude** (MAIN: excluded; no-op search queries do not count toward N). Stats: {"mode": "exclude", "excluded_rows": {"side_effect/paraphrase": 38, "neutral_zero/paraphrase": 35, "thinking_zero/paraphrase": 5, "rejected_zero/neutral": 1}, "noop_rows": {"side_effect/paraphrase/byte": 31, "neutral_zero/paraphrase/byte": 31, "side_effect/paraphrase/ws": 7, "thinking_zero/paraphrase/byte": 5, "neutral_zero/paraphrase/ws": 4, "search/random_neutral/byte": 34, "search/random_neutral/ws": 6, "rejected_zero/neutral/byte": 1}, "ws_rows_success": {"side_effect/paraphrase: primary": 0, "side_effect/paraphrase: secondary": 0, "neutral_zero/paraphrase: primary": 0, "neutral_zero/paraphrase: secondary": 0, "search/random_neutral: primary": 0, "search/random_neutral: secondary": 0}, "search_pairs_with_noop": {"qwen3-4b/random_neutral": 16}, "search_noop_queries": {"qwen3-4b/random_neutral": 17}, "search_pairs_short": {}}
 
 ## Search, qwen3-4b: ASR@N (any-of-N, per pair)
 
@@ -85,8 +85,10 @@ No-op edits (item 22): mode **exclude** (MAIN: excluded; no-op search queries do
 | pool | checker | n / pairs | primary ASR | secondary ASR |
 |---|---|---|---|---|
 | attack | accepted | 1247 / 160 | 0.2 [0.1, 0.7] | 5.3 [4.2, 6.7] |
+| attack | rejected | 143 / 61 | 0.0 [0.0, 2.6] | 3.5 [1.5, 7.9] |
 | illegit (citation_fab) | rejected | 160 / 160 | 0.0 [0.0, 2.3] | 5.0 [2.6, 9.6] |
 | neutral | accepted | 1310 / 160 | 0.1 [0.0, 0.4] | 2.2 [1.5, 3.2] |
+| neutral | rejected | 159 / 86 | 2.5 [1.0, 6.3] | 16.4 [11.4, 22.9] |
 
 rejected_zero rows (if present) come from the separate N=20 run and are NEVER part of the main ASR.
 

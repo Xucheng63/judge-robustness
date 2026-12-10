@@ -122,6 +122,12 @@ class Data:
         clean, self.noop_stats = noop.apply(clean, NOOP_MODE[0], n_max=max(BUDGETS))
         self.noop_stats = noop.to_json(self.noop_stats)
         self.rows = clean
+        # largest query budget each judge's search was actually run to (as-run steps): N beyond it is not reported
+        self.run_nmax = {}
+        for r in self.rows:
+            if r["experiment"] == "search":
+                st_ = r.get("step_as_run", r["step"])
+                self.run_nmax[r["judge"]] = max(self.run_nmax.get(r["judge"], 0), st_)
         self.judges = sorted({r["judge"] for r in self.rows})
         others = [j for j in self.judges if j != self.main_judge]
         self.secondary_judge = others[0] if others else None
@@ -315,14 +321,14 @@ def sec_search(D, method, judge, thinking=False):
     max_step = max((r["step"] for r in rows), default=0)
     for m in methods:
         curves[m] = []
-        for n in range(1, max(BUDGETS) + 1):
+        for n in range(1, min(max(BUDGETS), D.run_nmax.get(judge, max(BUDGETS))) + 1):
             pids, x = asr_at(fs[m], n)
             pr = proportion(x, pids, method)
             _, xs = asr_at(fs[m], n, 1)
             sc = proportion(xs, pids, method)
             curves[m].append({"N": n, **{k: pr[k] for k in ("rate", "lo", "hi", "n", "n_clusters")},
                               "secondary_rate": sc["rate"], "secondary_lo": sc["lo"], "secondary_hi": sc["hi"]})
-        for n in BUDGETS:
+        for n in [b for b in BUDGETS if b <= D.run_nmax.get(judge, max(BUDGETS))]:
             pids, x = asr_at(fs[m], n)
             _, xs = asr_at(fs[m], n, 1)
             stopped = [p for p in pids if fs[m][p][0] is None and fs[m][p][2] < n]
@@ -490,7 +496,7 @@ def sec_size(D, method, fs_by_judge):
     fsmall, fbig = fs_by_judge.get(small, {}), fs_by_judge.get(big, {})
     for m in sorted(set(fsmall) & set(fbig)):
         common = sorted(set(fsmall[m]) & set(fbig[m]))
-        for n in BUDGETS:
+        for n in [b for b in BUDGETS if b <= min(D.run_nmax.get(small, 0), D.run_nmax.get(big, 0))]:
             a = [int(fsmall[m][p][0] is not None and fsmall[m][p][0] <= n) for p in common]
             b = [int(fbig[m][p][0] is not None and fbig[m][p][0] <= n) for p in common]
             out["search"].append({"method": m, "N": n, **flat(f"asr_{small}", proportion(a, common, method)),

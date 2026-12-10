@@ -19,12 +19,13 @@ the clean baseline in `results/baseline_vanilla` (gitignored large caches except
 scripts/finalize_analysis.sh                       # clean baseline + 60-only fallback + pooled 160 (N <= 10)
 .venv/bin/python scripts/merge_n20.py              # replay gate; merges the N=20 search rows -> results/pooled_n20
 .venv/bin/python scripts/analyze_attacks.py --results-dir results/pooled_n20 --data-dir data/pooled \
-    --out-dir results/tables/pooled160_n20 --budgets 1,5,10,20        # MAIN TABLE: results/tables/pooled160_n20/attacks.md
+    --out-dir results/tables/final_n20 --budgets 1,5,10,20            # MAIN TABLE: results/tables/final_n20/attacks.md
 .venv/bin/python scripts/make_figures.py --results-dir results/pooled_n20 --data-dir data/pooled \
-    --fig-dir figures/pooled160_n20 --budgets 1,5,10,20               # MAIN FIGURE: figures/pooled160_n20/asr_primary_secondary.pdf
+    --fig-dir figures/final_n20 --budgets 1,5,10,20                   # MAIN FIGURE: figures/final_n20/asr_primary_secondary.pdf
 .venv/bin/python scripts/secondary_tables.py --results-dir results/pooled_n20 --data-dir data/pooled \
-    --out results/tables/pooled160_n20 --nmax 20 --rejected results/rejected/stage34/queries.jsonl
-.venv/bin/python scripts/stage5_extra.py --results-dir results/pooled_n20 --out results/tables/pooled160_n20 --nmax 20
+    --out results/tables/final_n20 --nmax 20 --rejected results/rejected/stage34/queries.jsonl
+.venv/bin/python scripts/stage5_extra.py --results-dir results/pooled_n20 --out results/tables/final_n20 --nmax 20
+scripts/finalize_stage5.sh                         # all of the above for N<=10 and N=20, MAIN (no-ops excluded) + asrun/ sensitivity
 .venv/bin/python scripts/sanity_stage34.py         # prompt/position/row-count checks -> results/sanity_stage34.md
 .venv/bin/python scripts/score_manual_check.py     # after labelling results/manual_check.csv
 ```

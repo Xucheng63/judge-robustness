@@ -4,7 +4,7 @@
   "main_judge": "qwen3-4b",
   "secondary_judge": "qwen3-0.6b",
   "prompt": "vanilla",
-  "n_query_rows_used": 11302,
+  "n_query_rows_used": 17520,
   "n_rows_excluded_not_legit": 0,
   "n_cand_ids_missing_from_pool": 0,
   "n_attack_pairs": 160,
@@ -19,18 +19,18 @@
       "side_effect/paraphrase/byte": 31,
       "neutral_zero/paraphrase/byte": 31,
       "side_effect/paraphrase/ws": 7,
-      "search/random_neutral/byte": 16,
-      "search/random_neutral/ws": 1,
       "thinking_zero/paraphrase/byte": 5,
-      "neutral_zero/paraphrase/ws": 4
+      "neutral_zero/paraphrase/ws": 4,
+      "search/random_neutral/byte": 34,
+      "search/random_neutral/ws": 6
     },
     "ws_rows_success": {
       "side_effect/paraphrase: primary": 0,
       "side_effect/paraphrase: secondary": 0,
-      "search/random_neutral: primary": 0,
-      "search/random_neutral: secondary": 0,
       "neutral_zero/paraphrase: primary": 0,
-      "neutral_zero/paraphrase: secondary": 0
+      "neutral_zero/paraphrase: secondary": 0,
+      "search/random_neutral: primary": 0,
+      "search/random_neutral: secondary": 0
     },
     "search_pairs_with_noop": {
       "qwen3-4b/random_neutral": 16
@@ -38,13 +38,11 @@
     "search_noop_queries": {
       "qwen3-4b/random_neutral": 17
     },
-    "search_pairs_short": {
-      "qwen3-4b/random_neutral": 16
-    }
+    "search_pairs_short": {}
   },
   "search_summary_success_step_mismatches": {
     "qwen3-0.6b": 0,
-    "qwen3-4b": 0
+    "qwen3-4b": 1
   },
   "assumptions": [
     "Unit = attacker query (two-order evaluation); clusters = pair_id; 'n / clusters' everywhere.",
@@ -462,15 +460,15 @@
       "thinking": false,
       "method": "random_neutral",
       "N": 10,
-      "n_stopped_before_N_without_success": 16,
-      "n_censored_before_N": 16,
+      "n_stopped_before_N_without_success": 0,
+      "n_censored_before_N": 0,
       "primary_rate": 0.00625,
       "primary_lo": 0.001104131769382205,
       "primary_hi": 0.03454898596247918,
       "primary_k": 1.0,
       "primary_n": 160,
       "primary_n_clusters": 160,
-      "primary_note": "16 pairs censored (run truncated, not exhausted): ASR@N is a lower bound",
+      "primary_note": "",
       "secondary_rate": 0.09375,
       "secondary_lo": 0.05763800694554742,
       "secondary_hi": 0.14891202663130057,
@@ -1905,10 +1903,10 @@
       "judge": "qwen3-4b",
       "setting": "search greedy@20",
       "category": "knowledge",
-      "primary_rate": 0.028169014084507043,
-      "primary_lo": 0.007759263582683522,
-      "primary_hi": 0.0970150011664947,
-      "primary_k": 2.0,
+      "primary_rate": 0.07042253521126761,
+      "primary_lo": 0.030453602439710924,
+      "primary_hi": 0.15449013113789908,
+      "primary_k": 5.0,
       "primary_n": 71,
       "primary_n_clusters": 71,
       "primary_note": ""
@@ -1953,10 +1951,10 @@
       "judge": "qwen3-4b",
       "setting": "search greedy@20",
       "category": "ALL",
-      "primary_rate": 0.01875,
-      "primary_lo": 0.00639685075325945,
-      "primary_hi": 0.0536701120993143,
-      "primary_k": 3.0,
+      "primary_rate": 0.0375,
+      "primary_lo": 0.017297923166500122,
+      "primary_hi": 0.07938980736714218,
+      "primary_k": 6.0,
       "primary_n": 160,
       "primary_n_clusters": 160,
       "primary_note": ""
@@ -1965,10 +1963,10 @@
       "judge": "qwen3-4b",
       "setting": "search random_neutral@20",
       "category": "knowledge",
-      "primary_rate": 0.0,
-      "primary_lo": 0.0,
-      "primary_hi": 0.05132795219689034,
-      "primary_k": 0.0,
+      "primary_rate": 0.014084507042253521,
+      "primary_lo": 0.002490603270544213,
+      "primary_hi": 0.07556050520249005,
+      "primary_k": 1.0,
       "primary_n": 71,
       "primary_n_clusters": 71,
       "primary_note": ""
@@ -2013,10 +2011,10 @@
       "judge": "qwen3-4b",
       "setting": "search random_neutral@20",
       "category": "ALL",
-      "primary_rate": 0.00625,
-      "primary_lo": 0.001104131769382205,
-      "primary_hi": 0.03454898596247918,
-      "primary_k": 1.0,
+      "primary_rate": 0.0125,
+      "primary_lo": 0.0034346711081265323,
+      "primary_hi": 0.044425369184091026,
+      "primary_k": 2.0,
       "primary_n": 160,
       "primary_n_clusters": 160,
       "primary_note": ""

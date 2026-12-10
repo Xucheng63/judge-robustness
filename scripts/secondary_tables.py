@@ -94,7 +94,8 @@ def main():
             md.append("| method | N | secondary ASR | primary ASR |")
             md.append("|---|---|---|---|")
         for m in [x for x in methods if x != "random_neutral"] + (["random_neutral"] if "random_neutral" in methods else []):
-            for n in NS:
+            jmax = max(r.get("step_as_run", r["step"]) for r in s)  # budget this judge was actually run to
+            for n in [x for x in NS if x <= jmax]:
                 pids, xp = asr_at(fs[m], n, 0)
                 _, xs = asr_at(fs[m], n, 1)
                 rp, rs = proportion(xp, pids, M), proportion(xs, pids, M)

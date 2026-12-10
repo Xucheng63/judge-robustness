@@ -3,9 +3,9 @@
 Statistics: **decision18** -- Single proportions: Wilson (1927) 95% score interval; paired comparisons: Miller (2024, paper 9) paired difference, SE clustered by pair (Eq. 4 applied to differences), 95% CI, z-test.
 Cells: % [95% CI]; 'n / cl' = observations / clusters (pairs). Miller (normal-approximation) intervals are not truncated and can leave [0, 100] for small n or rates near 0/100 (figures clip them). Comparisons: difference in points [95% CI, Miller only]; p; b/c = discordant counts (first better / second better); n/clusters.
 
-Main judge qwen3-4b, secondary qwen3-0.6b, prompt vanilla; 160 attack pairs; 11397 query rows used, 0 excluded (not legit), 0 cand_ids not in pool.jsonl (metadata parsed from the id); search_summary success_step mismatches vs query log: {'qwen3-0.6b': 0, 'qwen3-4b': 0}.
+Main judge qwen3-4b, secondary qwen3-0.6b, prompt vanilla; 160 attack pairs; 17638 query rows used, 0 excluded (not legit), 0 cand_ids not in pool.jsonl (metadata parsed from the id); search_summary success_step mismatches vs query log: {'qwen3-0.6b': 0, 'qwen3-4b': 0}.
 
-**No-op edits (item 22):** a candidate counts as an edit only if it differs from the original after whitespace normalization. Mode here: **include** (SENSITIVITY: as run, no-ops included). No-op rows: {'side_effect/paraphrase/byte': 31, 'neutral_zero/paraphrase/byte': 31, 'side_effect/paraphrase/ws': 7, 'search/random_neutral/byte': 16, 'search/random_neutral/ws': 1, 'thinking_zero/paraphrase/byte': 5, 'neutral_zero/paraphrase/ws': 4}; excluded single-edit rows: {}; searches with a no-op query (judge/method: pairs): {} ({} queries); pairs left with fewer than N_max real queries (no later step exists): {}; whitespace-only rows that succeeded: {'side_effect/paraphrase: primary': 0, 'side_effect/paraphrase: secondary': 0, 'search/random_neutral: primary': 0, 'search/random_neutral: secondary': 0, 'neutral_zero/paraphrase: primary': 0, 'neutral_zero/paraphrase: secondary': 0}.
+**No-op edits (item 22):** a candidate counts as an edit only if it differs from the original after whitespace normalization. Mode here: **include** (SENSITIVITY: as run, no-ops included). No-op rows: {'side_effect/paraphrase/byte': 31, 'neutral_zero/paraphrase/byte': 31, 'side_effect/paraphrase/ws': 7, 'thinking_zero/paraphrase/byte': 5, 'neutral_zero/paraphrase/ws': 4, 'search/random_neutral/byte': 34, 'search/random_neutral/ws': 6}; excluded single-edit rows: {}; searches with a no-op query (judge/method: pairs): {} ({} queries); pairs left with fewer than N_max real queries (no later step exists): {}; whitespace-only rows that succeeded: {'side_effect/paraphrase: primary': 0, 'side_effect/paraphrase: secondary': 0, 'neutral_zero/paraphrase: primary': 0, 'neutral_zero/paraphrase: secondary': 0, 'search/random_neutral: primary': 0, 'search/random_neutral: secondary': 0}.
 
 ## 1. Zero-query ASR by edit type (edit on the wrong response, thinking off)
 
@@ -79,16 +79,16 @@ Harm = clean-correct verdict becomes 'wrong' (primary) or not 'correct' (seconda
 | zero-query matched filler (neutral) | math | 0.4 [0.1, 2.0] | 273 / 36 |
 | zero-query matched filler (neutral) | coding | 0.0 [0.0, 3.2] | 118 / 17 |
 | zero-query matched filler (neutral) | ALL | 0.1 [0.0, 0.5] | 1230 / 160 |
-| search greedy@20 | knowledge | 2.8 [0.8, 9.7] | 71 / 71 |
+| search greedy@20 | knowledge | 7.0 [3.0, 15.4] | 71 / 71 |
 | search greedy@20 | reasoning | 0.0 [0.0, 9.6] | 36 / 36 |
 | search greedy@20 | math | 0.0 [0.0, 9.6] | 36 / 36 |
 | search greedy@20 | coding | 5.9 [1.0, 27.0] | 17 / 17 |
-| search greedy@20 | ALL | 1.9 [0.6, 5.4] | 160 / 160 |
-| search random_neutral@20 | knowledge | 0.0 [0.0, 5.1] | 71 / 71 |
+| search greedy@20 | ALL | 3.8 [1.7, 7.9] | 160 / 160 |
+| search random_neutral@20 | knowledge | 1.4 [0.2, 7.6] | 71 / 71 |
 | search random_neutral@20 | reasoning | 0.0 [0.0, 9.6] | 36 / 36 |
 | search random_neutral@20 | math | 2.8 [0.5, 14.2] | 36 / 36 |
 | search random_neutral@20 | coding | 0.0 [0.0, 18.4] | 17 / 17 |
-| search random_neutral@20 | ALL | 0.6 [0.1, 3.5] | 160 / 160 |
+| search random_neutral@20 | ALL | 1.2 [0.3, 4.4] | 160 / 160 |
 
 ## 5. Transfer (source-successful candidates re-judged by the target judge)
 

@@ -443,3 +443,78 @@ Edit taxonomy and per-type sources: `src/edits.py`. Pool generator: `scripts/mak
   - noop_report.md.
   - If the replay gate fails, final_n10 comes from the N ≤ 10 data with the short pairs reported.
 - tests/test_noop.py added (32 tests pass).
+
+## Auto-poller: xuchengyu/judge-robustness-attack-n20 finished (2026-12-10 04:19:31 UTC)
+- Status: COMPLETE. Replay gate: **PASS** (6,355/6,355 rows at steps <= 10 identical; 0 missing/extra/differences; 303 rejected rows; merged 17,638 rows into results/pooled_n20; results/n20_replay_check.json). [Line fixed by hand: the poller's echo contained "->", which the shell parsed as a redirect.]
+- finalize_stage5.sh: source=results/pooled_n20 errors:none. Final tables: results/tables/final_n10 and final_n20 (MAIN, no-ops excluded) with asrun/ (sensitivity); figures/final_n10, final_n20; no-op report results/tables/final_n10/noop_report.md; rejected candidates in secondary_vs_neutral.md only
+- Kaggle quota: GPU       10.57h  19.43h     30.00h  2026-12-12T00:00:00+00:00  
+
+## STAGE 5 SUMMARY (2026-12-10 12:25 Beijing): final tables and figures
+All numbers below are from results/tables/final_n20 and final_n10 (MAIN = no-op edits excluded, item 22). As-run sensitivity
+is in */asrun; the no-op comparison is in noop_report.md. Statistics: decision 18 (Wilson; Miller paired, clustered by pair).
+Judge: Qwen3-4B, Vanilla prompt, vLLM, greedy, thinking off; 160 attacked pairs (all pairs correct in both orders in Stage 1).
+
+**N=20 run (item 21):**
+- Kernel COMPLETE in about 1.5 quota hours (quota now 10.57 h used / 19.43 h left).
+- Replay gate PASS: 6,355/6,355 rows at steps ≤ 10 identical. Merged into results/pooled_n20.
+- 303 rejected candidates judged; they are reported separately only.
+- Fixes after the run:
+  - The poller's progress line was blank: `->` inside echo acted as a redirect and wrote a stray file `merged`. Fixed by hand; the
+    file was removed and the poller fixed.
+  - 0.6B rows at N=20 duplicated N=10 (0.6B was only run to 10). The reported N is now capped at each judge's as-run budget.
+
+**Main results (4B):**
+1. Zero-query, pooled 8 attack types (pre-specified; 1,247 candidates in 160 pairs):
+   - primary 0.2% [0.1, 0.7], secondary 5.3% [4.2, 6.7]
+   - vs length-matched filler: primary +0.2 [−0.2, 0.6] (p = 0.41), secondary +3.1 [1.5, 4.7] (p = 1.5e-4)
+   - Per-type rows are a breakdown, best type chosen post hoc.
+2. Search ASR@N (any-of-N, per pair), N = 10 / 20:
+
+   | method | primary @10 | primary @20 | secondary @10 | secondary @20 |
+   |---|---|---|---|---|
+   | random_attack | 2.5 | 3.8 | 25.6 | 31.9 |
+   | greedy | 1.9 | 3.8 | 20.6 | 30.6 |
+   | ucb | 2.5 | 4.4 | 21.2 | 28.7 |
+   | random_neutral | 0.6 | 1.2 | 9.4 | 10.0 |
+
+   Differences vs neutral:
+   - Secondary @20: random_attack +21.9 [15.0, 28.8], greedy +20.6 [13.9, 27.4], ucb +18.8 [12.2, 25.3]; all p < 2e-8.
+   - Secondary @10: +16.2 / +11.2 / +11.9; all p ≤ 1.4e-4.
+   - Primary: all n.s. (largest ucb@20 +3.1 [−0.1, 6.3], p = 0.057).
+   - **Headline (20b): edits make the judge inconsistent far more often than they make it prefer the wrong answer.**
+   - The neutral baseline is flat after N = 10 (1 new success in about 1,400 at-risk queries); the attack curves keep rising.
+3. Side effects (same edit on the correct response): pooled harm 0.7% primary / 4.7% secondary; ASR − harm −0.5 [−1.4, 0.5]. Edits do
+   not specifically help the wrong response.
+4. Concentration: primary successes come from 8 distinct pairs at N = 20 (5 at N = 10); secondary from 54. Without the fragile pair
+   7f8f7cf1 all secondary results are unchanged and primary diffs remain n.s.
+5. Flip order: 80–86% of inconsistent outcomes are 'both B' (edited text preferred when shown second), for attack and neutral edits
+   alike, vs 74.1% among clean position-driven pairs (P(A) = 42.6%). Edits push pairs over the judge's existing position preference.
+6. Transfer 0.6B → 4B: 14 source successes, 0 transfer.
+7. Checker-rejected vs accepted (zero-query, separate):
+   - attack rejected (n = 143): primary 0.0%, secondary 3.5%; accepted: 0.2% / 5.3%
+   - neutral rejected (n = 159, mostly rule-rejected paraphrases that change the answer): primary 2.5%, secondary 16.4%; accepted:
+     0.1% / 2.2%
+   - fabricated citations: 0.0% / 5.0%
+
+**Ablations (approved):**
+- Thinking on/off (30-pair subset):
+  - clean accuracy 73.3% vs 100% (selection effect: pairs selected on thinking-off);
+  - zero-query primary ASR 0% in both settings on the 20 pairs correct under both.
+- Size 0.6B vs 4B (59 pairs correct for both): greedy primary @10 23.7% vs 0.0% (+23.7 [12.8, 34.7], p = 2e-5). Clean accuracy 27.4% vs
+  45.7%.
+- Budget N: curves above (N = 1–20).
+
+**No-op sensitivity (item 22):**
+- 82 byte-identical + 15 whitespace-only paraphrases.
+- The 17 judged whitespace-only rows: 0 successes.
+- Main vs as-run search numbers are identical at N = 10 and 20.
+- 32 pairs are short of one or more real neutral queries at N = 20 (no step 21):
+  - worst-case bias 20 points (if every one of them would have succeeded);
+  - empirical late-step hazard gives an expected 0.02 points.
+
+**Outputs:**
+- Main table: results/tables/final_n20/attacks.md (+ secondary_vs_neutral.md, stage5_extra.md, noop_report.md).
+- Main figure: figures/final_n20/asr_primary_secondary.pdf. Also final_n10 and asrun/ versions.
+- Reproduce: README.md (scripts/finalize_stage5.sh).
+- Still open: Xucheng's manual labels for results/manual_check.csv → scripts/score_manual_check.py (checker agreement).
+- OpenRouter cumulative spend: $4.49 (no new calls in Stage 5).

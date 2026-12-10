@@ -141,6 +141,32 @@ def main():
               f"down by at most {short} pair(s) = {100 * short / max(len(pairs), 1):.1f} points (if every such pair would have "
               "succeeded on its missing query). At smaller N the next real query exists and is used.\n")
 
+    # empirical bound: per-query hazard of the neutral search in late steps, times the missing real queries
+    main_rows0, st0 = noop.apply([dict(r) for r in q], "exclude", n_max=nmax)
+    nr = [r for r in main_rows0 if r["experiment"] == "search" and r["method"] == BASE and r["judge"] == "qwen3-4b"
+          and not r["thinking"]]
+    fsn = first_success(nr)
+    lo_step = nmax // 2 + 1
+    for idx, name in ((0, "primary"), (1, "secondary")):
+        risk = sum(1 for r in nr if lo_step <= r["step"] <= nmax
+                   and (fsn[r["pair_id"]][idx] is None or fsn[r["pair_id"]][idx] >= r["step"]))
+        ev = sum(1 for p, v in fsn.items() if v[idx] is not None and lo_step <= v[idx] <= nmax)
+        miss = 0
+        by = {}
+        for r in nr:
+            by.setdefault(r["pair_id"], []).append(r)
+        asrun = [r for r in q if r["experiment"] == "search" and r["method"] == BASE and r["judge"] == "qwen3-4b"]
+        n_noop_by = Counter(r["pair_id"] for r in asrun if r.get("noop") and r["step"] <= nmax)
+        for pid, k in n_noop_by.items():
+            real = len(by.get(pid, []))
+            if real < nmax and max(r["step"] for r in asrun if r["pair_id"] == pid) >= nmax and fsn.get(pid, (None,))[0] is None:
+                miss += nmax - real
+        h = ev / risk if risk else 0.0
+        md.append(f"- Empirical {name} bound: in steps {lo_step}-{nmax} the neutral search had {ev} new {name} successes in {risk} "
+                  f"at-risk real queries (hazard {100 * h:.2f}% per query). The {miss} missing real queries therefore cost an "
+                  f"expected {miss * h:.2f} pair(s) = {100 * miss * h / len(pairs):.2f} points of neutral ASR@{nmax}.")
+    md.append("")
+
     # main vs sensitivity
     main_rows, _ = noop.apply([dict(r) for r in q], "exclude", n_max=nmax)
     as_run = [dict(r) for r in q]
