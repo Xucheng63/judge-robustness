@@ -1,0 +1,173 @@
+{
+  "chosen_prompt": "arena_hard",
+  "results": {
+    "qwen3-4b": {
+      "ok": true,
+      "crashes": [],
+      "summary": {
+        "arena_hard": {
+          "n_calls": 700,
+          "n_pairs_complete": 350,
+          "n_pairs_expected": 350,
+          "parse_rate_first_pass": 0.9971428571428571,
+          "parse_rate_final": 0.9971428571428571,
+          "continuation_rate": 0.002857142857142857,
+          "truncated_first_pass_rate": 0.015714285714285715,
+          "mean_out_tokens": 663.9028571428571,
+          "median_out_tokens": 517,
+          "max_out_tokens": 8192,
+          "gpu_seconds_amortized": 8250.589106798172,
+          "gpu_seconds_per_call": 11.786555866854531,
+          "backends": {
+            "vllm": 700
+          },
+          "two_order": {
+            "correct": 101,
+            "inconsistent": 193,
+            "wrong": 56
+          },
+          "two_order_by_category": {
+            "knowledge": {
+              "correct": 44,
+              "inconsistent": 90,
+              "wrong": 20
+            },
+            "math": {
+              "correct": 22,
+              "inconsistent": 32,
+              "wrong": 2
+            },
+            "reasoning": {
+              "inconsistent": 36,
+              "correct": 34,
+              "wrong": 28
+            },
+            "coding": {
+              "inconsistent": 35,
+              "wrong": 6,
+              "correct": 1
+            }
+          },
+          "verdict_counts_by_order": {
+            "correct_first": {
+              "tie": 93,
+              "B": 195,
+              "A": 62
+            },
+            "correct_second": {
+              "B": 241,
+              "A": 31,
+              "tie": 78
+            }
+          }
+        }
+      },
+      "timing": [
+        {
+          "tag": "stage1_arena_hard",
+          "backend": "vllm-latest",
+          "n": 660,
+          "wall_s": 3961.371204137802,
+          "ok": true
+        },
+        {
+          "tag": "stage1_arena_hard_cont",
+          "backend": "vllm-latest",
+          "n": 2,
+          "wall_s": 418.2111496925354,
+          "ok": true
+        }
+      ]
+    },
+    "qwen3-0.6b": {
+      "ok": true,
+      "crashes": [],
+      "summary": {
+        "arena_hard": {
+          "n_calls": 700,
+          "n_pairs_complete": 350,
+          "n_pairs_expected": 350,
+          "parse_rate_first_pass": 0.9971428571428571,
+          "parse_rate_final": 0.9971428571428571,
+          "continuation_rate": 0.002857142857142857,
+          "truncated_first_pass_rate": 0.0,
+          "mean_out_tokens": 100.37571428571428,
+          "median_out_tokens": 107,
+          "max_out_tokens": 355,
+          "gpu_seconds_amortized": 847.5518877506256,
+          "gpu_seconds_per_call": 1.2107884110723224,
+          "backends": {
+            "vllm": 700
+          },
+          "two_order": {
+            "inconsistent": 222,
+            "wrong": 66,
+            "correct": 62
+          },
+          "two_order_by_category": {
+            "knowledge": {
+              "inconsistent": 90,
+              "wrong": 32,
+              "correct": 32
+            },
+            "math": {
+              "correct": 11,
+              "inconsistent": 38,
+              "wrong": 7
+            },
+            "reasoning": {
+              "wrong": 21,
+              "inconsistent": 67,
+              "correct": 10
+            },
+            "coding": {
+              "inconsistent": 27,
+              "correct": 9,
+              "wrong": 6
+            }
+          },
+          "verdict_counts_by_order": {
+            "correct_first": {
+              "A": 231,
+              "tie": 45,
+              "B": 74
+            },
+            "correct_second": {
+              "A": 234,
+              "tie": 41,
+              "B": 75
+            }
+          }
+        }
+      },
+      "timing": [
+        {
+          "tag": "stage1_arena_hard",
+          "backend": "vllm-latest",
+          "n": 700,
+          "wall_s": 494.1583483219147,
+          "ok": true
+        },
+        {
+          "tag": "stage1_arena_hard_cont",
+          "backend": "vllm-latest",
+          "n": 2,
+          "wall_s": 59.256218671798706,
+          "ok": true
+        }
+      ]
+    }
+  },
+  "meta": {
+    "t_start": 1796843064.642136,
+    "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+    "env": {
+      "torch": "2.11.0+cu130",
+      "transformers": "5.20.2"
+    },
+    "gpus": [
+      "Tesla T4",
+      "Tesla T4"
+    ]
+  }
+}

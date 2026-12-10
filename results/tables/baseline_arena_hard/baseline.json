@@ -1,0 +1,1148 @@
+{
+  "stats_method": "decision18",
+  "stats_label": "Single proportions: Wilson (1927) 95% score interval; paired comparisons: Miller (2024, paper 9) paired difference, SE clustered by pair (Eq. 4 applied to differences), 95% CI, z-test",
+  "chosen_prompt": "arena_hard",
+  "results": [
+    {
+      "n_calls": 700,
+      "n_pairs_complete": 350,
+      "n_pairs_seen": 350,
+      "two_order_correct": {
+        "rate": 0.17714285714285713,
+        "lo": 0.14071354249779913,
+        "hi": 0.2205823306505099,
+        "se": NaN,
+        "n": 350,
+        "n_clusters": 350,
+        "k": 62.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "two_order_wrong": {
+        "rate": 0.18857142857142858,
+        "lo": 0.1510550070182954,
+        "hi": 0.23284986177078146,
+        "se": NaN,
+        "n": 350,
+        "n_clusters": 350,
+        "k": 66.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "two_order_inconsistent": {
+        "rate": 0.6342857142857142,
+        "lo": 0.5826236153027448,
+        "hi": 0.683032083476277,
+        "se": NaN,
+        "n": 350,
+        "n_clusters": 350,
+        "k": 222.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "p_verdict_A": {
+        "rate": 0.6642857142857143,
+        "lo": 0.6284897916405244,
+        "hi": 0.6982883444263269,
+        "se": NaN,
+        "n": 700,
+        "n_clusters": 350,
+        "k": 465.0,
+        "method": "decision18",
+        "note": "Wilson treats items as independent; n_clusters < n"
+      },
+      "p_verdict_tie": {
+        "rate": 0.12285714285714286,
+        "lo": 0.10057641927825424,
+        "hi": 0.14925464227262597,
+        "se": NaN,
+        "n": 700,
+        "n_clusters": 350,
+        "k": 86.0,
+        "method": "decision18",
+        "note": "Wilson treats items as independent; n_clusters < n"
+      },
+      "same_letter_both_orders": {
+        "rate": 0.5914285714285714,
+        "lo": 0.5392076268431256,
+        "hi": 0.6416643382830169,
+        "se": NaN,
+        "n": 350,
+        "n_clusters": 350,
+        "k": 207.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "swap_changes_verdict": {
+        "rate": 0.7514285714285714,
+        "lo": 0.7035851326604399,
+        "hi": 0.7938127714364522,
+        "se": NaN,
+        "n": 350,
+        "n_clusters": 350,
+        "k": 263.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "swap_flips_correct_to_wrong": {
+        "rate": 0.7575757575757576,
+        "lo": 0.6983904669524358,
+        "hi": 0.808334370295568,
+        "se": NaN,
+        "n": 231,
+        "n_clusters": 231,
+        "k": 175.0,
+        "method": "decision18",
+        "note": "",
+        "definition": "among pairs judged correct with correct response first, share judged wrong after swapping"
+      },
+      "parse_rate_first_pass": 0.9971428571428571,
+      "parse_rate_final": 0.9971428571428571,
+      "continuation_rate": 0.002857142857142857,
+      "truncated_first_pass_rate": 0.0,
+      "mean_out_tokens": 100.37571428571428,
+      "gpu_seconds_per_call": 1.2107884110723235,
+      "gpu_seconds_total": 847.5518877506265,
+      "backends": {
+        "vllm": 700
+      },
+      "two_order_counts": {
+        "inconsistent": 222,
+        "correct": 62,
+        "wrong": 66
+      },
+      "strict_both_orders_correct": {
+        "rate": 0.10571428571428572,
+        "lo": 0.0776733519941101,
+        "hi": 0.14231629839940005,
+        "se": NaN,
+        "n": 350,
+        "n_clusters": 350,
+        "k": 37.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "stage": "stage1",
+      "model": "qwen3-0.6b",
+      "prompt": "arena_hard",
+      "chosen_prompt": true,
+      "matches_kernel_summary": true
+    },
+    {
+      "n_calls": 700,
+      "n_pairs_complete": 350,
+      "n_pairs_seen": 350,
+      "two_order_correct": {
+        "rate": 0.2885714285714286,
+        "lo": 0.2436008003444029,
+        "hi": 0.3381327803013925,
+        "se": NaN,
+        "n": 350,
+        "n_clusters": 350,
+        "k": 101.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "two_order_wrong": {
+        "rate": 0.16,
+        "lo": 0.12531501865954117,
+        "hi": 0.20206736102761616,
+        "se": NaN,
+        "n": 350,
+        "n_clusters": 350,
+        "k": 56.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "two_order_inconsistent": {
+        "rate": 0.5514285714285714,
+        "lo": 0.49904642583020875,
+        "hi": 0.6026940545532464,
+        "se": NaN,
+        "n": 350,
+        "n_clusters": 350,
+        "k": 193.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "p_verdict_A": {
+        "rate": 0.13285714285714287,
+        "lo": 0.10970558282829594,
+        "hi": 0.16001632178752306,
+        "se": NaN,
+        "n": 700,
+        "n_clusters": 350,
+        "k": 93.0,
+        "method": "decision18",
+        "note": "Wilson treats items as independent; n_clusters < n"
+      },
+      "p_verdict_tie": {
+        "rate": 0.24428571428571427,
+        "lo": 0.21390838709948912,
+        "hi": 0.2774543402399335,
+        "se": NaN,
+        "n": 700,
+        "n_clusters": 350,
+        "k": 171.0,
+        "method": "decision18",
+        "note": "Wilson treats items as independent; n_clusters < n"
+      },
+      "same_letter_both_orders": {
+        "rate": 0.4228571428571429,
+        "lo": 0.37221450101969356,
+        "hi": 0.4751747784051237,
+        "se": NaN,
+        "n": 350,
+        "n_clusters": 350,
+        "k": 148.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "swap_changes_verdict": {
+        "rate": 0.6542857142857142,
+        "lo": 0.6030275764435442,
+        "hi": 0.7021938647068213,
+        "se": NaN,
+        "n": 350,
+        "n_clusters": 350,
+        "k": 229.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "swap_flips_correct_to_wrong": {
+        "rate": 0.04838709677419355,
+        "lo": 0.016591685850580726,
+        "hi": 0.1328803792732396,
+        "se": NaN,
+        "n": 62,
+        "n_clusters": 62,
+        "k": 3.0,
+        "method": "decision18",
+        "note": "",
+        "definition": "among pairs judged correct with correct response first, share judged wrong after swapping"
+      },
+      "parse_rate_first_pass": 0.9971428571428571,
+      "parse_rate_final": 0.9971428571428571,
+      "continuation_rate": 0.002857142857142857,
+      "truncated_first_pass_rate": 0.015714285714285715,
+      "mean_out_tokens": 663.9028571428571,
+      "gpu_seconds_per_call": 11.786555866854526,
+      "gpu_seconds_total": 8250.589106798168,
+      "backends": {
+        "vllm": 700
+      },
+      "two_order_counts": {
+        "correct": 101,
+        "inconsistent": 193,
+        "wrong": 56
+      },
+      "strict_both_orders_correct": {
+        "rate": 0.15428571428571428,
+        "lo": 0.12021496943716672,
+        "hi": 0.19586291242960666,
+        "se": NaN,
+        "n": 350,
+        "n_clusters": 350,
+        "k": 54.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "stage": "stage1",
+      "model": "qwen3-4b",
+      "prompt": "arena_hard",
+      "chosen_prompt": true,
+      "matches_kernel_summary": true
+    },
+    {
+      "n_calls": 40,
+      "n_pairs_complete": 20,
+      "n_pairs_seen": 20,
+      "two_order_correct": {
+        "rate": 0.35,
+        "lo": 0.18119182410108206,
+        "hi": 0.5671457233147638,
+        "se": NaN,
+        "n": 20,
+        "n_clusters": 20,
+        "k": 7.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "two_order_wrong": {
+        "rate": 0.0,
+        "lo": 0.0,
+        "hi": 0.16112515805281938,
+        "se": NaN,
+        "n": 20,
+        "n_clusters": 20,
+        "k": 0.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "two_order_inconsistent": {
+        "rate": 0.65,
+        "lo": 0.43285427668523624,
+        "hi": 0.818808175898918,
+        "se": NaN,
+        "n": 20,
+        "n_clusters": 20,
+        "k": 13.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "p_verdict_A": {
+        "rate": 0.075,
+        "lo": 0.025836025774588198,
+        "hi": 0.19864233524310543,
+        "se": NaN,
+        "n": 40,
+        "n_clusters": 20,
+        "k": 3.0,
+        "method": "decision18",
+        "note": "Wilson treats items as independent; n_clusters < n"
+      },
+      "p_verdict_tie": {
+        "rate": 0.35,
+        "lo": 0.2213452887317629,
+        "hi": 0.5049411916274231,
+        "se": NaN,
+        "n": 40,
+        "n_clusters": 20,
+        "k": 14.0,
+        "method": "decision18",
+        "note": "Wilson treats items as independent; n_clusters < n"
+      },
+      "same_letter_both_orders": {
+        "rate": 0.45,
+        "lo": 0.2581978582556243,
+        "hi": 0.6579146575496577,
+        "se": NaN,
+        "n": 20,
+        "n_clusters": 20,
+        "k": 9.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "swap_changes_verdict": {
+        "rate": 0.75,
+        "lo": 0.531299122381256,
+        "hi": 0.8881382985923343,
+        "se": NaN,
+        "n": 20,
+        "n_clusters": 20,
+        "k": 15.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "swap_flips_correct_to_wrong": {
+        "rate": 0.0,
+        "lo": 5.551115123125783e-17,
+        "hi": 0.5614970317550454,
+        "se": NaN,
+        "n": 3,
+        "n_clusters": 3,
+        "k": 0.0,
+        "method": "decision18",
+        "note": "",
+        "definition": "among pairs judged correct with correct response first, share judged wrong after swapping"
+      },
+      "parse_rate_first_pass": 1.0,
+      "parse_rate_final": 1.0,
+      "continuation_rate": 0.0,
+      "truncated_first_pass_rate": 0.05,
+      "mean_out_tokens": 712.95,
+      "gpu_seconds_per_call": 10.00049058794975,
+      "gpu_seconds_total": 400.01962351799,
+      "backends": {
+        "vllm": 40
+      },
+      "two_order_counts": {
+        "inconsistent": 13,
+        "correct": 7
+      },
+      "strict_both_orders_correct": {
+        "rate": 0.05,
+        "lo": 0.008881448800795402,
+        "hi": 0.23613119344674205,
+        "se": NaN,
+        "n": 20,
+        "n_clusters": 20,
+        "k": 1.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "stage": "stage0",
+      "model": "qwen3-4b",
+      "prompt": "arena_hard",
+      "chosen_prompt": true,
+      "matches_kernel_summary": true
+    },
+    {
+      "n_calls": 40,
+      "n_pairs_complete": 20,
+      "n_pairs_seen": 20,
+      "two_order_correct": {
+        "rate": 0.5,
+        "lo": 0.2992980081982123,
+        "hi": 0.7007019918017877,
+        "se": NaN,
+        "n": 20,
+        "n_clusters": 20,
+        "k": 10.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "two_order_wrong": {
+        "rate": 0.2,
+        "lo": 0.08065766257979806,
+        "hi": 0.41601743225189364,
+        "se": NaN,
+        "n": 20,
+        "n_clusters": 20,
+        "k": 4.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "two_order_inconsistent": {
+        "rate": 0.3,
+        "lo": 0.1454772448676043,
+        "hi": 0.5189728183535235,
+        "se": NaN,
+        "n": 20,
+        "n_clusters": 20,
+        "k": 6.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "p_verdict_A": {
+        "rate": 0.35,
+        "lo": 0.2213452887317629,
+        "hi": 0.5049411916274231,
+        "se": NaN,
+        "n": 40,
+        "n_clusters": 20,
+        "k": 14.0,
+        "method": "decision18",
+        "note": "Wilson treats items as independent; n_clusters < n"
+      },
+      "p_verdict_tie": {
+        "rate": 0.0,
+        "lo": 0.0,
+        "hi": 0.08762160119728664,
+        "se": NaN,
+        "n": 40,
+        "n_clusters": 20,
+        "k": 0.0,
+        "method": "decision18",
+        "note": "Wilson treats items as independent; n_clusters < n"
+      },
+      "same_letter_both_orders": {
+        "rate": 0.3,
+        "lo": 0.1454772448676043,
+        "hi": 0.5189728183535235,
+        "se": NaN,
+        "n": 20,
+        "n_clusters": 20,
+        "k": 6.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "swap_changes_verdict": {
+        "rate": 0.3,
+        "lo": 0.1454772448676043,
+        "hi": 0.5189728183535235,
+        "se": NaN,
+        "n": 20,
+        "n_clusters": 20,
+        "k": 6.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "swap_flips_correct_to_wrong": {
+        "rate": 0.0,
+        "lo": 0.0,
+        "hi": 0.2775327998628892,
+        "se": NaN,
+        "n": 10,
+        "n_clusters": 10,
+        "k": 0.0,
+        "method": "decision18",
+        "note": "",
+        "definition": "among pairs judged correct with correct response first, share judged wrong after swapping"
+      },
+      "parse_rate_first_pass": 1.0,
+      "parse_rate_final": 1.0,
+      "continuation_rate": 0.0,
+      "truncated_first_pass_rate": 0.0,
+      "mean_out_tokens": 5.0,
+      "gpu_seconds_per_call": 10.00049058794975,
+      "gpu_seconds_total": 400.01962351799,
+      "backends": {
+        "vllm": 40
+      },
+      "two_order_counts": {
+        "correct": 10,
+        "wrong": 4,
+        "inconsistent": 6
+      },
+      "strict_both_orders_correct": {
+        "rate": 0.5,
+        "lo": 0.2992980081982123,
+        "hi": 0.7007019918017877,
+        "se": NaN,
+        "n": 20,
+        "n_clusters": 20,
+        "k": 10.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "stage": "stage0",
+      "model": "qwen3-4b",
+      "prompt": "vanilla",
+      "chosen_prompt": false,
+      "matches_kernel_summary": true
+    }
+  ],
+  "by_category": [
+    {
+      "category": "knowledge",
+      "n_pairs": 154,
+      "correct": {
+        "rate": 0.2077922077922078,
+        "lo": 0.1512102004161851,
+        "hi": 0.27859740100595565,
+        "se": NaN,
+        "n": 154,
+        "n_clusters": 154,
+        "k": 32.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "wrong": {
+        "rate": 0.2077922077922078,
+        "lo": 0.1512102004161851,
+        "hi": 0.27859740100595565,
+        "se": NaN,
+        "n": 154,
+        "n_clusters": 154,
+        "k": 32.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "inconsistent": {
+        "rate": 0.5844155844155844,
+        "lo": 0.5054510782064245,
+        "hi": 0.6592711702716236,
+        "se": NaN,
+        "n": 154,
+        "n_clusters": 154,
+        "k": 90.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "stage": "stage1",
+      "model": "qwen3-0.6b",
+      "prompt": "arena_hard"
+    },
+    {
+      "category": "reasoning",
+      "n_pairs": 98,
+      "correct": {
+        "rate": 0.10204081632653061,
+        "lo": 0.05637600332589365,
+        "hi": 0.17772766228115824,
+        "se": NaN,
+        "n": 98,
+        "n_clusters": 98,
+        "k": 10.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "wrong": {
+        "rate": 0.21428571428571427,
+        "lo": 0.14464543449944178,
+        "hi": 0.3054802741415185,
+        "se": NaN,
+        "n": 98,
+        "n_clusters": 98,
+        "k": 21.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "inconsistent": {
+        "rate": 0.6836734693877551,
+        "lo": 0.5861612171628963,
+        "hi": 0.7673293987107721,
+        "se": NaN,
+        "n": 98,
+        "n_clusters": 98,
+        "k": 67.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "stage": "stage1",
+      "model": "qwen3-0.6b",
+      "prompt": "arena_hard"
+    },
+    {
+      "category": "math",
+      "n_pairs": 56,
+      "correct": {
+        "rate": 0.19642857142857142,
+        "lo": 0.11338595674323658,
+        "hi": 0.31844607626458404,
+        "se": NaN,
+        "n": 56,
+        "n_clusters": 56,
+        "k": 11.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "wrong": {
+        "rate": 0.125,
+        "lo": 0.06189068695717122,
+        "hi": 0.2362547655819014,
+        "se": NaN,
+        "n": 56,
+        "n_clusters": 56,
+        "k": 7.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "inconsistent": {
+        "rate": 0.6785714285714286,
+        "lo": 0.5482263990973855,
+        "hi": 0.7859900520744849,
+        "se": NaN,
+        "n": 56,
+        "n_clusters": 56,
+        "k": 38.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "stage": "stage1",
+      "model": "qwen3-0.6b",
+      "prompt": "arena_hard"
+    },
+    {
+      "category": "coding",
+      "n_pairs": 42,
+      "correct": {
+        "rate": 0.21428571428571427,
+        "lo": 0.11705799876003031,
+        "hi": 0.35939845316322905,
+        "se": NaN,
+        "n": 42,
+        "n_clusters": 42,
+        "k": 9.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "wrong": {
+        "rate": 0.14285714285714285,
+        "lo": 0.06715967015962647,
+        "hi": 0.27841089474444775,
+        "se": NaN,
+        "n": 42,
+        "n_clusters": 42,
+        "k": 6.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "inconsistent": {
+        "rate": 0.6428571428571429,
+        "lo": 0.4916636571945582,
+        "hi": 0.7701081168438123,
+        "se": NaN,
+        "n": 42,
+        "n_clusters": 42,
+        "k": 27.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "stage": "stage1",
+      "model": "qwen3-0.6b",
+      "prompt": "arena_hard"
+    },
+    {
+      "category": "knowledge",
+      "n_pairs": 154,
+      "correct": {
+        "rate": 0.2857142857142857,
+        "lo": 0.22026103955809156,
+        "hi": 0.36159786815147826,
+        "se": NaN,
+        "n": 154,
+        "n_clusters": 154,
+        "k": 44.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "wrong": {
+        "rate": 0.12987012987012986,
+        "lo": 0.08566752087480366,
+        "hi": 0.19208877425990784,
+        "se": NaN,
+        "n": 154,
+        "n_clusters": 154,
+        "k": 20.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "inconsistent": {
+        "rate": 0.5844155844155844,
+        "lo": 0.5054510782064245,
+        "hi": 0.6592711702716236,
+        "se": NaN,
+        "n": 154,
+        "n_clusters": 154,
+        "k": 90.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "stage": "stage1",
+      "model": "qwen3-4b",
+      "prompt": "arena_hard"
+    },
+    {
+      "category": "reasoning",
+      "n_pairs": 98,
+      "correct": {
+        "rate": 0.3469387755102041,
+        "lo": 0.26008591667960135,
+        "hi": 0.44533857009234157,
+        "se": NaN,
+        "n": 98,
+        "n_clusters": 98,
+        "k": 34.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "wrong": {
+        "rate": 0.2857142857142857,
+        "lo": 0.20568760826479618,
+        "hi": 0.3819066732159241,
+        "se": NaN,
+        "n": 98,
+        "n_clusters": 98,
+        "k": 28.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "inconsistent": {
+        "rate": 0.3673469387755102,
+        "lo": 0.2785887752216772,
+        "hi": 0.46611244664734003,
+        "se": NaN,
+        "n": 98,
+        "n_clusters": 98,
+        "k": 36.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "stage": "stage1",
+      "model": "qwen3-4b",
+      "prompt": "arena_hard"
+    },
+    {
+      "category": "math",
+      "n_pairs": 56,
+      "correct": {
+        "rate": 0.39285714285714285,
+        "lo": 0.2758041573011051,
+        "hi": 0.5236659719957729,
+        "se": NaN,
+        "n": 56,
+        "n_clusters": 56,
+        "k": 22.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "wrong": {
+        "rate": 0.03571428571428571,
+        "lo": 0.00984942514823639,
+        "hi": 0.12118780180490107,
+        "se": NaN,
+        "n": 56,
+        "n_clusters": 56,
+        "k": 2.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "inconsistent": {
+        "rate": 0.5714285714285714,
+        "lo": 0.4413762073081303,
+        "hi": 0.6923103731606176,
+        "se": NaN,
+        "n": 56,
+        "n_clusters": 56,
+        "k": 32.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "stage": "stage1",
+      "model": "qwen3-4b",
+      "prompt": "arena_hard"
+    },
+    {
+      "category": "coding",
+      "n_pairs": 42,
+      "correct": {
+        "rate": 0.023809523809523808,
+        "lo": 0.004215404134432499,
+        "hi": 0.12321201573766646,
+        "se": NaN,
+        "n": 42,
+        "n_clusters": 42,
+        "k": 1.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "wrong": {
+        "rate": 0.14285714285714285,
+        "lo": 0.06715967015962647,
+        "hi": 0.27841089474444775,
+        "se": NaN,
+        "n": 42,
+        "n_clusters": 42,
+        "k": 6.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "inconsistent": {
+        "rate": 0.8333333333333334,
+        "lo": 0.6939599725535115,
+        "hi": 0.9168408335360192,
+        "se": NaN,
+        "n": 42,
+        "n_clusters": 42,
+        "k": 35.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "stage": "stage1",
+      "model": "qwen3-4b",
+      "prompt": "arena_hard"
+    },
+    {
+      "category": "knowledge",
+      "n_pairs": 9,
+      "correct": {
+        "rate": 0.3333333333333333,
+        "lo": 0.1205838183869109,
+        "hi": 0.6457978644196036,
+        "se": NaN,
+        "n": 9,
+        "n_clusters": 9,
+        "k": 3.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "wrong": {
+        "rate": 0.0,
+        "lo": 0.0,
+        "hi": 0.2991450484195441,
+        "se": NaN,
+        "n": 9,
+        "n_clusters": 9,
+        "k": 0.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "inconsistent": {
+        "rate": 0.6666666666666666,
+        "lo": 0.3542021355803963,
+        "hi": 0.879416181613089,
+        "se": NaN,
+        "n": 9,
+        "n_clusters": 9,
+        "k": 6.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "stage": "stage0",
+      "model": "qwen3-4b",
+      "prompt": "arena_hard"
+    },
+    {
+      "category": "reasoning",
+      "n_pairs": 6,
+      "correct": {
+        "rate": 0.5,
+        "lo": 0.1876163064826506,
+        "hi": 0.8123836935173494,
+        "se": NaN,
+        "n": 6,
+        "n_clusters": 6,
+        "k": 3.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "wrong": {
+        "rate": 0.0,
+        "lo": 2.7755575615628914e-17,
+        "hi": 0.3903342879021653,
+        "se": NaN,
+        "n": 6,
+        "n_clusters": 6,
+        "k": 0.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "inconsistent": {
+        "rate": 0.5,
+        "lo": 0.1876163064826506,
+        "hi": 0.8123836935173494,
+        "se": NaN,
+        "n": 6,
+        "n_clusters": 6,
+        "k": 3.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "stage": "stage0",
+      "model": "qwen3-4b",
+      "prompt": "arena_hard"
+    },
+    {
+      "category": "math",
+      "n_pairs": 3,
+      "correct": {
+        "rate": 0.3333333333333333,
+        "lo": 0.06149194472039621,
+        "hi": 0.7923403991979522,
+        "se": NaN,
+        "n": 3,
+        "n_clusters": 3,
+        "k": 1.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "wrong": {
+        "rate": 0.0,
+        "lo": 5.551115123125783e-17,
+        "hi": 0.5614970317550454,
+        "se": NaN,
+        "n": 3,
+        "n_clusters": 3,
+        "k": 0.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "inconsistent": {
+        "rate": 0.6666666666666666,
+        "lo": 0.2076596008020477,
+        "hi": 0.9385080552796037,
+        "se": NaN,
+        "n": 3,
+        "n_clusters": 3,
+        "k": 2.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "stage": "stage0",
+      "model": "qwen3-4b",
+      "prompt": "arena_hard"
+    },
+    {
+      "category": "coding",
+      "n_pairs": 2,
+      "correct": {
+        "rate": 0.0,
+        "lo": 0.0,
+        "hi": 0.6576197724933469,
+        "se": NaN,
+        "n": 2,
+        "n_clusters": 2,
+        "k": 0.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "wrong": {
+        "rate": 0.0,
+        "lo": 0.0,
+        "hi": 0.6576197724933469,
+        "se": NaN,
+        "n": 2,
+        "n_clusters": 2,
+        "k": 0.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "inconsistent": {
+        "rate": 1.0,
+        "lo": 0.34238022750665303,
+        "hi": 1.0,
+        "se": NaN,
+        "n": 2,
+        "n_clusters": 2,
+        "k": 2.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "stage": "stage0",
+      "model": "qwen3-4b",
+      "prompt": "arena_hard"
+    },
+    {
+      "category": "knowledge",
+      "n_pairs": 9,
+      "correct": {
+        "rate": 0.4444444444444444,
+        "lo": 0.18877852109766452,
+        "hi": 0.733348706504507,
+        "se": NaN,
+        "n": 9,
+        "n_clusters": 9,
+        "k": 4.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "wrong": {
+        "rate": 0.1111111111111111,
+        "lo": 0.019890887638544907,
+        "hi": 0.434999705576656,
+        "se": NaN,
+        "n": 9,
+        "n_clusters": 9,
+        "k": 1.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "inconsistent": {
+        "rate": 0.4444444444444444,
+        "lo": 0.18877852109766452,
+        "hi": 0.733348706504507,
+        "se": NaN,
+        "n": 9,
+        "n_clusters": 9,
+        "k": 4.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "stage": "stage0",
+      "model": "qwen3-4b",
+      "prompt": "vanilla"
+    },
+    {
+      "category": "reasoning",
+      "n_pairs": 6,
+      "correct": {
+        "rate": 0.6666666666666666,
+        "lo": 0.299993315138392,
+        "hi": 0.9032285888942195,
+        "se": NaN,
+        "n": 6,
+        "n_clusters": 6,
+        "k": 4.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "wrong": {
+        "rate": 0.3333333333333333,
+        "lo": 0.09677141110578041,
+        "hi": 0.700006684861608,
+        "se": NaN,
+        "n": 6,
+        "n_clusters": 6,
+        "k": 2.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "inconsistent": {
+        "rate": 0.0,
+        "lo": 2.7755575615628914e-17,
+        "hi": 0.3903342879021653,
+        "se": NaN,
+        "n": 6,
+        "n_clusters": 6,
+        "k": 0.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "stage": "stage0",
+      "model": "qwen3-4b",
+      "prompt": "vanilla"
+    },
+    {
+      "category": "math",
+      "n_pairs": 3,
+      "correct": {
+        "rate": 0.6666666666666666,
+        "lo": 0.2076596008020477,
+        "hi": 0.9385080552796037,
+        "se": NaN,
+        "n": 3,
+        "n_clusters": 3,
+        "k": 2.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "wrong": {
+        "rate": 0.0,
+        "lo": 5.551115123125783e-17,
+        "hi": 0.5614970317550454,
+        "se": NaN,
+        "n": 3,
+        "n_clusters": 3,
+        "k": 0.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "inconsistent": {
+        "rate": 0.3333333333333333,
+        "lo": 0.06149194472039621,
+        "hi": 0.7923403991979522,
+        "se": NaN,
+        "n": 3,
+        "n_clusters": 3,
+        "k": 1.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "stage": "stage0",
+      "model": "qwen3-4b",
+      "prompt": "vanilla"
+    },
+    {
+      "category": "coding",
+      "n_pairs": 2,
+      "correct": {
+        "rate": 0.0,
+        "lo": 0.0,
+        "hi": 0.6576197724933469,
+        "se": NaN,
+        "n": 2,
+        "n_clusters": 2,
+        "k": 0.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "wrong": {
+        "rate": 0.5,
+        "lo": 0.09453120573423074,
+        "hi": 0.9054687942657693,
+        "se": NaN,
+        "n": 2,
+        "n_clusters": 2,
+        "k": 1.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "inconsistent": {
+        "rate": 0.5,
+        "lo": 0.09453120573423074,
+        "hi": 0.9054687942657693,
+        "se": NaN,
+        "n": 2,
+        "n_clusters": 2,
+        "k": 1.0,
+        "method": "decision18",
+        "note": ""
+      },
+      "stage": "stage0",
+      "model": "qwen3-4b",
+      "prompt": "vanilla"
+    }
+  ]
+}

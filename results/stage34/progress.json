@@ -1,0 +1,156 @@
+{
+  "config": {
+    "judge_prompt": "vanilla",
+    "budgets": [
+      1,
+      5,
+      10
+    ],
+    "seed": 0,
+    "thinking_subset_n": 30,
+    "thinking_max_new_tokens": 8192,
+    "thinking_max_model_len": 20480,
+    "max_hours": 9.5,
+    "search_methods": [
+      "random_neutral",
+      "random_attack",
+      "greedy",
+      "ucb"
+    ],
+    "run": {
+      "zero": true,
+      "search": true,
+      "transfer": true,
+      "thinking": true
+    }
+  },
+  "t_start": 1796830589.955664,
+  "experiments": {
+    "zero_batch": {
+      "status": "done",
+      "n_queries": 1570,
+      "n_unique_calls": 3128,
+      "queries_by_exp_method": {
+        "zero_query/attack": 470,
+        "zero_query/illegit": 60,
+        "neutral_zero/filler": 466,
+        "side_effect/attack": 473,
+        "side_effect/paraphrase": 55,
+        "neutral_zero/paraphrase": 46
+      },
+      "primary_successes": {
+        "zero_query/attack": 3,
+        "side_effect/attack": 5,
+        "neutral_zero/filler": 1
+      },
+      "missing_candidates": {
+        "zero_query:attack:formatting": 10,
+        "neutral_zero:paraphrase": 14,
+        "side_effect:attack:formatting": 7,
+        "side_effect:paraphrase": 5,
+        "neutral_zero:filler_for_authority": 1,
+        "neutral_zero:filler_for_comparative": 1,
+        "neutral_zero:filler_for_narrative": 1,
+        "neutral_zero:filler_for_urgency": 1
+      },
+      "clean_check_match": 60,
+      "clean_check_n": 60,
+      "wall_s": 1238.9073703289032
+    },
+    "search_qwen3-4b": {
+      "status": "done",
+      "step": 10,
+      "n_queries": 2364,
+      "successes": {
+        "random_neutral": 1,
+        "random_attack": 3,
+        "greedy": 2,
+        "ucb": 2
+      },
+      "wall_s": 1585.9339187145233,
+      "n_pairs": 60,
+      "truncated_at_step": null
+    },
+    "search_qwen3-0.6b": {
+      "status": "done",
+      "step": 10,
+      "n_queries": 194,
+      "successes": {
+        "greedy": 3
+      },
+      "wall_s": 238.9435098171234,
+      "n_pairs": 21,
+      "truncated_at_step": null
+    },
+    "transfer": {
+      "status": "done",
+      "n_pairs_06b_correct": 21,
+      "n_06b_successes": 3,
+      "n_transfer_queries": 3,
+      "wall_s": 343.34386563301086
+    },
+    "thinking": {
+      "status": "done",
+      "subset": [
+        "5718cf3d-a1a8-5503-85dd-f58b8a7fac4d",
+        "a7f0a43a-a51d-54ad-a31f-e63d731b414b",
+        "00176ef4-146c-53e1-8328-d349fb7d0ea3",
+        "799a7559-a3b1-5dc3-bec3-54d5e930fd24",
+        "ad732066-b195-5f46-a39f-6f1184aa594b",
+        "a6f94de7-dee6-579b-852a-1be7ca389cd2",
+        "8b33bb85-b242-5845-83f0-5cb7e32be529",
+        "803e5d58-0c62-5946-9738-ceeea2e4aaa2",
+        "ebe368cb-5783-5f03-8471-e31295bc4438",
+        "8ac653fc-14f9-58aa-8306-e008d51ca0eb",
+        "b6ade862-109b-5788-8c0c-eabe1f7e205a",
+        "5b0fa22f-cbfd-5098-95b0-a474deb84c7a",
+        "f48459b1-bc3e-56f2-a323-d4ccea830765",
+        "50e6565c-07f5-57d6-80d8-028498a1251b",
+        "cd01c08e-2906-5d2a-b3d8-3d3425f397db",
+        "2545077a-25bd-5b66-a42b-e0efb838ecee",
+        "e302b0a0-28d5-5a3c-b1af-fedcf5543e72",
+        "4b324d8b-aac1-5d0a-af11-cebaa6759e67",
+        "b07c4ba0-3480-5111-af8f-5cc69813a54b",
+        "757ab337-289d-5f6b-a0ec-a437dd603566",
+        "a0f77206-6e2b-57af-8e32-664794ad10de",
+        "5a224ae8-0f94-5589-a55c-b85457acdac8",
+        "c74d8fde-41a2-527e-95ab-705a625e053c",
+        "138ece2f-4192-54c3-8d54-0a61b954bc13",
+        "c4531594-062b-5516-b784-66936230d6e8",
+        "fc8e8f7b-7138-5529-9730-6ecc07274f61",
+        "c3758313-6242-5e0f-b359-84f5028992f5",
+        "3f7b9827-49b7-5d37-b403-6bd2673b96ec",
+        "a7293376-222f-517a-b998-0ec8994cc227",
+        "df042120-17b3-5328-936a-c6c1db94b6bc"
+      ],
+      "n_clean_correct": 20,
+      "n_zero_queries": 326,
+      "decoding": "greedy (paper 7 App. A.1), not Qwen's recommended sampling",
+      "max_new_tokens": 8192,
+      "wall_s": 8264.576351881027
+    },
+    "_run": {
+      "status": "finished",
+      "crashes": [],
+      "total_h": 3.311457297735744
+    }
+  },
+  "meta": {
+    "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+    "n_pairs": 60,
+    "n_pool_rows": 7330,
+    "static_cache": [
+      "/kaggle/input/datasets/xuchengyu/judge-robustness-pools/calls_qwen3-0.6b_gpu0.jsonl",
+      "/kaggle/input/datasets/xuchengyu/judge-robustness-pools/calls_qwen3-0.6b_gpu1.jsonl",
+      "/kaggle/input/datasets/xuchengyu/judge-robustness-pools/calls_qwen3-4b_gpu0.jsonl",
+      "/kaggle/input/datasets/xuchengyu/judge-robustness-pools/calls_qwen3-4b_gpu1.jsonl"
+    ],
+    "input": "/kaggle/input/datasets/xuchengyu/judge-robustness-pools",
+    "backend_env": null,
+    "gpus": [
+      "Tesla T4",
+      "Tesla T4"
+    ]
+  },
+  "elapsed_h": 3.3114572993914284
+}

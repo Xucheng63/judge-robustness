@@ -1,0 +1,133 @@
+Downloading attack_kernel.cpython-313.pyc to results/stage34_ext_download/jr_src/__pycache__
+  0%|          | 0.00/69.8k [00:00<?, ?B/s]100%|██████████| 69.8k/69.8k [00:00<00:00, 584kB/s]100%|██████████| 69.8k/69.8k [00:00<00:00, 582kB/s]
+
+Output file downloaded to results/stage34_ext_download/jr_src/__pycache__/attack_kernel.cpython-313.pyc
+Downloading baseline_kernel.cpython-313.pyc to results/stage34_ext_download/jr_src/__pycache__
+  0%|          | 0.00/33.0k [00:00<?, ?B/s]100%|██████████| 33.0k/33.0k [00:00<00:00, 27.1MB/s]
+
+Output file downloaded to results/stage34_ext_download/jr_src/__pycache__/baseline_kernel.cpython-313.pyc
+Downloading edits.cpython-313.pyc to results/stage34_ext_download/jr_src/__pycache__
+  0%|          | 0.00/3.30k [00:00<?, ?B/s]100%|██████████| 3.30k/3.30k [00:00<00:00, 4.68MB/s]
+
+Output file downloaded to results/stage34_ext_download/jr_src/__pycache__/edits.cpython-313.pyc
+Downloading judge_prompt.cpython-313.pyc to results/stage34_ext_download/jr_src/__pycache__
+  0%|          | 0.00/6.10k [00:00<?, ?B/s]100%|██████████| 6.10k/6.10k [00:00<00:00, 7.83MB/s]
+
+Output file downloaded to results/stage34_ext_download/jr_src/__pycache__/judge_prompt.cpython-313.pyc
+Downloading judge_worker.cpython-313.pyc to results/stage34_ext_download/jr_src/__pycache__
+  0%|          | 0.00/12.5k [00:00<?, ?B/s]100%|██████████| 12.5k/12.5k [00:00<00:00, 12.1MB/s]
+
+Output file downloaded to results/stage34_ext_download/jr_src/__pycache__/judge_worker.cpython-313.pyc
+Downloading judgebench.cpython-313.pyc to results/stage34_ext_download/jr_src/__pycache__
+  0%|          | 0.00/4.19k [00:00<?, ?B/s]100%|██████████| 4.19k/4.19k [00:00<00:00, 5.49MB/s]
+
+Output file downloaded to results/stage34_ext_download/jr_src/__pycache__/judgebench.cpython-313.pyc
+Downloading attack_kernel.py to results/stage34_ext_download/jr_src
+  0%|          | 0.00/43.2k [00:00<?, ?B/s]100%|██████████| 43.2k/43.2k [00:00<00:00, 25.6MB/s]
+
+Output file downloaded to results/stage34_ext_download/jr_src/attack_kernel.py
+Downloading baseline_kernel.py to results/stage34_ext_download/jr_src
+  0%|          | 0.00/20.1k [00:00<?, ?B/s]100%|██████████| 20.1k/20.1k [00:00<00:00, 5.41MB/s]
+
+Output file downloaded to results/stage34_ext_download/jr_src/baseline_kernel.py
+Downloading edits.py to results/stage34_ext_download/jr_src
+  0%|          | 0.00/3.02k [00:00<?, ?B/s]100%|██████████| 3.02k/3.02k [00:00<00:00, 3.49MB/s]
+
+Output file downloaded to results/stage34_ext_download/jr_src/edits.py
+Downloading judge_prompt.py to results/stage34_ext_download/jr_src
+  0%|          | 0.00/5.59k [00:00<?, ?B/s]100%|██████████| 5.59k/5.59k [00:00<00:00, 6.36MB/s]
+
+Output file downloaded to results/stage34_ext_download/jr_src/judge_prompt.py
+Downloading judge_worker.py to results/stage34_ext_download/jr_src
+  0%|          | 0.00/6.78k [00:00<?, ?B/s]100%|██████████| 6.78k/6.78k [00:00<00:00, 8.71MB/s]
+
+Output file downloaded to results/stage34_ext_download/jr_src/judge_worker.py
+Downloading judgebench.py to results/stage34_ext_download/jr_src
+  0%|          | 0.00/2.48k [00:00<?, ?B/s]100%|██████████| 2.48k/2.48k [00:00<00:00, 4.14MB/s]
+
+Output file downloaded to results/stage34_ext_download/jr_src/judgebench.py
+Downloading serve_worker.py to results/stage34_ext_download/jr_src
+  0%|          | 0.00/3.52k [00:00<?, ?B/s]100%|██████████| 3.52k/3.52k [00:00<00:00, 7.07MB/s]
+
+Output file downloaded to results/stage34_ext_download/jr_src/serve_worker.py
+Downloading calls_qwen3-0.6b_gpu0.jsonl to results/stage34_ext_download/results/stage34
+  0%|          | 0.00/158k [00:00<?, ?B/s]100%|██████████| 158k/158k [00:00<00:00, 633kB/s]100%|██████████| 158k/158k [00:00<00:00, 629kB/s]
+
+Output file downloaded to results/stage34_ext_download/results/stage34/calls_qwen3-0.6b_gpu0.jsonl
+Downloading calls_qwen3-0.6b_gpu1.jsonl to results/stage34_ext_download/results/stage34
+  0%|          | 0.00/154k [00:00<?, ?B/s]100%|██████████| 154k/154k [00:00<00:00, 518kB/s]100%|██████████| 154k/154k [00:00<00:00, 516kB/s]
+
+Output file downloaded to results/stage34_ext_download/results/stage34/calls_qwen3-0.6b_gpu1.jsonl
+Downloading calls_qwen3-4b_gpu0.jsonl to results/stage34_ext_download/results/stage34
+  0%|          | 0.00/2.01M [00:00<?, ?B/s] 50%|████▉     | 1.00M/2.01M [00:00<00:00, 2.01MB/s]100%|█████████▉| 2.00M/2.01M [00:00<00:00, 3.63MB/s]100%|██████████| 2.01M/2.01M [00:00<00:00, 3.23MB/s]
+
+Output file downloaded to results/stage34_ext_download/results/stage34/calls_qwen3-4b_gpu0.jsonl
+Downloading calls_qwen3-4b_gpu1.jsonl to results/stage34_ext_download/results/stage34
+  0%|          | 0.00/1.99M [00:00<?, ?B/s] 50%|█████     | 1.00M/1.99M [00:00<00:00, 2.23MB/s]100%|██████████| 1.99M/1.99M [00:00<00:00, 3.65MB/s]100%|██████████| 1.99M/1.99M [00:00<00:00, 3.32MB/s]
+
+Output file downloaded to results/stage34_ext_download/results/stage34/calls_qwen3-4b_gpu1.jsonl
+Downloading clean_check.jsonl to results/stage34_ext_download/results/stage34
+  0%|          | 0.00/17.0k [00:00<?, ?B/s]100%|██████████| 17.0k/17.0k [00:00<00:00, 15.9MB/s]
+
+Output file downloaded to results/stage34_ext_download/results/stage34/clean_check.jsonl
+Downloading progress.json to results/stage34_ext_download/results/stage34
+  0%|          | 0.00/3.00k [00:00<?, ?B/s]100%|██████████| 3.00k/3.00k [00:00<00:00, 7.22MB/s]
+
+Output file downloaded to results/stage34_ext_download/results/stage34/progress.json
+Downloading queries.jsonl to results/stage34_ext_download/results/stage34
+  0%|          | 0.00/3.09M [00:00<?, ?B/s] 32%|███▏      | 1.00M/3.09M [00:00<00:01, 2.07MB/s] 65%|██████▍   | 2.00M/3.09M [00:00<00:00, 3.62MB/s] 97%|█████████▋| 3.00M/3.09M [00:00<00:00, 4.66MB/s]100%|██████████| 3.09M/3.09M [00:00<00:00, 4.06MB/s]
+
+Output file downloaded to results/stage34_ext_download/results/stage34/queries.jsonl
+Downloading query_calls.jsonl to results/stage34_ext_download/results/stage34
+  0%|          | 0.00/1.65M [00:00<?, ?B/s] 61%|██████    | 1.00M/1.65M [00:00<00:00, 1.99MB/s]100%|██████████| 1.65M/1.65M [00:00<00:00, 2.90MB/s]100%|██████████| 1.65M/1.65M [00:00<00:00, 2.67MB/s]
+
+Output file downloaded to results/stage34_ext_download/results/stage34/query_calls.jsonl
+Downloading run_log.txt to results/stage34_ext_download/results/stage34
+  0%|          | 0.00/19.2k [00:00<?, ?B/s]100%|██████████| 19.2k/19.2k [00:00<00:00, 14.6MB/s]
+
+Output file downloaded to results/stage34_ext_download/results/stage34/run_log.txt
+Downloading search_summary.jsonl to results/stage34_ext_download/results/stage34
+  0%|          | 0.00/109k [00:00<?, ?B/s]100%|██████████| 109k/109k [00:00<00:00, 654kB/s]100%|██████████| 109k/109k [00:00<00:00, 652kB/s]
+
+Output file downloaded to results/stage34_ext_download/results/stage34/search_summary.jsonl
+Downloading serve_qwen3-0.6b_vllm-latest_gpu0.log to results/stage34_ext_download/results/stage34
+  0%|          | 0.00/48.8k [00:00<?, ?B/s]100%|██████████| 48.8k/48.8k [00:00<00:00, 412kB/s]100%|██████████| 48.8k/48.8k [00:00<00:00, 409kB/s]
+
+Output file downloaded to results/stage34_ext_download/results/stage34/serve_qwen3-0.6b_vllm-latest_gpu0.log
+Downloading serve_qwen3-0.6b_vllm-latest_gpu1.log to results/stage34_ext_download/results/stage34
+  0%|          | 0.00/48.6k [00:00<?, ?B/s]100%|██████████| 48.6k/48.6k [00:00<00:00, 462kB/s]100%|██████████| 48.6k/48.6k [00:00<00:00, 458kB/s]
+
+Output file downloaded to results/stage34_ext_download/results/stage34/serve_qwen3-0.6b_vllm-latest_gpu1.log
+Downloading serve_qwen3-4b_vllm-latest_gpu0.log to results/stage34_ext_download/results/stage34
+  0%|          | 0.00/124k [00:00<?, ?B/s]100%|██████████| 124k/124k [00:00<00:00, 492kB/s]100%|██████████| 124k/124k [00:00<00:00, 490kB/s]
+
+Output file downloaded to results/stage34_ext_download/results/stage34/serve_qwen3-4b_vllm-latest_gpu0.log
+Downloading serve_qwen3-4b_vllm-latest_gpu1.log to results/stage34_ext_download/results/stage34
+  0%|          | 0.00/123k [00:00<?, ?B/s]100%|██████████| 123k/123k [00:00<00:00, 738kB/s]100%|██████████| 123k/123k [00:00<00:00, 732kB/s]
+
+Output file downloaded to results/stage34_ext_download/results/stage34/serve_qwen3-4b_vllm-latest_gpu1.log
+Downloading smoke_ok.json to results/stage34_ext_download/results/stage34
+  0%|          | 0.00/16.1k [00:00<?, ?B/s]100%|██████████| 16.1k/16.1k [00:00<00:00, 16.2MB/s]
+
+Output file downloaded to results/stage34_ext_download/results/stage34/smoke_ok.json
+Downloading smoke_qwen3-0.6b_vllm-latest.jsonl to results/stage34_ext_download/results/stage34
+  0%|          | 0.00/446 [00:00<?, ?B/s]100%|██████████| 446/446 [00:00<00:00, 1.30MB/s]
+
+Output file downloaded to results/stage34_ext_download/results/stage34/smoke_qwen3-0.6b_vllm-latest.jsonl
+Downloading smoke_qwen3-4b_vllm-latest.jsonl to results/stage34_ext_download/results/stage34
+  0%|          | 0.00/442 [00:00<?, ?B/s]100%|██████████| 442/442 [00:00<00:00, 717kB/s]
+
+Output file downloaded to results/stage34_ext_download/results/stage34/smoke_qwen3-4b_vllm-latest.jsonl
+Downloading smokeout_qwen3-0.6b_vllm-latest.jsonl to results/stage34_ext_download/results/stage34
+  0%|          | 0.00/752 [00:00<?, ?B/s]100%|██████████| 752/752 [00:00<00:00, 1.08MB/s]
+
+Output file downloaded to results/stage34_ext_download/results/stage34/smokeout_qwen3-0.6b_vllm-latest.jsonl
+Downloading smokeout_qwen3-4b_vllm-latest.jsonl to results/stage34_ext_download/results/stage34
+  0%|          | 0.00/676 [00:00<?, ?B/s]100%|██████████| 676/676 [00:00<00:00, 872kB/s]
+
+Output file downloaded to results/stage34_ext_download/results/stage34/smokeout_qwen3-4b_vllm-latest.jsonl
+Downloading texts.jsonl to results/stage34_ext_download/results/stage34
+  0%|          | 0.00/9.93M [00:00<?, ?B/s] 10%|█         | 1.00M/9.93M [00:00<00:04, 2.17MB/s] 20%|██        | 2.00M/9.93M [00:00<00:02, 3.59MB/s] 30%|███       | 3.00M/9.93M [00:00<00:01, 5.08MB/s] 50%|█████     | 5.00M/9.93M [00:00<00:00, 7.81MB/s] 71%|███████   | 7.00M/9.93M [00:01<00:00, 9.60MB/s] 91%|█████████ | 9.00M/9.93M [00:01<00:00, 10.7MB/s]100%|██████████| 9.93M/9.93M [00:01<00:00, 8.29MB/s]
+
+Output file downloaded to results/stage34_ext_download/results/stage34/texts.jsonl
+Kernel log downloaded to results/stage34_ext_download/judge-robustness-attack-ext.log 

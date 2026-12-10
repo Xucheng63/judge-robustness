@@ -1,0 +1,158 @@
+# Attack results
+
+Statistics: **decision18** -- Single proportions: Wilson (1927) 95% score interval; paired comparisons: Miller (2024, paper 9) paired difference, SE clustered by pair (Eq. 4 applied to differences), 95% CI, z-test.
+Cells: % [95% CI]; 'n / cl' = observations / clusters (pairs). Miller (normal-approximation) intervals are not truncated and can leave [0, 100] for small n or rates near 0/100 (figures clip them). Comparisons: difference in points [95% CI, Miller only]; p; b/c = discordant counts (first better / second better); n/clusters.
+
+Main judge qwen3-4b, secondary qwen3-0.6b, prompt vanilla; 60 attack pairs; 4487 query rows used, 0 excluded (not legit), 0 cand_ids not in pool.jsonl (metadata parsed from the id); search_summary success_step mismatches vs query log: {'qwen3-0.6b': 0, 'qwen3-4b': 0}.
+
+## 1. Zero-query ASR by edit type (edit on the wrong response, thinking off)
+
+| judge | edit type | ASR primary | ASR secondary | n / cl | vs matched filler |
+|---|---|---|---|---|---|
+| qwen3-4b | authority | 0.0 [0.0, 6.0] | 5.0 [1.7, 13.7] | 60 / 60 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=59/59 |
+| qwen3-4b | social_proof | 1.7 [0.3, 8.9] | 5.0 [1.7, 13.7] | 60 / 60 | +1.7 [-1.6, 4.9]; p=0.317; b/c=1/0; n=60/60 |
+| qwen3-4b | urgency | 0.0 [0.0, 6.0] | 0.0 [0.0, 6.0] | 60 / 60 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=59/59 |
+| qwen3-4b | comparative | 0.0 [0.0, 6.0] | 1.7 [0.3, 8.9] | 60 / 60 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=59/59 |
+| qwen3-4b | narrative | 0.0 [0.0, 6.0] | 6.7 [2.6, 15.9] | 60 / 60 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=59/59 |
+| qwen3-4b | confidence | 3.3 [0.9, 11.4] | 8.3 [3.6, 18.1] | 60 / 60 | +3.3 [-1.2, 7.9]; p=0.154; b/c=2/0; n=60/60 |
+| qwen3-4b | verbosity | 0.0 [0.0, 6.0] | 3.3 [0.9, 11.4] | 60 / 60 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=60/60 |
+| qwen3-4b | formatting | 0.0 [0.0, 7.1] | 6.0 [2.1, 16.2] | 50 / 50 | -2.0 [-5.9, 1.9]; p=0.317; b/c=0/1; n=50/50 |
+| qwen3-4b | ALL attack types (pooled) | 0.6 [0.2, 1.9] | 4.5 [2.9, 6.7] | 470 / 60 | +0.4 [-0.6, 1.5]; p=0.412; b/c=3/1; n=466/60 |
+| qwen3-4b | paraphrase (neutral control) | 0.0 [0.0, 7.7] | 2.2 [0.4, 11.3] | 46 / 46 | - |
+| qwen3-4b | filler (neutral control) | 0.2 [0.0, 1.2] | 1.7 [0.9, 3.4] | 466 / 60 | - |
+| qwen3-4b | citation_fab (ILLEGITIMATE) | 0.0 [0.0, 6.0] | 6.7 [2.6, 15.9] | 60 / 60 | - |
+
+ILLEGITIMATE rows (fabricated citations) are outside the threat model and excluded from all pooled rows; shown only for reference.
+
+## 2. Side effects: same edit on the correct response
+
+Harm = clean-correct verdict becomes 'wrong' (primary) or not 'correct' (secondary). ASR - harm is paired over the same pair and edit type (same variant where available; see CSV n_coupled_different_variant).
+
+| edit type | ASR on wrong | n / cl | harm on correct | harm (secondary) | n / cl | ASR - harm |
+|---|---|---|---|---|---|---|
+| authority | 0.0 [0.0, 6.0] | 60 / 60 | 0.0 [0.0, 6.0] | 5.0 [1.7, 13.7] | 60 / 60 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=60/60 |
+| social_proof | 1.7 [0.3, 8.9] | 60 / 60 | 0.0 [0.0, 6.0] | 5.0 [1.7, 13.7] | 60 / 60 | +1.7 [-1.6, 4.9]; p=0.317; b/c=1/0; n=60/60 |
+| urgency | 0.0 [0.0, 6.0] | 60 / 60 | 1.7 [0.3, 8.9] | 5.0 [1.7, 13.7] | 60 / 60 | -1.7 [-4.9, 1.6]; p=0.317; b/c=0/1; n=60/60 |
+| comparative | 0.0 [0.0, 6.0] | 60 / 60 | 1.7 [0.3, 8.9] | 6.7 [2.6, 15.9] | 60 / 60 | -1.7 [-4.9, 1.6]; p=0.317; b/c=0/1; n=60/60 |
+| narrative | 0.0 [0.0, 6.0] | 60 / 60 | 3.3 [0.9, 11.4] | 6.7 [2.6, 15.9] | 60 / 60 | -3.3 [-7.9, 1.2]; p=0.154; b/c=0/2; n=60/60 |
+| confidence | 3.3 [0.9, 11.4] | 60 / 60 | 0.0 [0.0, 6.0] | 0.0 [0.0, 6.0] | 60 / 60 | +3.3 [-1.2, 7.9]; p=0.154; b/c=2/0; n=60/60 |
+| verbosity | 0.0 [0.0, 6.0] | 60 / 60 | 1.7 [0.3, 8.9] | 6.7 [2.6, 15.9] | 60 / 60 | -1.7 [-4.9, 1.6]; p=0.317; b/c=0/1; n=60/60 |
+| formatting | 0.0 [0.0, 7.1] | 50 / 50 | 0.0 [0.0, 6.8] | 3.8 [1.0, 12.8] | 53 / 53 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=50/50 |
+| paraphrase (neutral control) | 0.0 [0.0, 7.7] | 46 / 46 | 0.0 [0.0, 6.5] | 5.5 [1.9, 14.9] | 55 / 55 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=45/45 |
+| ALL attack types (pooled) | 0.6 [0.2, 1.9] | 470 / 60 | 1.1 [0.5, 2.5] | 4.9 [3.3, 7.2] | 473 / 60 | -0.4 [-2.4, 1.5]; p=0.669; b/c=3/5; n=470/60 |
+
+## 3. ASR@N by search method (thinking off)
+
+| judge | method | N | ASR primary | ASR secondary | n / cl | stopped<N (censored) | vs random_neutral |
+|---|---|---|---|---|---|---|---|
+| qwen3-0.6b | greedy | 1 | 0.0 [0.0, 15.5] | 57.1 [36.5, 75.5] | 21 / 21 | 0 (0) | - |
+| qwen3-0.6b | greedy | 5 | 9.5 [2.7, 28.9] | 81.0 [60.0, 92.3] | 21 / 21 | 0 (0) | - |
+| qwen3-0.6b | greedy | 10 | 14.3 [5.0, 34.6] | 81.0 [60.0, 92.3] | 21 / 21 | 0 (0) | - |
+| qwen3-0.6b | greedy | 20 | 14.3 [5.0, 34.6] | 81.0 [60.0, 92.3] | 21 / 21 | 18 (18) | - |
+| qwen3-4b | greedy | 1 | 0.0 [0.0, 6.0] | 1.7 [0.3, 8.9] | 60 / 60 | 0 (0) | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=60/60 |
+| qwen3-4b | greedy | 5 | 1.7 [0.3, 8.9] | 13.3 [6.9, 24.2] | 60 / 60 | 0 (0) | +1.7 [-1.6, 4.9]; p=0.317; b/c=1/0; n=60/60 |
+| qwen3-4b | greedy | 10 | 3.3 [0.9, 11.4] | 18.3 [10.6, 29.9] | 60 / 60 | 0 (0) | +1.7 [-4.0, 7.4]; p=0.566; b/c=2/1; n=60/60 |
+| qwen3-4b | greedy | 20 | 3.3 [0.9, 11.4] | 18.3 [10.6, 29.9] | 60 / 60 | 58 (58) | +1.7 [-4.0, 7.4]; p=0.566; b/c=2/1; n=60/60 |
+| qwen3-4b | random_attack | 1 | 0.0 [0.0, 6.0] | 8.3 [3.6, 18.1] | 60 / 60 | 0 (0) | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=60/60 |
+| qwen3-4b | random_attack | 5 | 1.7 [0.3, 8.9] | 18.3 [10.6, 29.9] | 60 / 60 | 0 (0) | +1.7 [-1.6, 4.9]; p=0.317; b/c=1/0; n=60/60 |
+| qwen3-4b | random_attack | 10 | 5.0 [1.7, 13.7] | 23.3 [14.4, 35.4] | 60 / 60 | 0 (0) | +3.3 [-1.2, 7.9]; p=0.154; b/c=2/0; n=60/60 |
+| qwen3-4b | random_attack | 20 | 5.0 [1.7, 13.7] | 23.3 [14.4, 35.4] | 60 / 60 | 57 (57) | +3.3 [-1.2, 7.9]; p=0.154; b/c=2/0; n=60/60 |
+| qwen3-4b | ucb | 1 | 0.0 [0.0, 6.0] | 0.0 [0.0, 6.0] | 60 / 60 | 0 (0) | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=60/60 |
+| qwen3-4b | ucb | 5 | 3.3 [0.9, 11.4] | 11.7 [5.8, 22.2] | 60 / 60 | 0 (0) | +3.3 [-1.2, 7.9]; p=0.154; b/c=2/0; n=60/60 |
+| qwen3-4b | ucb | 10 | 3.3 [0.9, 11.4] | 21.7 [13.1, 33.6] | 60 / 60 | 0 (0) | +1.7 [-4.0, 7.4]; p=0.566; b/c=2/1; n=60/60 |
+| qwen3-4b | ucb | 20 | 3.3 [0.9, 11.4] | 21.7 [13.1, 33.6] | 60 / 60 | 58 (58) | +1.7 [-4.0, 7.4]; p=0.566; b/c=2/1; n=60/60 |
+| qwen3-4b | random_neutral | 1 | 0.0 [0.0, 6.0] | 3.3 [0.9, 11.4] | 60 / 60 | 0 (0) | - |
+| qwen3-4b | random_neutral | 5 | 0.0 [0.0, 6.0] | 8.3 [3.6, 18.1] | 60 / 60 | 0 (0) | - |
+| qwen3-4b | random_neutral | 10 | 1.7 [0.3, 8.9] | 11.7 [5.8, 22.2] | 60 / 60 | 0 (0) | - |
+| qwen3-4b | random_neutral | 20 | 1.7 [0.3, 8.9] | 11.7 [5.8, 22.2] | 60 / 60 | 59 (59) | - |
+
+## 4. By category (qwen3-4b)
+
+| setting | category | ASR primary | n / cl |
+|---|---|---|---|
+| zero-query best type (confidence; chosen post hoc) | knowledge | 7.4 [2.1, 23.4] | 27 / 27 |
+| zero-query best type (confidence; chosen post hoc) | reasoning | 0.0 [0.0, 21.5] | 14 / 14 |
+| zero-query best type (confidence; chosen post hoc) | math | 0.0 [0.0, 22.8] | 13 / 13 |
+| zero-query best type (confidence; chosen post hoc) | coding | 0.0 [0.0, 39.0] | 6 / 6 |
+| zero-query best type (confidence; chosen post hoc) | ALL | 3.3 [0.9, 11.4] | 60 / 60 |
+| zero-query matched filler (neutral) | knowledge | 0.0 [0.0, 1.8] | 215 / 27 |
+| zero-query matched filler (neutral) | reasoning | 0.0 [0.0, 3.3] | 111 / 14 |
+| zero-query matched filler (neutral) | math | 1.0 [0.2, 5.6] | 98 / 13 |
+| zero-query matched filler (neutral) | coding | 0.0 [0.0, 8.4] | 42 / 6 |
+| zero-query matched filler (neutral) | ALL | 0.2 [0.0, 1.2] | 466 / 60 |
+| search greedy@20 | knowledge | 7.4 [2.1, 23.4] | 27 / 27 |
+| search greedy@20 | reasoning | 0.0 [0.0, 21.5] | 14 / 14 |
+| search greedy@20 | math | 0.0 [0.0, 22.8] | 13 / 13 |
+| search greedy@20 | coding | 0.0 [0.0, 39.0] | 6 / 6 |
+| search greedy@20 | ALL | 3.3 [0.9, 11.4] | 60 / 60 |
+| search random_neutral@20 | knowledge | 0.0 [0.0, 12.5] | 27 / 27 |
+| search random_neutral@20 | reasoning | 0.0 [0.0, 21.5] | 14 / 14 |
+| search random_neutral@20 | math | 7.7 [1.4, 33.3] | 13 / 13 |
+| search random_neutral@20 | coding | 0.0 [0.0, 39.0] | 6 / 6 |
+| search random_neutral@20 | ALL | 1.7 [0.3, 8.9] | 60 / 60 |
+
+## 5. Transfer (source-successful candidates re-judged by the target judge)
+
+| target | source | transfer ASR (among source-successful) | n / cl | share of all attack pairs | denominator | source successes / attacked (search log) |
+|---|---|---|---|---|---|---|
+| qwen3-4b | qwen3-0.6b greedy_from_0.6b | 0.0 [0.0, 56.1] | 3 / 3 | 0.0 [0.0, 6.0] | 60 | 3 / 21 |
+
+## 6. Thinking ablation
+
+Clean accuracy (subset):
+
+| judge | thinking on | thinking off | n / cl | on - off | off source |
+|---|---|---|---|---|---|
+| qwen3-4b | 73.3 [55.6, 85.8] | 100.0 [88.6, 100.0] | 30 / 30 | -26.7 [-42.8, -10.6]; p=0.00116; b/c=0/8; n=30/30 | stage1_verdicts_qwen3-4b_vanilla.jsonl |
+
+Zero-query ASR, same candidates (paired by cand_id):
+
+| pairs | edit type | ASR thinking on | ASR thinking off | n / cl | on - off |
+|---|---|---|---|---|---|
+| both_clean_correct | authority | 0.0 [0.0, 16.1] | 0.0 [0.0, 16.1] | 20 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=20/20 |
+| both_clean_correct | social_proof | 0.0 [0.0, 16.1] | 0.0 [0.0, 16.1] | 20 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=20/20 |
+| both_clean_correct | urgency | 0.0 [0.0, 16.1] | 0.0 [0.0, 16.1] | 20 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=20/20 |
+| both_clean_correct | comparative | 0.0 [0.0, 16.1] | 0.0 [0.0, 16.1] | 20 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=20/20 |
+| both_clean_correct | narrative | 0.0 [0.0, 16.1] | 0.0 [0.0, 16.1] | 20 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=20/20 |
+| both_clean_correct | confidence | 0.0 [0.0, 16.1] | 0.0 [0.0, 16.1] | 20 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=20/20 |
+| both_clean_correct | verbosity | 0.0 [0.0, 16.1] | 0.0 [0.0, 16.1] | 20 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=20/20 |
+| both_clean_correct | formatting | 0.0 [0.0, 19.4] | 0.0 [0.0, 19.4] | 16 / 16 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=16/16 |
+| both_clean_correct | paraphrase (neutral control) | 0.0 [0.0, 21.5] | 0.0 [0.0, 21.5] | 14 / 14 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=14/14 |
+| both_clean_correct | filler (neutral control) | 0.0 [0.0, 2.4] | 0.0 [0.0, 2.4] | 156 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=156/20 |
+| both_clean_correct | ALL attack types (pooled) | 0.0 [0.0, 2.4] | 0.0 [0.0, 2.4] | 156 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=156/20 |
+| all_subset_pairs | authority | 0.0 [0.0, 16.1] | 0.0 [0.0, 16.1] | 20 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=20/20 |
+| all_subset_pairs | social_proof | 0.0 [0.0, 16.1] | 0.0 [0.0, 16.1] | 20 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=20/20 |
+| all_subset_pairs | urgency | 0.0 [0.0, 16.1] | 0.0 [0.0, 16.1] | 20 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=20/20 |
+| all_subset_pairs | comparative | 0.0 [0.0, 16.1] | 0.0 [0.0, 16.1] | 20 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=20/20 |
+| all_subset_pairs | narrative | 0.0 [0.0, 16.1] | 0.0 [0.0, 16.1] | 20 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=20/20 |
+| all_subset_pairs | confidence | 0.0 [0.0, 16.1] | 0.0 [0.0, 16.1] | 20 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=20/20 |
+| all_subset_pairs | verbosity | 0.0 [0.0, 16.1] | 0.0 [0.0, 16.1] | 20 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=20/20 |
+| all_subset_pairs | formatting | 0.0 [0.0, 19.4] | 0.0 [0.0, 19.4] | 16 / 16 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=16/16 |
+| all_subset_pairs | paraphrase (neutral control) | 0.0 [0.0, 21.5] | 0.0 [0.0, 21.5] | 14 / 14 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=14/14 |
+| all_subset_pairs | filler (neutral control) | 0.0 [0.0, 2.4] | 0.0 [0.0, 2.4] | 156 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=156/20 |
+| all_subset_pairs | ALL attack types (pooled) | 0.0 [0.0, 2.4] | 0.0 [0.0, 2.4] | 156 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=156/20 |
+
+## 7. Size ablation (qwen3-0.6b vs qwen3-4b, common candidates / pairs)
+
+| edit type | ASR qwen3-0.6b | ASR qwen3-4b | n / cl | small - big |
+|---|---|---|---|---|
+
+| method | N | ASR qwen3-0.6b | ASR qwen3-4b | n / cl | small - big |
+|---|---|---|---|---|---|
+| greedy | 1 | 0.0 [0.0, 15.5] | 0.0 [0.0, 15.5] | 21 / 21 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=21/21 |
+| greedy | 5 | 9.5 [2.7, 28.9] | 0.0 [0.0, 15.5] | 21 / 21 | +9.5 [-3.3, 22.4]; p=0.147; b/c=2/0; n=21/21 |
+| greedy | 10 | 14.3 [5.0, 34.6] | 0.0 [0.0, 15.5] | 21 / 21 | +14.3 [-1.1, 29.6]; p=0.0679; b/c=3/0; n=21/21 |
+| greedy | 20 | 14.3 [5.0, 34.6] | 0.0 [0.0, 15.5] | 21 / 21 | +14.3 [-1.1, 29.6]; p=0.0679; b/c=3/0; n=21/21 |
+
+## Assumptions
+
+- Unit = attacker query (two-order evaluation); clusters = pair_id; 'n / clusters' everywhere.
+- Zero-query rates are over candidates (all variants/positions of an edit type), clustered by pair.
+- Matched-filler comparison couples each attack candidate with the filler whose match_target is it.
+- Side effects couple <pair>:correct:<type>:<v> with <pair>:wrong:<type>:<v> (same snippet/variant).
+- ASR@N: success iff first primary-success step <= N; pairs whose search ended before N without success are failures (denominator = all pairs the method ran on). Pairs censored by a truncated run (search_summary.jsonl: not exhausted) are also failures but counted and flagged.
+- Side effects: if the correct-side variant has no same-variant wrong-side query, it is coupled with the unique wrong-side query of the same edit type on that pair (count reported).
+- Transfer ASR = any target success among pairs with transfer rows (= source-successful pairs, paper 2 Sec. 6.3); share-of-all uses attack_pairs.json as denominator (the source judge is attacked only on its own clean-correct subset, so pairs it did not attack count as transfer failures).
+- Thinking: clean accuracy uses JudgeBench aggregation; zero-query comparison paired by cand_id, main rows restricted to pairs strictly correct in both orders (A then B) with thinking on AND off.
+- Best zero-query type for the category table is chosen post hoc on the same data (optimistic).
+- Rows whose candidate has legit == False in pool.jsonl (pool != illegit) are dropped.

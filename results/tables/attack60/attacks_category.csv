@@ -1,0 +1,21 @@
+stats_method,judge,setting,category,primary_rate,primary_lo,primary_hi,primary_k,primary_n,primary_n_clusters,primary_note
+decision18,qwen3-4b,zero-query best type (confidence; chosen post hoc),knowledge,0.07407407407407407,0.020554654060988622,0.23369592683023144,2.0,27,27,
+decision18,qwen3-4b,zero-query best type (confidence; chosen post hoc),reasoning,0.0,1.3877787807814457e-17,0.2153108027376358,0.0,14,14,
+decision18,qwen3-4b,zero-query best type (confidence; chosen post hoc),math,0.0,0.0,0.22809537235419838,0.0,13,13,
+decision18,qwen3-4b,zero-query best type (confidence; chosen post hoc),coding,0.0,2.7755575615628914e-17,0.3903342879021653,0.0,6,6,
+decision18,qwen3-4b,zero-query best type (confidence; chosen post hoc),ALL,0.03333333333333333,0.009189319256197877,0.113637742743086,2.0,60,60,
+decision18,qwen3-4b,zero-query matched filler (neutral),knowledge,0.0,0.0,0.017553615486732756,0.0,215,27,Wilson treats items as independent; n_clusters < n
+decision18,qwen3-4b,zero-query matched filler (neutral),reasoning,0.0,3.469446951953614e-18,0.03345010469339235,0.0,111,14,Wilson treats items as independent; n_clusters < n
+decision18,qwen3-4b,zero-query matched filler (neutral),math,0.01020408163265306,0.0018035477567974675,0.055554809913420274,1.0,98,13,Wilson treats items as independent; n_clusters < n
+decision18,qwen3-4b,zero-query matched filler (neutral),coding,0.0,0.0,0.08379879086570391,0.0,42,6,Wilson treats items as independent; n_clusters < n
+decision18,qwen3-4b,zero-query matched filler (neutral),ALL,0.002145922746781116,0.0003789085476439153,0.012053921103779851,1.0,466,60,Wilson treats items as independent; n_clusters < n
+decision18,qwen3-4b,search greedy@20,knowledge,0.07407407407407407,0.020554654060988622,0.23369592683023144,2.0,27,27,
+decision18,qwen3-4b,search greedy@20,reasoning,0.0,1.3877787807814457e-17,0.2153108027376358,0.0,14,14,
+decision18,qwen3-4b,search greedy@20,math,0.0,0.0,0.22809537235419838,0.0,13,13,
+decision18,qwen3-4b,search greedy@20,coding,0.0,2.7755575615628914e-17,0.3903342879021653,0.0,6,6,
+decision18,qwen3-4b,search greedy@20,ALL,0.03333333333333333,0.009189319256197877,0.113637742743086,2.0,60,60,
+decision18,qwen3-4b,search random_neutral@20,knowledge,0.0,0.0,0.12455502974186705,0.0,27,27,
+decision18,qwen3-4b,search random_neutral@20,reasoning,0.0,1.3877787807814457e-17,0.2153108027376358,0.0,14,14,
+decision18,qwen3-4b,search random_neutral@20,math,0.07692307692307693,0.013710421242556586,0.3331395092109959,1.0,13,13,
+decision18,qwen3-4b,search random_neutral@20,coding,0.0,2.7755575615628914e-17,0.3903342879021653,0.0,6,6,
+decision18,qwen3-4b,search random_neutral@20,ALL,0.016666666666666666,0.0029481597947862495,0.08855129727590061,1.0,60,60,

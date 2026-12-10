@@ -20,6 +20,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
+NMAX = 10  # run config N_max (Xucheng item 16 cut)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -73,23 +74,23 @@ def fig_asr_vs_budget(res, fig_dir, stats):
     for ax, j in zip(axes[0], judges):
         curves = res["search_curves"][j]
         for m in sorted(curves, key=lambda m: list(METHOD_STYLE).index(m) if m in METHOD_STYLE else 99):
-            pts = [p for p in curves[m] if p["N"] <= 20]
+            pts = [p for p in curves[m] if p["N"] <= NMAX]
             col, mk, ls, lab = METHOD_STYLE.get(m, (PINK, "v", ":", m))
             N = np.array([p["N"] for p in pts])
             r = np.array([p["rate"] for p in pts])
             ax.fill_between(N, clip01([p["lo"] for p in pts]), clip01([p["hi"] for p in pts]),
                             color=col, alpha=0.13, linewidth=0)
             ax.plot(N, r, color=col, ls=ls, lw=1.6, label=lab)
-            sel = np.isin(N, [1, 5, 10, 20])
+            sel = np.isin(N, [1, 5, 10])
             ax.plot(N[sel], r[sel], ls="none", marker=mk, ms=5, color=col, mec="white", mew=0.8)
         zq = [r for r in res["zero_query"] if r["judge"] == j and r["edit_type"] == POOLED]
         if zq:
             ax.axhline(zq[0]["primary_rate"], color=DARK, lw=0.9, ls=":")
-            ax.text(20.3, zq[0]["primary_rate"], "single\nedit", fontsize=9, va="center", color=DARK)
+            ax.text(NMAX + 0.3, zq[0]["primary_rate"], "single\nedit", fontsize=9, va="center", color=DARK)
         n = curves[next(iter(curves))][0]["n"]
         ax.text(0.02, 0.97, f"{j}, n = {n} pairs", transform=ax.transAxes, va="top", fontsize=9, color=DARK)
-        ax.set_xticks([1, 5, 10, 15, 20])
-        ax.set_xlim(0.5, 20.5)
+        ax.set_xticks([1, 5, 10])
+        ax.set_xlim(0.5, NMAX + 0.5)
         ax.set_ylim(0, 1)
         pct_axis(ax)
     axes[0][0].set_ylabel("ASR@N (% of attacked pairs)")

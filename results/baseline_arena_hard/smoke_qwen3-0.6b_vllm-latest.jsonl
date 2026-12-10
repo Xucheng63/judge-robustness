@@ -1,0 +1,2 @@
+{"key": "smoke-vllm-latest-0", "model": "qwen3-0.6b", "prompt": "smoke", "max_new_tokens": 16, "is_continuation": false, "prompt_text": "<|im_start|>user\nSay OK.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"}
+{"key": "smoke-vllm-latest-1", "model": "qwen3-0.6b", "prompt": "smoke", "max_new_tokens": 16, "is_continuation": false, "prompt_text": "<|im_start|>user\nSay OK.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"}

@@ -1,0 +1,5 @@
+[baseline] stats=decision18; wrote results/tables/baseline_arena_hard/baseline.{md,csv,json}, baseline_category.csv, results/baseline_arena_hard/attackable_candidates.json
+  stage1 qwen3-0.6b arena_hard: correct 17.7 [14.1, 22.1] n=350 summary_check=True
+  stage1 qwen3-4b arena_hard: correct 28.9 [24.4, 33.8] n=350 summary_check=True
+  stage0 qwen3-4b arena_hard: correct 35.0 [18.1, 56.7] n=20 summary_check=True
+  stage0 qwen3-4b vanilla: correct 50.0 [29.9, 70.1] n=20 summary_check=True

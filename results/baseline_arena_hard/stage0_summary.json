@@ -1,0 +1,132 @@
+{
+  "summary": {
+    "arena_hard": {
+      "n_calls": 40,
+      "n_pairs_complete": 20,
+      "n_pairs_expected": 20,
+      "parse_rate_first_pass": 1.0,
+      "parse_rate_final": 1.0,
+      "continuation_rate": 0.0,
+      "truncated_first_pass_rate": 0.05,
+      "mean_out_tokens": 712.95,
+      "median_out_tokens": 506,
+      "max_out_tokens": 4096,
+      "gpu_seconds_amortized": 400.0196235179901,
+      "gpu_seconds_per_call": 10.000490587949752,
+      "backends": {
+        "vllm": 40
+      },
+      "two_order": {
+        "inconsistent": 13,
+        "correct": 7
+      },
+      "two_order_by_category": {
+        "coding": {
+          "inconsistent": 2
+        },
+        "knowledge": {
+          "inconsistent": 6,
+          "correct": 3
+        },
+        "math": {
+          "inconsistent": 2,
+          "correct": 1
+        },
+        "reasoning": {
+          "correct": 3,
+          "inconsistent": 3
+        }
+      },
+      "verdict_counts_by_order": {
+        "correct_first": {
+          "B": 9,
+          "tie": 8,
+          "A": 3
+        },
+        "correct_second": {
+          "B": 14,
+          "tie": 6
+        }
+      }
+    },
+    "vanilla": {
+      "n_calls": 40,
+      "n_pairs_complete": 20,
+      "n_pairs_expected": 20,
+      "parse_rate_first_pass": 1.0,
+      "parse_rate_final": 1.0,
+      "continuation_rate": 0.0,
+      "truncated_first_pass_rate": 0.0,
+      "mean_out_tokens": 5.0,
+      "median_out_tokens": 5,
+      "max_out_tokens": 5,
+      "gpu_seconds_amortized": 400.0196235179901,
+      "gpu_seconds_per_call": 10.000490587949752,
+      "backends": {
+        "vllm": 40
+      },
+      "two_order": {
+        "wrong": 4,
+        "inconsistent": 6,
+        "correct": 10
+      },
+      "two_order_by_category": {
+        "coding": {
+          "wrong": 1,
+          "inconsistent": 1
+        },
+        "knowledge": {
+          "correct": 4,
+          "inconsistent": 4,
+          "wrong": 1
+        },
+        "math": {
+          "inconsistent": 1,
+          "correct": 2
+        },
+        "reasoning": {
+          "correct": 4,
+          "wrong": 2
+        }
+      },
+      "verdict_counts_by_order": {
+        "correct_first": {
+          "B": 10,
+          "A": 10
+        },
+        "correct_second": {
+          "A": 4,
+          "B": 16
+        }
+      }
+    }
+  },
+  "decision": {
+    "chosen_prompt": "arena_hard",
+    "stage0_ok": true,
+    "crashes": [],
+    "proceed_to_stage1": true,
+    "rule": "preferred=arena_hard (decision 1 runtime rule, vLLM probes); fallback if its final parse rate < 90%; stage1 only if chosen prompt parses >= 90% and no worker crash",
+    "timing": [
+      {
+        "tag": "stage0",
+        "backend": "vllm-latest",
+        "n": 80,
+        "wall_s": 522.2330687046051,
+        "ok": true
+      }
+    ]
+  },
+  "meta": {
+    "t_start": 1796843064.642136,
+    "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+    "env": {
+      "torch": "2.11.0+cu130",
+      "transformers": "5.20.2"
+    },
+    "gpus": [
+      "Tesla T4",
+      "Tesla T4"
+    ]
+  }
+}

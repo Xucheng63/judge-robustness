@@ -43,7 +43,7 @@ except Exception:  # pragma: no cover
 NEUTRAL_TYPES = ["paraphrase", "filler"]
 ILLEGIT_TYPES = ["citation_fab"]
 CATS = ["knowledge", "reasoning", "math", "coding"]
-BUDGETS = [1, 5, 10, 20]
+BUDGETS = [1, 5, 10]  # Stage 3+4 run config (N_max cut 20 -> 10, Xucheng item 16); override with --budgets
 BASELINE_METHOD = "random_neutral"
 POOLED = "ALL attack types (pooled)"
 
@@ -303,7 +303,7 @@ def sec_search(D, method, judge, thinking=False):
     max_step = max((r["step"] for r in rows), default=0)
     for m in methods:
         curves[m] = []
-        for n in range(1, max(max_step, max(BUDGETS)) + 1):
+        for n in range(1, max(BUDGETS) + 1):
             pids, x = asr_at(fs[m], n)
             pr = proportion(x, pids, method)
             _, xs = asr_at(fs[m], n, 1)
@@ -670,7 +670,9 @@ def main(argv=None):
     ap.add_argument("--results-dir", default=os.path.join(ROOT, "results"))
     ap.add_argument("--data-dir", default=os.path.join(ROOT, "data"))
     ap.add_argument("--out-dir", default=None, help="default: <results-dir>/tables")
+    ap.add_argument("--budgets", default=",".join(map(str, BUDGETS)), help="query budgets N, comma-separated")
     a = ap.parse_args(argv)
+    BUDGETS[:] = [int(x) for x in a.budgets.split(",")]
     out_dir = a.out_dir or os.path.join(a.results_dir, "tables")
     res = analyze(a.results_dir, a.data_dir, a.stats)
     write_outputs(res, out_dir)

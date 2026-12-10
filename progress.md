@@ -301,3 +301,36 @@ Edit taxonomy and per-type sources: `src/edits.py`. Pool generator: `scripts/mak
   results/tables/baseline_arena_hard, and logs the outcome here. Context for clean accuracy only; it cannot block the attack runs
   because it starts after them. Expected: push ≈ 09:20–09:35, finish ≈ 11:00 Beijing (≈ 1.5 quota hours). Quota now 4.18 h used;
   ≈ 13–14 h expected to remain after both attack runs.
+
+## Arena-Hard clean baseline re-push (2026-12-09 19:04:16 UTC)
+- Pushed xuchengyu/judge-robustness-baseline-ah (both attack kernels finished; quota before push: 22.53 h remaining). Order: Qwen3-4B, then Qwen3-0.6B; Arena-Hard prompt, vLLM, greedy. Context for clean accuracy only.
+
+## Auto-poller: xuchengyu/judge-robustness-attack finished (2026-12-09 19:07:23 UTC)
+- Final status: xuchengyu/judge-robustness-attack has status "KernelWorkerStatus.COMPLETE"
+- Outputs downloaded to results/stage34_download and copied into results/
+- Analysis script errors: none (logs in results/logs/)
+- Kaggle quota after run: GPU       7.52h  22.48h     30.00h  2026-12-12T00:00:00+00:00  
+
+## Auto-poller: xuchengyu/judge-robustness-attack-ext finished (2026-12-09 19:20:11 UTC)
+- Final status: xuchengyu/judge-robustness-attack-ext has status "KernelWorkerStatus.COMPLETE"; outputs in results/stage34_ext_download
+- finalize_analysis.sh: errors:none (60-only -> results/tables/attack60, figures/attack60; pooled 160 -> results/tables/pooled160, figures/pooled160; log results/logs/finalize_analysis.log)
+- Kaggle quota: GPU       7.73h  22.27h     30.00h  2026-12-12T00:00:00+00:00  
+
+## Arena-Hard clean baseline re-push (2026-12-09 21:05:19 UTC)
+- Finished: xuchengyu/judge-robustness-baseline-ah has status "KernelWorkerStatus.COMPLETE". Outputs in results/baseline_ah_download; analysis OK -> results/tables/baseline_arena_hard. Quota: GPU       9.11h  20.89h     30.00h  2026-12-12T00:00:00+00:00  
+
+## All Kaggle runs finished; final analysis (2026-12-10 10:20 Beijing)
+- Attack 60 (incl. thinking ablation): COMPLETE, 198.7 min. All experiments done (zero 20.6 min, search 4B 26.4, search 0.6B 4.0,
+  transfer 5.7, thinking 137.7). Estimate was 9.4 h. Thinking-on was the main overestimate (6.56 h estimated vs 2.3 h actual): the
+  47.7 GPU-s/call came from a 32-call probe, and larger batches were cheaper. Clean check matched Stage 1 on 60/60.
+- Extension 100: COMPLETE, 99.6 min; all experiments done; clean check 100/100.
+- Arena-Hard clean baseline (context only): COMPLETE, 98.1 min. 4B 28.9% [24.4, 33.8], 0.6B 17.7% [14.1, 22.1] correct in both orders
+  (Vanilla: 45.7 / 27.4). Arena-Hard 4B: ties 24.4% of calls; 11.79 GPU-s/call (matches the probe; it confirms the runtime reason for the switch).
+  The table label "arena_hard (chosen)" only reflects that kernel's own config; the main prompt of the study is Vanilla.
+- Quota: 9.11 h used / 20.89 h remaining.
+- **Analysis fix:** analyze_attacks.py and make_figures.py had BUDGETS [1,5,10,20] hard-coded. The run used N_max = 10 (item 16 cut), so
+  the N=20 rows only repeated N=10 (pairs counted as "censored"). Now [1,5,10] (--budgets flag), and finalize_analysis.sh was rerun: errors none.
+  Tables: results/tables/pooled160 (main), results/tables/attack60 (fallback), results/tables/baseline_arena_hard.
+- Caveat for the thinking ablation: thinking-off clean accuracy is 100% on the subset **by construction** (pairs were selected on
+  thinking-off Stage 1), so the clean on-vs-off gap (73.3 vs 100) includes selection on the thinking-off judge. The paired zero-query
+  comparison is restricted to the 20 pairs correct under both.

@@ -1,0 +1,1 @@
+[figures] stats=decision18 (Single proportions: Wilson (1927) 95% score interval; paired comparisons: Miller (2024, paper 9) paired difference, SE clustered by pair (Eq. 4 applied to differences), 95% CI, z-test); /Users/yuxucheng/Desktop/judge-robustness/figures: asr_vs_budget=ok, zero_query=ok, side_effects=ok, category=ok

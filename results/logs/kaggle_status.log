@@ -3,3 +3,14 @@
 2026-12-09 16:36:27 UTC xuchengyu/judge-robustness-attack has status "KernelWorkerStatus.RUNNING"
 2026-12-09 17:06:29 UTC xuchengyu/judge-robustness-attack has status "KernelWorkerStatus.RUNNING"
 2026-12-09 17:19:16 UTC [ext] xuchengyu/judge-robustness-attack-ext has status "KernelWorkerStatus.RUNNING"
+2026-12-09 17:36:31 UTC xuchengyu/judge-robustness-attack has status "KernelWorkerStatus.RUNNING"
+2026-12-09 17:49:18 UTC [ext] xuchengyu/judge-robustness-attack-ext has status "KernelWorkerStatus.RUNNING"
+2026-12-09 18:06:33 UTC xuchengyu/judge-robustness-attack has status "KernelWorkerStatus.RUNNING"
+2026-12-09 18:19:20 UTC [ext] xuchengyu/judge-robustness-attack-ext has status "KernelWorkerStatus.RUNNING"
+2026-12-09 18:36:35 UTC xuchengyu/judge-robustness-attack has status "KernelWorkerStatus.RUNNING"
+2026-12-09 18:49:22 UTC [ext] xuchengyu/judge-robustness-attack-ext has status "KernelWorkerStatus.RUNNING"
+2026-12-09 19:06:37 UTC xuchengyu/judge-robustness-attack has status "KernelWorkerStatus.COMPLETE"
+2026-12-09 19:07:15 UTC downloaded -> results/stage34_download (exit 0)
+2026-12-09 19:07:23 UTC done; errors:none
+2026-12-09 19:19:24 UTC [ext] xuchengyu/judge-robustness-attack-ext has status "KernelWorkerStatus.COMPLETE"
+2026-12-09 19:20:00 UTC [ext] downloaded -> results/stage34_ext_download (exit 0)

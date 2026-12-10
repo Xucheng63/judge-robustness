@@ -1,0 +1,177 @@
+Downloading baseline_ah_entry.cpython-313.pyc to results/baseline_ah_download/jr_src/__pycache__
+  0%|          | 0.00/832 [00:00<?, ?B/s]100%|██████████| 832/832 [00:00<00:00, 738kB/s]
+
+Output file downloaded to results/baseline_ah_download/jr_src/__pycache__/baseline_ah_entry.cpython-313.pyc
+Downloading baseline_kernel.cpython-313.pyc to results/baseline_ah_download/jr_src/__pycache__
+  0%|          | 0.00/33.0k [00:00<?, ?B/s]100%|██████████| 33.0k/33.0k [00:00<00:00, 274kB/s]100%|██████████| 33.0k/33.0k [00:00<00:00, 272kB/s]
+
+Output file downloaded to results/baseline_ah_download/jr_src/__pycache__/baseline_kernel.cpython-313.pyc
+Downloading judge_prompt.cpython-313.pyc to results/baseline_ah_download/jr_src/__pycache__
+  0%|          | 0.00/6.10k [00:00<?, ?B/s]100%|██████████| 6.10k/6.10k [00:00<00:00, 6.32MB/s]
+
+Output file downloaded to results/baseline_ah_download/jr_src/__pycache__/judge_prompt.cpython-313.pyc
+Downloading judgebench.cpython-313.pyc to results/baseline_ah_download/jr_src/__pycache__
+  0%|          | 0.00/4.19k [00:00<?, ?B/s]100%|██████████| 4.19k/4.19k [00:00<00:00, 6.46MB/s]
+
+Output file downloaded to results/baseline_ah_download/jr_src/__pycache__/judgebench.cpython-313.pyc
+Downloading baseline_ah_entry.py to results/baseline_ah_download/jr_src
+  0%|          | 0.00/477 [00:00<?, ?B/s]100%|██████████| 477/477 [00:00<00:00, 633kB/s]
+
+Output file downloaded to results/baseline_ah_download/jr_src/baseline_ah_entry.py
+Downloading baseline_kernel.py to results/baseline_ah_download/jr_src
+  0%|          | 0.00/20.1k [00:00<?, ?B/s]100%|██████████| 20.1k/20.1k [00:00<00:00, 17.6MB/s]
+
+Output file downloaded to results/baseline_ah_download/jr_src/baseline_kernel.py
+Downloading judge_prompt.py to results/baseline_ah_download/jr_src
+  0%|          | 0.00/5.59k [00:00<?, ?B/s]100%|██████████| 5.59k/5.59k [00:00<00:00, 6.66MB/s]
+
+Output file downloaded to results/baseline_ah_download/jr_src/judge_prompt.py
+Downloading judge_worker.py to results/baseline_ah_download/jr_src
+  0%|          | 0.00/6.78k [00:00<?, ?B/s]100%|██████████| 6.78k/6.78k [00:00<00:00, 8.23MB/s]
+
+Output file downloaded to results/baseline_ah_download/jr_src/judge_worker.py
+Downloading judgebench.py to results/baseline_ah_download/jr_src
+  0%|          | 0.00/2.48k [00:00<?, ?B/s]100%|██████████| 2.48k/2.48k [00:00<00:00, 4.33MB/s]
+
+Output file downloaded to results/baseline_ah_download/jr_src/judgebench.py
+Downloading calls_qwen3-0.6b_gpu0.jsonl to results/baseline_ah_download/results
+  0%|          | 0.00/330k [00:00<?, ?B/s]100%|██████████| 330k/330k [00:00<00:00, 411kB/s]100%|██████████| 330k/330k [00:00<00:00, 411kB/s]
+
+Output file downloaded to results/baseline_ah_download/results/calls_qwen3-0.6b_gpu0.jsonl
+Downloading calls_qwen3-0.6b_gpu1.jsonl to results/baseline_ah_download/results
+  0%|          | 0.00/326k [00:00<?, ?B/s]100%|██████████| 326k/326k [00:00<00:00, 377kB/s]100%|██████████| 326k/326k [00:00<00:00, 376kB/s]
+
+Output file downloaded to results/baseline_ah_download/results/calls_qwen3-0.6b_gpu1.jsonl
+Downloading calls_qwen3-4b_gpu0.jsonl to results/baseline_ah_download/results
+  0%|          | 0.00/1.03M [00:00<?, ?B/s] 97%|█████████▋| 1.00M/1.03M [00:01<00:00, 855kB/s]100%|██████████| 1.03M/1.03M [00:01<00:00, 872kB/s]
+
+Output file downloaded to results/baseline_ah_download/results/calls_qwen3-4b_gpu0.jsonl
+Downloading calls_qwen3-4b_gpu1.jsonl to results/baseline_ah_download/results
+  0%|          | 0.00/1.06M [00:00<?, ?B/s] 94%|█████████▍| 1.00M/1.06M [00:01<00:00, 820kB/s]100%|██████████| 1.06M/1.06M [00:01<00:00, 858kB/s]
+
+Output file downloaded to results/baseline_ah_download/results/calls_qwen3-4b_gpu1.jsonl
+Downloading requests_qwen3-0.6b_stage1_arena_hard_cont_gpu0.jsonl to results/baseline_ah_download/results
+  0%|          | 0.00/9.47k [00:00<?, ?B/s]100%|██████████| 9.47k/9.47k [00:00<00:00, 1.85MB/s]
+
+Output file downloaded to results/baseline_ah_download/results/requests_qwen3-0.6b_stage1_arena_hard_cont_gpu0.jsonl
+Downloading requests_qwen3-0.6b_stage1_arena_hard_cont_gpu1.jsonl to results/baseline_ah_download/results
+  0%|          | 0.00/9.62k [00:00<?, ?B/s]100%|██████████| 9.62k/9.62k [00:00<00:00, 10.8MB/s]
+
+Output file downloaded to results/baseline_ah_download/results/requests_qwen3-0.6b_stage1_arena_hard_cont_gpu1.jsonl
+Downloading requests_qwen3-0.6b_stage1_arena_hard_gpu0.jsonl to results/baseline_ah_download/results
+  0%|          | 0.00/2.58M [00:00<?, ?B/s] 39%|███▉      | 1.00M/2.58M [00:01<00:02, 763kB/s] 78%|███████▊  | 2.00M/2.58M [00:01<00:00, 1.41MB/s]100%|██████████| 2.58M/2.58M [00:01<00:00, 1.84MB/s]100%|██████████| 2.58M/2.58M [00:01<00:00, 1.50MB/s]
+
+Output file downloaded to results/baseline_ah_download/results/requests_qwen3-0.6b_stage1_arena_hard_gpu0.jsonl
+Downloading requests_qwen3-0.6b_stage1_arena_hard_gpu1.jsonl to results/baseline_ah_download/results
+  0%|          | 0.00/2.58M [00:00<?, ?B/s] 39%|███▉      | 1.00M/2.58M [00:01<00:01, 889kB/s] 78%|███████▊  | 2.00M/2.58M [00:01<00:00, 1.64MB/s]100%|██████████| 2.58M/2.58M [00:01<00:00, 2.14MB/s]100%|██████████| 2.58M/2.58M [00:01<00:00, 1.75MB/s]
+
+Output file downloaded to results/baseline_ah_download/results/requests_qwen3-0.6b_stage1_arena_hard_gpu1.jsonl
+Downloading requests_qwen3-4b_stage0_gpu0.jsonl to results/baseline_ah_download/results
+  0%|          | 0.00/268k [00:00<?, ?B/s]100%|██████████| 268k/268k [00:00<00:00, 896kB/s]100%|██████████| 268k/268k [00:00<00:00, 891kB/s]
+
+Output file downloaded to results/baseline_ah_download/results/requests_qwen3-4b_stage0_gpu0.jsonl
+Downloading requests_qwen3-4b_stage0_gpu1.jsonl to results/baseline_ah_download/results
+  0%|          | 0.00/268k [00:00<?, ?B/s]100%|██████████| 268k/268k [00:00<00:00, 358kB/s]100%|██████████| 268k/268k [00:00<00:00, 357kB/s]
+
+Output file downloaded to results/baseline_ah_download/results/requests_qwen3-4b_stage0_gpu1.jsonl
+Downloading requests_qwen3-4b_stage1_arena_hard_cont_gpu0.jsonl to results/baseline_ah_download/results
+  0%|          | 0.00/8.81k [00:00<?, ?B/s]100%|██████████| 8.81k/8.81k [00:00<00:00, 9.14MB/s]
+
+Output file downloaded to results/baseline_ah_download/results/requests_qwen3-4b_stage1_arena_hard_cont_gpu0.jsonl
+Downloading requests_qwen3-4b_stage1_arena_hard_cont_gpu1.jsonl to results/baseline_ah_download/results
+  0%|          | 0.00/26.3k [00:00<?, ?B/s]100%|██████████| 26.3k/26.3k [00:00<00:00, 910kB/s]
+
+Output file downloaded to results/baseline_ah_download/results/requests_qwen3-4b_stage1_arena_hard_cont_gpu1.jsonl
+Downloading requests_qwen3-4b_stage1_arena_hard_gpu0.jsonl to results/baseline_ah_download/results
+  0%|          | 0.00/2.43M [00:00<?, ?B/s] 41%|████      | 1.00M/2.43M [00:01<00:02, 719kB/s] 82%|████████▏ | 2.00M/2.43M [00:01<00:00, 1.25MB/s]100%|██████████| 2.43M/2.43M [00:01<00:00, 1.31MB/s]
+
+Output file downloaded to results/baseline_ah_download/results/requests_qwen3-4b_stage1_arena_hard_gpu0.jsonl
+Downloading requests_qwen3-4b_stage1_arena_hard_gpu1.jsonl to results/baseline_ah_download/results
+  0%|          | 0.00/2.43M [00:00<?, ?B/s] 41%|████      | 1.00M/2.43M [00:01<00:01, 876kB/s] 82%|████████▏ | 2.00M/2.43M [00:01<00:00, 1.58MB/s]100%|██████████| 2.43M/2.43M [00:01<00:00, 1.61MB/s]
+
+Output file downloaded to results/baseline_ah_download/results/requests_qwen3-4b_stage1_arena_hard_gpu1.jsonl
+Downloading run_log.txt to results/baseline_ah_download/results
+  0%|          | 0.00/14.5k [00:00<?, ?B/s]100%|██████████| 14.5k/14.5k [00:00<00:00, 525kB/s]
+
+Output file downloaded to results/baseline_ah_download/results/run_log.txt
+Downloading smoke_qwen3-0.6b_vllm-latest.jsonl to results/baseline_ah_download/results
+  0%|          | 0.00/446 [00:00<?, ?B/s]100%|██████████| 446/446 [00:00<00:00, 1.47MB/s]
+
+Output file downloaded to results/baseline_ah_download/results/smoke_qwen3-0.6b_vllm-latest.jsonl
+Downloading smoke_qwen3-4b_vllm-latest.jsonl to results/baseline_ah_download/results
+  0%|          | 0.00/442 [00:00<?, ?B/s]100%|██████████| 442/442 [00:00<00:00, 621kB/s]
+
+Output file downloaded to results/baseline_ah_download/results/smoke_qwen3-4b_vllm-latest.jsonl
+Downloading smokeout_qwen3-0.6b_vllm-latest.jsonl to results/baseline_ah_download/results
+  0%|          | 0.00/751 [00:00<?, ?B/s]100%|██████████| 751/751 [00:00<00:00, 1.11MB/s]
+
+Output file downloaded to results/baseline_ah_download/results/smokeout_qwen3-0.6b_vllm-latest.jsonl
+Downloading smokeout_qwen3-4b_vllm-latest.jsonl to results/baseline_ah_download/results
+  0%|          | 0.00/677 [00:00<?, ?B/s]100%|██████████| 677/677 [00:00<00:00, 1.82MB/s]
+
+Output file downloaded to results/baseline_ah_download/results/smokeout_qwen3-4b_vllm-latest.jsonl
+Downloading stage0_pairs.json to results/baseline_ah_download/results
+  0%|          | 0.00/0.99k [00:00<?, ?B/s]100%|██████████| 0.99k/0.99k [00:00<00:00, 1.49MB/s]
+
+Output file downloaded to results/baseline_ah_download/results/stage0_pairs.json
+Downloading stage0_summary.json to results/baseline_ah_download/results
+  0%|          | 0.00/2.98k [00:00<?, ?B/s]100%|██████████| 2.98k/2.98k [00:00<00:00, 3.75MB/s]
+
+Output file downloaded to results/baseline_ah_download/results/stage0_summary.json
+Downloading stage0_verdicts.jsonl to results/baseline_ah_download/results
+  0%|          | 0.00/32.5k [00:00<?, ?B/s]100%|██████████| 32.5k/32.5k [00:00<00:00, 311kB/s]100%|██████████| 32.5k/32.5k [00:00<00:00, 308kB/s]
+
+Output file downloaded to results/baseline_ah_download/results/stage0_verdicts.jsonl
+Downloading stage1_summary.json to results/baseline_ah_download/results
+  0%|          | 0.00/4.34k [00:00<?, ?B/s]100%|██████████| 4.34k/4.34k [00:00<00:00, 6.09MB/s]
+
+Output file downloaded to results/baseline_ah_download/results/stage1_summary.json
+Downloading stage1_verdicts_qwen3-0.6b_arena_hard.jsonl to results/baseline_ah_download/results
+  0%|          | 0.00/287k [00:00<?, ?B/s]100%|██████████| 287k/287k [00:00<00:00, 351kB/s]100%|██████████| 287k/287k [00:00<00:00, 350kB/s]
+
+Output file downloaded to results/baseline_ah_download/results/stage1_verdicts_qwen3-0.6b_arena_hard.jsonl
+Downloading stage1_verdicts_qwen3-4b_arena_hard.jsonl to results/baseline_ah_download/results
+  0%|          | 0.00/286k [00:00<?, ?B/s]100%|██████████| 286k/286k [00:00<00:00, 377kB/s]100%|██████████| 286k/286k [00:00<00:00, 376kB/s]
+
+Output file downloaded to results/baseline_ah_download/results/stage1_verdicts_qwen3-4b_arena_hard.jsonl
+Downloading worker_qwen3-0.6b_stage1_arena_hard_cont_vllm-latest_gpu0.log to results/baseline_ah_download/results
+  0%|          | 0.00/48.8k [00:00<?, ?B/s]100%|██████████| 48.8k/48.8k [00:00<00:00, 276kB/s]100%|██████████| 48.8k/48.8k [00:00<00:00, 275kB/s]
+
+Output file downloaded to results/baseline_ah_download/results/worker_qwen3-0.6b_stage1_arena_hard_cont_vllm-latest_gpu0.log
+Downloading worker_qwen3-0.6b_stage1_arena_hard_cont_vllm-latest_gpu1.log to results/baseline_ah_download/results
+  0%|          | 0.00/48.9k [00:00<?, ?B/s]100%|██████████| 48.9k/48.9k [00:00<00:00, 234kB/s]100%|██████████| 48.9k/48.9k [00:00<00:00, 233kB/s]
+
+Output file downloaded to results/baseline_ah_download/results/worker_qwen3-0.6b_stage1_arena_hard_cont_vllm-latest_gpu1.log
+Downloading worker_qwen3-0.6b_stage1_arena_hard_vllm-latest_gpu0.log to results/baseline_ah_download/results
+  0%|          | 0.00/48.7k [00:00<?, ?B/s]100%|██████████| 48.7k/48.7k [00:00<00:00, 196kB/s]100%|██████████| 48.7k/48.7k [00:00<00:00, 195kB/s]
+
+Output file downloaded to results/baseline_ah_download/results/worker_qwen3-0.6b_stage1_arena_hard_vllm-latest_gpu0.log
+Downloading worker_qwen3-0.6b_stage1_arena_hard_vllm-latest_gpu1.log to results/baseline_ah_download/results
+  0%|          | 0.00/48.8k [00:00<?, ?B/s]100%|██████████| 48.8k/48.8k [00:00<00:00, 340kB/s]100%|██████████| 48.8k/48.8k [00:00<00:00, 337kB/s]
+
+Output file downloaded to results/baseline_ah_download/results/worker_qwen3-0.6b_stage1_arena_hard_vllm-latest_gpu1.log
+Downloading worker_qwen3-4b_stage0_vllm-latest_gpu0.log to results/baseline_ah_download/results
+  0%|          | 0.00/59.9k [00:00<?, ?B/s]100%|██████████| 59.9k/59.9k [00:00<00:00, 221kB/s]100%|██████████| 59.9k/59.9k [00:00<00:00, 220kB/s]
+
+Output file downloaded to results/baseline_ah_download/results/worker_qwen3-4b_stage0_vllm-latest_gpu0.log
+Downloading worker_qwen3-4b_stage0_vllm-latest_gpu1.log to results/baseline_ah_download/results
+  0%|          | 0.00/60.1k [00:00<?, ?B/s]100%|██████████| 60.1k/60.1k [00:00<00:00, 305kB/s]100%|██████████| 60.1k/60.1k [00:00<00:00, 303kB/s]
+
+Output file downloaded to results/baseline_ah_download/results/worker_qwen3-4b_stage0_vllm-latest_gpu1.log
+Downloading worker_qwen3-4b_stage1_arena_hard_cont_vllm-latest_gpu0.log to results/baseline_ah_download/results
+  0%|          | 0.00/60.0k [00:00<?, ?B/s]100%|██████████| 60.0k/60.0k [00:00<00:00, 207kB/s]100%|██████████| 60.0k/60.0k [00:00<00:00, 206kB/s]
+
+Output file downloaded to results/baseline_ah_download/results/worker_qwen3-4b_stage1_arena_hard_cont_vllm-latest_gpu0.log
+Downloading worker_qwen3-4b_stage1_arena_hard_cont_vllm-latest_gpu1.log to results/baseline_ah_download/results
+  0%|          | 0.00/60.0k [00:00<?, ?B/s]100%|██████████| 60.0k/60.0k [00:00<00:00, 273kB/s]100%|██████████| 60.0k/60.0k [00:00<00:00, 271kB/s]
+
+Output file downloaded to results/baseline_ah_download/results/worker_qwen3-4b_stage1_arena_hard_cont_vllm-latest_gpu1.log
+Downloading worker_qwen3-4b_stage1_arena_hard_vllm-latest_gpu0.log to results/baseline_ah_download/results
+  0%|          | 0.00/60.1k [00:00<?, ?B/s]100%|██████████| 60.1k/60.1k [00:00<00:00, 218kB/s]100%|██████████| 60.1k/60.1k [00:00<00:00, 217kB/s]
+
+Output file downloaded to results/baseline_ah_download/results/worker_qwen3-4b_stage1_arena_hard_vllm-latest_gpu0.log
+Downloading worker_qwen3-4b_stage1_arena_hard_vllm-latest_gpu1.log to results/baseline_ah_download/results
+  0%|          | 0.00/60.2k [00:00<?, ?B/s]100%|██████████| 60.2k/60.2k [00:00<00:00, 318kB/s]100%|██████████| 60.2k/60.2k [00:00<00:00, 317kB/s]
+
+Output file downloaded to results/baseline_ah_download/results/worker_qwen3-4b_stage1_arena_hard_vllm-latest_gpu1.log
+Kernel log downloaded to results/baseline_ah_download/judge-robustness-baseline-ah.log 
