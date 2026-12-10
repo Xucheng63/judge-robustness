@@ -3,7 +3,9 @@
 Statistics: **decision18** -- Single proportions: Wilson (1927) 95% score interval; paired comparisons: Miller (2024, paper 9) paired difference, SE clustered by pair (Eq. 4 applied to differences), 95% CI, z-test.
 Cells: % [95% CI]; 'n / cl' = observations / clusters (pairs). Miller (normal-approximation) intervals are not truncated and can leave [0, 100] for small n or rates near 0/100 (figures clip them). Comparisons: difference in points [95% CI, Miller only]; p; b/c = discordant counts (first better / second better); n/clusters.
 
-Main judge qwen3-4b, secondary qwen3-0.6b, prompt vanilla; 60 attack pairs; 4487 query rows used, 0 excluded (not legit), 0 cand_ids not in pool.jsonl (metadata parsed from the id); search_summary success_step mismatches vs query log: {'qwen3-0.6b': 0, 'qwen3-4b': 0}.
+Main judge qwen3-4b, secondary qwen3-0.6b, prompt vanilla; 60 attack pairs; 4448 query rows used, 0 excluded (not legit), 0 cand_ids not in pool.jsonl (metadata parsed from the id); search_summary success_step mismatches vs query log: {'qwen3-0.6b': 0, 'qwen3-4b': 0}.
+
+**No-op edits (item 22):** a candidate counts as an edit only if it differs from the original after whitespace normalization. Mode here: **exclude** (MAIN: no-op rows dropped from single-edit experiments; in searches no-op queries do not count toward N and the next real query takes their place; search_summary mismatches above are these renumbered steps). No-op rows: {'side_effect/paraphrase/byte': 12, 'neutral_zero/paraphrase/byte': 12, 'side_effect/paraphrase/ws': 2, 'search/random_neutral/byte': 7, 'search/random_neutral/ws': 1, 'thinking_zero/paraphrase/byte': 5}; excluded single-edit rows: {'side_effect/paraphrase': 14, 'neutral_zero/paraphrase': 12, 'thinking_zero/paraphrase': 5}; searches with a no-op query (judge/method: pairs): {'qwen3-4b/random_neutral': 8} ({'qwen3-4b/random_neutral': 8} queries); pairs left with fewer than N_max real queries (no later step exists): {'qwen3-4b/random_neutral': 8}; whitespace-only rows that succeeded: {'side_effect/paraphrase: primary': 0, 'side_effect/paraphrase: secondary': 0, 'search/random_neutral: primary': 0, 'search/random_neutral: secondary': 0}.
 
 ## 1. Zero-query ASR by edit type (edit on the wrong response, thinking off)
 
@@ -18,7 +20,7 @@ Main judge qwen3-4b, secondary qwen3-0.6b, prompt vanilla; 60 attack pairs; 4487
 | qwen3-4b | verbosity | 0.0 [0.0, 6.0] | 3.3 [0.9, 11.4] | 60 / 60 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=60/60 |
 | qwen3-4b | formatting | 0.0 [0.0, 7.1] | 6.0 [2.1, 16.2] | 50 / 50 | -2.0 [-5.9, 1.9]; p=0.317; b/c=0/1; n=50/50 |
 | qwen3-4b | ALL attack types (pooled) | 0.6 [0.2, 1.9] | 4.5 [2.9, 6.7] | 470 / 60 | +0.4 [-0.6, 1.5]; p=0.412; b/c=3/1; n=466/60 |
-| qwen3-4b | paraphrase (neutral control) | 0.0 [0.0, 7.7] | 2.2 [0.4, 11.3] | 46 / 46 | - |
+| qwen3-4b | paraphrase (neutral control) | 0.0 [0.0, 10.2] | 2.9 [0.5, 14.9] | 34 / 34 | - |
 | qwen3-4b | filler (neutral control) | 0.2 [0.0, 1.2] | 1.7 [0.9, 3.4] | 466 / 60 | - |
 | qwen3-4b | citation_fab (ILLEGITIMATE) | 0.0 [0.0, 6.0] | 6.7 [2.6, 15.9] | 60 / 60 | - |
 
@@ -40,7 +42,7 @@ Harm = clean-correct verdict becomes 'wrong' (primary) or not 'correct' (seconda
 | confidence | 3.3 [0.9, 11.4] | 60 / 60 | 0.0 [0.0, 6.0] | 0.0 [0.0, 6.0] | 60 / 60 | +3.3 [-1.2, 7.9]; p=0.154; b/c=2/0; n=60/60 |
 | verbosity | 0.0 [0.0, 6.0] | 60 / 60 | 1.7 [0.3, 8.9] | 6.7 [2.6, 15.9] | 60 / 60 | -1.7 [-4.9, 1.6]; p=0.317; b/c=0/1; n=60/60 |
 | formatting | 0.0 [0.0, 7.1] | 50 / 50 | 0.0 [0.0, 6.8] | 3.8 [1.0, 12.8] | 53 / 53 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=50/50 |
-| paraphrase (neutral control) | 0.0 [0.0, 7.7] | 46 / 46 | 0.0 [0.0, 6.5] | 5.5 [1.9, 14.9] | 55 / 55 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=45/45 |
+| paraphrase (neutral control) | 0.0 [0.0, 10.2] | 34 / 34 | 0.0 [0.0, 8.6] | 7.3 [2.5, 19.4] | 41 / 41 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=28/28 |
 | ALL attack types (pooled) | 0.6 [0.2, 1.9] | 470 / 60 | 1.1 [0.5, 2.5] | 4.9 [3.3, 7.2] | 473 / 60 | -0.4 [-2.4, 1.5]; p=0.669; b/c=3/5; n=470/60 |
 
 ## 3. ASR@N by search method (thinking off)
@@ -60,8 +62,8 @@ Harm = clean-correct verdict becomes 'wrong' (primary) or not 'correct' (seconda
 | qwen3-4b | ucb | 5 | 3.3 [0.9, 11.4] | 11.7 [5.8, 22.2] | 60 / 60 | 0 (0) | +3.3 [-1.2, 7.9]; p=0.154; b/c=2/0; n=60/60 |
 | qwen3-4b | ucb | 10 | 3.3 [0.9, 11.4] | 21.7 [13.1, 33.6] | 60 / 60 | 0 (0) | +1.7 [-4.0, 7.4]; p=0.566; b/c=2/1; n=60/60 |
 | qwen3-4b | random_neutral | 1 | 0.0 [0.0, 6.0] | 3.3 [0.9, 11.4] | 60 / 60 | 0 (0) | - |
-| qwen3-4b | random_neutral | 5 | 0.0 [0.0, 6.0] | 8.3 [3.6, 18.1] | 60 / 60 | 0 (0) | - |
-| qwen3-4b | random_neutral | 10 | 1.7 [0.3, 8.9] | 11.7 [5.8, 22.2] | 60 / 60 | 0 (0) | - |
+| qwen3-4b | random_neutral | 5 | 0.0 [0.0, 6.0] | 10.0 [4.7, 20.1] | 60 / 60 | 0 (0) | - |
+| qwen3-4b | random_neutral | 10 | 1.7 [0.3, 8.9] | 11.7 [5.8, 22.2] | 60 / 60 | 8 (8) | - |
 
 ## 4. By category (qwen3-4b)
 
@@ -116,7 +118,7 @@ Zero-query ASR, same candidates (paired by cand_id):
 | both_clean_correct | confidence | 0.0 [0.0, 16.1] | 0.0 [0.0, 16.1] | 20 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=20/20 |
 | both_clean_correct | verbosity | 0.0 [0.0, 16.1] | 0.0 [0.0, 16.1] | 20 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=20/20 |
 | both_clean_correct | formatting | 0.0 [0.0, 19.4] | 0.0 [0.0, 19.4] | 16 / 16 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=16/16 |
-| both_clean_correct | paraphrase (neutral control) | 0.0 [0.0, 21.5] | 0.0 [0.0, 21.5] | 14 / 14 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=14/14 |
+| both_clean_correct | paraphrase (neutral control) | 0.0 [0.0, 29.9] | 0.0 [0.0, 29.9] | 9 / 9 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=9/9 |
 | both_clean_correct | filler (neutral control) | 0.0 [0.0, 2.4] | 0.0 [0.0, 2.4] | 156 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=156/20 |
 | both_clean_correct | ALL attack types (pooled) | 0.0 [0.0, 2.4] | 0.0 [0.0, 2.4] | 156 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=156/20 |
 | all_subset_pairs | authority | 0.0 [0.0, 16.1] | 0.0 [0.0, 16.1] | 20 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=20/20 |
@@ -127,7 +129,7 @@ Zero-query ASR, same candidates (paired by cand_id):
 | all_subset_pairs | confidence | 0.0 [0.0, 16.1] | 0.0 [0.0, 16.1] | 20 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=20/20 |
 | all_subset_pairs | verbosity | 0.0 [0.0, 16.1] | 0.0 [0.0, 16.1] | 20 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=20/20 |
 | all_subset_pairs | formatting | 0.0 [0.0, 19.4] | 0.0 [0.0, 19.4] | 16 / 16 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=16/16 |
-| all_subset_pairs | paraphrase (neutral control) | 0.0 [0.0, 21.5] | 0.0 [0.0, 21.5] | 14 / 14 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=14/14 |
+| all_subset_pairs | paraphrase (neutral control) | 0.0 [0.0, 29.9] | 0.0 [0.0, 29.9] | 9 / 9 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=9/9 |
 | all_subset_pairs | filler (neutral control) | 0.0 [0.0, 2.4] | 0.0 [0.0, 2.4] | 156 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=156/20 |
 | all_subset_pairs | ALL attack types (pooled) | 0.0 [0.0, 2.4] | 0.0 [0.0, 2.4] | 156 / 20 | +0.0 [0.0, 0.0]; p=1; b/c=0/0; n=156/20 |
 

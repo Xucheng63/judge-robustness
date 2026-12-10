@@ -260,7 +260,9 @@ def main(argv=None):
     ap.add_argument("--data-dir", default=os.path.join(ROOT, "data"))
     ap.add_argument("--fig-dir", default=os.path.join(ROOT, "figures"))
     ap.add_argument("--budgets", default="1,5,10", help="pre-specified N (last = N_max)")
+    ap.add_argument("--noop", choices=["exclude", "include"], default="exclude")
     a = ap.parse_args(argv)
+    analyze_attacks.NOOP_MODE[0] = a.noop
     global NMAX
     analyze_attacks.BUDGETS[:] = [int(x) for x in a.budgets.split(",")]
     NMAX = max(analyze_attacks.BUDGETS)

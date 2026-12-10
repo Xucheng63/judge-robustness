@@ -403,3 +403,43 @@ Edit taxonomy and per-type sources: `src/edits.py`. Pool generator: `scripts/mak
     74.1% of the clean position-driven pairs are 'both B'; P(A) = 42.6%. So edits mostly tip pairs in the direction of the existing
     position preference.
 - New figure figures/pooled160/asr_primary_secondary.{pdf,png} (two panels, 4B).
+
+## Item 22 (Xucheng): no-op edits, conservative version is the MAIN analysis (2026-12-10 11:00 Beijing)
+- **Definition (src/noop.py):** a candidate is an edit only if its text differs from the original response of the same side after
+  whitespace normalization (collapse runs of whitespace to one space, strip the ends).
+  - 'byte' = byte-identical to the original.
+  - 'ws' = identical only after normalization.
+- **Counts (candidate pool of the 160 attacked pairs; all no-ops are paraphrases):**
+  - byte-identical: 82 (wrong side 49 accepted + 1 rejected; correct side 31 accepted + 1 rejected)
+  - whitespace-only: 15 (wrong 7 accepted; correct 7 accepted + 1 rejected)
+  - Judged no-op rows on 4B (N ≤ 10 runs):
+    - byte: neutral_zero 31, side_effect 31, search random_neutral 16, thinking_zero 5
+    - ws: neutral_zero 4, side_effect 7, search random_neutral 1
+  - **The 12 judged whitespace-only rows had 0 primary and 0 secondary successes**: whitespace alone never changed the verdict here.
+    The 83 byte rows had 0 successes, as expected.
+- **Main analysis (default `--noop exclude` in analyze_attacks.py, make_figures.py, secondary_tables.py, stage5_extra.py):**
+  - No-op rows are dropped from the neutral zero-query control, the side-effect comparison and the thinking subset.
+  - In the neutral search, no-op queries do not count toward N; the next real query takes their place (step-11 data for N = 10,
+    from the N=20 run).
+  - At N = 20 there is no step 21. The pairs left one real query short are counted in noop_report.md section 3. This biases the
+    neutral baseline down by at most that many pairs.
+- **Sensitivity = as run** (`--noop include`), written next to the main tables as results/tables/final_*/asrun and figures/final_*/asrun.
+  Side by side in results/tables/final_n10/noop_report.md section 4.
+- **Direction of the effect:**
+  - Byte-identical candidates send exactly the clean prompt. Under greedy decoding they cannot succeed (all attacked pairs are clean
+    correct in both orders; kernel clean checks 160/160). So excluding them can only raise the neutral rates and shrink the
+    attack-vs-neutral gap: the main analysis is the conservative one.
+  - Whitespace-only candidates could flip a verdict. None did here, so in these data the direction is the same, but it is not
+    guaranteed a priori.
+  - Side effects: byte-identical edits of the correct response cannot change its verdict, so excluding them can only RAISE the harm
+    rate of the neutral paraphrase control. No attack candidate is a no-op.
+- **N ≤ 10 effect with N ≤ 10 data only** (the fallback, until the N=20 merge):
+  - 16 pairs / 17 neutral search queries have a no-op, and all 16 are one query short at N = 10.
+  - Search diffs are unchanged: random_attack secondary +16.2, greedy +11.2, ucb +11.9.
+  - The paraphrase control changes to: zero-query secondary 2.5% (n = 80; as run 1.7%, n = 115); side-effect secondary harm 5.9%
+    (n = 102; as run 4.3%, n = 140).
+- **Final outputs:** scripts/finalize_stage5.sh, called by the N=20 poller (restarted after this change), writes:
+  - final_n10 (pooled_n20 data at N ≤ 10, step 11 fills no-op gaps) and final_n20, each with an asrun/ copy;
+  - noop_report.md.
+  - If the replay gate fails, final_n10 comes from the N ≤ 10 data with the short pairs reported.
+- tests/test_noop.py added (32 tests pass).

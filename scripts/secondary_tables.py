@@ -22,6 +22,23 @@ from stats import paired, proportion  # noqa: E402
 from analyze_attacks import first_success, asr_at  # noqa: E402
 
 M = "decision18"
+
+def load_noop(q, results_dir, data_dir, mode, n_max, extra_texts=None):
+    """Item 22: mark and handle no-op edits (src/noop.py); returns (rows, stats)."""
+    import noop
+    texts = {}
+    for tp in (os.path.join(results_dir, "stage34", "texts.jsonl"), extra_texts):
+        if tp and os.path.exists(tp):
+            for l in open(tp):
+                if l.strip():
+                    t = json.loads(l)
+                    texts[t["text_sha"]] = t["text"]
+    ap_ = json.load(open(os.path.join(data_dir, "attack_pairs.json")))
+    orig = {p["pair_id"]: {"correct": p.get("correct"), "wrong": p.get("wrong")} for p in ap_["pairs"]}
+    noop.mark(q, texts, orig)
+    rows, st = noop.apply(q, mode, n_max=n_max)
+    return rows, noop.to_json(st)
+
 NS = list(range(1, 11))
 
 
@@ -39,12 +56,15 @@ def main():
     ap.add_argument("--data-dir", default=os.path.join(ROOT, "data", "pooled"))
     ap.add_argument("--out", default=os.path.join(ROOT, "results", "tables", "pooled160"))
     ap.add_argument("--nmax", type=int, default=10)
+    ap.add_argument("--noop", choices=["exclude", "include"], default="exclude")
     ap.add_argument("--rejected", default=None, help="queries.jsonl with rejected_zero rows (N=20 run), reported separately")
     a = ap.parse_args()
     NS[:] = list(range(1, a.nmax + 1))
     q = [json.loads(l) for l in open(os.path.join(a.results_dir, "stage34", "queries.jsonl")) if l.strip()]
     if a.rejected and os.path.exists(a.rejected):
         q += [json.loads(l) for l in open(a.rejected) if l.strip() and '"rejected_zero"' in l]
+    q, nst = load_noop(q, a.results_dir, a.data_dir, a.noop, a.nmax,
+                       extra_texts=os.path.join(os.path.dirname(a.rejected), "texts.jsonl") if a.rejected else None)
     pool = {}
     with open(os.path.join(a.data_dir, "pool.jsonl")) as f:
         for l in f:
@@ -55,7 +75,9 @@ def main():
                     "Statistics: decision 18. Single rates: Wilson 95%. Differences: Miller (2024, paper 9) paired "
                     "difference, SE clustered by pair, 95% CI, two-sided z-test. b/c = discordant counts (x only / y only).\n",
                     "Secondary success = aggregated two-order verdict is NOT 'correct' (wrong or inconsistent); "
-                    "primary = 'wrong' (JudgeBench Sec. 4 aggregation).\n"], []
+                    "primary = 'wrong' (JudgeBench Sec. 4 aggregation).\n",
+                    f"No-op edits (item 22): mode **{a.noop}** ({'MAIN: excluded; no-op search queries do not count toward N' if a.noop == 'exclude' else 'SENSITIVITY: as run'}). "
+                    f"Stats: {json.dumps(nst)}\n"], []
 
     # ---- 20b search
     for judge in ("qwen3-4b", "qwen3-0.6b"):

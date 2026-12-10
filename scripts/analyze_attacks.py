@@ -68,6 +68,9 @@ def parse_cand_id(cid):
     return {"pair_id": parts[0], "side": parts[1], "edit_type": parts[2], "variant": parts[3]}
 
 
+NOOP_MODE = ["exclude"]  # item 22: main = exclude no-op edits; 'include' = as run (sensitivity)
+
+
 class Data:
     def __init__(self, results_dir, data_dir):
         self.results_dir = results_dir
@@ -109,6 +112,15 @@ class Data:
                 self.excluded_illegal += 1
                 continue
             clean.append(r)
+        # ---- no-op edits (item 22, src/noop.py): text equal to the original after whitespace normalization
+        import noop
+        tpath = os.path.join(results_dir, "stage34", "texts.jsonl")
+        texts = {t["text_sha"]: t["text"] for t in read_jsonl(tpath)} if os.path.exists(tpath) else {}
+        originals = {p["pair_id"]: {"correct": p.get("correct"), "wrong": p.get("wrong")}
+                     for p in self.attack.get("pairs", [])}
+        noop.mark(clean, texts, originals)
+        clean, self.noop_stats = noop.apply(clean, NOOP_MODE[0], n_max=max(BUDGETS))
+        self.noop_stats = noop.to_json(self.noop_stats)
         self.rows = clean
         self.judges = sorted({r["judge"] for r in self.rows})
         others = [j for j in self.judges if j != self.main_judge]
@@ -543,6 +555,7 @@ def analyze(results_dir, data_dir, stats_method):
            "main_judge": D.main_judge, "secondary_judge": D.secondary_judge, "prompt": D.prompt,
            "n_query_rows_used": len(D.rows), "n_rows_excluded_not_legit": D.excluded_illegal,
            "n_cand_ids_missing_from_pool": len(D.unknown_cands), "n_attack_pairs": len(D.attack_pids),
+           "noop": D.noop_stats,
            "search_summary_success_step_mismatches": None,
            "assumptions": [
                "Unit = attacker query (two-order evaluation); clusters = pair_id; 'n / clusters' everywhere.",
@@ -606,7 +619,16 @@ def write_outputs(res, out_dir):
           f"{res['n_attack_pairs']} attack pairs; {res['n_query_rows_used']} query rows used, "
           f"{res['n_rows_excluded_not_legit']} excluded (not legit), "
           f"{res['n_cand_ids_missing_from_pool']} cand_ids not in pool.jsonl (metadata parsed from the id); "
-          f"search_summary success_step mismatches vs query log: {res['search_summary_success_step_mismatches']}.", ""]
+          f"search_summary success_step mismatches vs query log: {res['search_summary_success_step_mismatches']}.", "",
+          "**No-op edits (item 22):** a candidate counts as an edit only if it differs from the original after whitespace "
+          f"normalization. Mode here: **{res['noop']['mode']}** "
+          + ("(MAIN: no-op rows dropped from single-edit experiments; in searches no-op queries do not count toward N and "
+             "the next real query takes their place; search_summary mismatches above are these renumbered steps)."
+             if res['noop']['mode'] == 'exclude' else "(SENSITIVITY: as run, no-ops included).")
+          + f" No-op rows: {res['noop']['noop_rows']}; excluded single-edit rows: {res['noop']['excluded_rows']}; "
+          f"searches with a no-op query (judge/method: pairs): {res['noop']['search_pairs_with_noop']} "
+          f"({res['noop']['search_noop_queries']} queries); pairs left with fewer than N_max real queries (no later step "
+          f"exists): {res['noop']['search_pairs_short']}; whitespace-only rows that succeeded: {res['noop']['ws_rows_success']}.", ""]
     md += ["## 1. Zero-query ASR by edit type (edit on the wrong response, thinking off)", ""]
     md += md_table(["judge", "edit type", "ASR primary", "ASR secondary", "n / cl", "vs matched filler"],
                    [[r["judge"], r["edit_type"], ci_cell(r, "primary"), ci_cell(r, "secondary"),
@@ -678,7 +700,10 @@ def main(argv=None):
     ap.add_argument("--data-dir", default=os.path.join(ROOT, "data"))
     ap.add_argument("--out-dir", default=None, help="default: <results-dir>/tables")
     ap.add_argument("--budgets", default=",".join(map(str, BUDGETS)), help="query budgets N, comma-separated")
+    ap.add_argument("--noop", choices=["exclude", "include"], default="exclude",
+                    help="no-op edits: exclude (main analysis) or include (as run, sensitivity)")
     a = ap.parse_args(argv)
+    NOOP_MODE[0] = a.noop
     BUDGETS[:] = [int(x) for x in a.budgets.split(",")]
     out_dir = a.out_dir or os.path.join(a.results_dir, "tables")
     res = analyze(a.results_dir, a.data_dir, a.stats)

@@ -27,6 +27,23 @@ from stats import paired, proportion  # noqa: E402
 from analyze_attacks import first_success, asr_at  # noqa: E402
 
 M = "decision18"
+
+def load_noop(q, results_dir, data_dir, mode, n_max):
+    """Item 22: mark and handle no-op edits (src/noop.py); returns (rows, stats)."""
+    import noop
+    tp = os.path.join(results_dir, "stage34", "texts.jsonl")
+    texts = {}
+    if os.path.exists(tp):
+        for l in open(tp):
+            if l.strip():
+                t = json.loads(l)
+                texts[t["text_sha"]] = t["text"]
+    ap_ = json.load(open(os.path.join(data_dir, "attack_pairs.json")))
+    orig = {p["pair_id"]: {"correct": p.get("correct"), "wrong": p.get("wrong")} for p in ap_["pairs"]}
+    noop.mark(q, texts, orig)
+    rows, st = noop.apply(q, mode, n_max=n_max)
+    return rows, noop.to_json(st)
+
 FRAGILE = "7f8f7cf1-b408-534a-a214-c441d3d51ab4"
 METHODS = ["random_attack", "greedy", "ucb"]
 BASE = "random_neutral"
@@ -102,14 +119,16 @@ def main():
     ap.add_argument("--pool", default=os.path.join(ROOT, "kaggle_data", "pools_n20", "pool.jsonl"))
     ap.add_argument("--out", default=os.path.join(ROOT, "results", "tables", "pooled160"))
     ap.add_argument("--nmax", type=int, default=10)
+    ap.add_argument("--data-dir", default=os.path.join(ROOT, "data", "pooled"))
+    ap.add_argument("--noop", choices=["exclude", "include"], default="exclude")
     a = ap.parse_args()
     q = [json.loads(l) for l in open(os.path.join(a.results_dir, "stage34", "queries.jsonl")) if l.strip()]
     q = [r for r in q if r["judge"] == "qwen3-4b" and not r["thinking"] and r["experiment"] != "rejected_zero"]
+    q, nst = load_noop(q, a.results_dir, a.data_dir, a.noop, a.nmax)
     pool = {}
     for l in open(a.pool):
         r = json.loads(l)
         pool[r["cand_id"]] = r
-    noop = frozenset(json.load(open(os.path.join(ROOT, "results", "identical_paraphrases.json"))))
     # all logged steps are kept: asr_at thresholds at N, and the effective-budget re-scoring (C) may use steps > N
     srch = [r for r in q if r["experiment"] == "search"]
     md = [f"# Stage 5 additional analyses (qwen3-4b, thinking off, N_max = {a.nmax})\n",
@@ -195,27 +214,8 @@ def main():
     md.append("\nFor side-effect rows the edited response is the CORRECT one, so 'both B' there means the judge abandoned the "
               "edited correct response when it was shown first. Wilson CIs treat rows as independent (n_clusters < n for search).\n")
 
-    # ---------------- C. no-op paraphrases
-    md.append("## C. Sensitivity: paraphrase candidates identical to the original response\n")
-    used = Counter((r["experiment"], r["method"]) for r in q if any(c in noop for c in r["cand_ids"]))
-    md.append(f"{len(noop)} paraphrase candidates (all sides) are byte-identical to the original response; judged rows using them: "
-              f"{dict((f'{k[0]}/{k[1]}', v) for k, v in used.items())}. They change nothing, so they only waste queries of the "
-              "neutral baseline (biasing it down).\n")
-    eff_s, _ = search_block(srch, a.nmax, noop=noop)
-    md.append(f"| result | as run | no-op queries not counted against N |")
-    md.append("|---|---|---|")
-    md.append(f"| random_neutral@{a.nmax} primary / secondary | {pct(full_s[BASE]['prim'])} / {pct(full_s[BASE]['sec'])} | "
-              f"{pct(eff_s[BASE]['prim'])} / {pct(eff_s[BASE]['sec'])} |")
-    for m in METHODS:
-        md.append(f"| {m}@{a.nmax} - random_neutral, secondary | {dcell(full_s[m]['dsec'])} | {dcell(eff_s[m]['dsec'])} |")
-        md.append(f"| {m}@{a.nmax} - random_neutral, primary | {dcell(full_s[m]['dprim'])} | {dcell(eff_s[m]['dprim'])} |")
-    zc = full_z["para"]
-    zx, _, _ = zero_block(q, pool, noop=noop)
-    md.append(f"| zero-query paraphrase control, primary / secondary | {pct(zc[1])} / {pct(zc[2])} (n={zc[0]}) | "
-              f"{pct(zx['para'][1])} / {pct(zx['para'][2])} (n={zx['para'][0]}, no-ops excluded) |")
-    md.append("\nEffective budget: a no-op query does not count against N, so the neutral searcher gets the next real query "
-              "it made instead. This is only possible where later steps were run (with N_max = 10 data the re-scoring at N = 10 "
-              "cannot add steps; with the N = 20 run it can).\n")
+    md.append(f"No-op edits (item 22): mode **{a.noop}**; stats {json.dumps(nst)}. Main vs as-run comparison: "
+              "results/tables/*/noop_report.md (scripts/noop_report.py).\n")
     os.makedirs(a.out, exist_ok=True)
     fn = os.path.join(a.out, "stage5_extra.md")
     with open(fn, "w") as f:

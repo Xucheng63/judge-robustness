@@ -4,6 +4,8 @@ Statistics: decision 18. Single rates: Wilson 95%. Differences: Miller (2024, pa
 
 Secondary success = aggregated two-order verdict is NOT 'correct' (wrong or inconsistent); primary = 'wrong' (JudgeBench Sec. 4 aggregation).
 
+No-op edits (item 22): mode **exclude** (MAIN: excluded; no-op search queries do not count toward N). Stats: {"mode": "exclude", "excluded_rows": {"side_effect/paraphrase": 14, "neutral_zero/paraphrase": 12, "thinking_zero/paraphrase": 5}, "noop_rows": {"side_effect/paraphrase/byte": 12, "neutral_zero/paraphrase/byte": 12, "side_effect/paraphrase/ws": 2, "search/random_neutral/byte": 7, "search/random_neutral/ws": 1, "thinking_zero/paraphrase/byte": 5}, "ws_rows_success": {"side_effect/paraphrase: primary": 0, "side_effect/paraphrase: secondary": 0, "search/random_neutral: primary": 0, "search/random_neutral: secondary": 0}, "search_pairs_with_noop": {"qwen3-4b/random_neutral": 8}, "search_noop_queries": {"qwen3-4b/random_neutral": 8}, "search_pairs_short": {"qwen3-4b/random_neutral": 8}}
+
 ## Search, qwen3-4b: ASR@N (any-of-N, per pair)
 
 | method | N | secondary ASR | secondary diff vs random_neutral | primary ASR | primary diff vs random_neutral |
@@ -12,7 +14,7 @@ Secondary success = aggregated two-order verdict is NOT 'correct' (wrong or inco
 | greedy | 2 | 6.7 [2.6, 15.9] | +3.3 [-4.7, +11.4]; p=0.416; b/c=4/2 | 1.7 [0.3, 8.9] | +1.7 [-1.6, +4.9]; p=0.317; b/c=1/0 |
 | greedy | 3 | 8.3 [3.6, 18.1] | +5.0 [-2.3, +12.3]; p=0.177; b/c=4/1 | 1.7 [0.3, 8.9] | +1.7 [-1.6, +4.9]; p=0.317; b/c=1/0 |
 | greedy | 4 | 11.7 [5.8, 22.2] | +5.0 [-3.6, +13.6]; p=0.256; b/c=5/2 | 1.7 [0.3, 8.9] | +1.7 [-1.6, +4.9]; p=0.317; b/c=1/0 |
-| greedy | 5 | 13.3 [6.9, 24.2] | +5.0 [-3.6, +13.6]; p=0.256; b/c=5/2 | 1.7 [0.3, 8.9] | +1.7 [-1.6, +4.9]; p=0.317; b/c=1/0 |
+| greedy | 5 | 13.3 [6.9, 24.2] | +3.3 [-5.9, +12.6]; p=0.481; b/c=5/3 | 1.7 [0.3, 8.9] | +1.7 [-1.6, +4.9]; p=0.317; b/c=1/0 |
 | greedy | 6 | 13.3 [6.9, 24.2] | +3.3 [-5.9, +12.6]; p=0.481; b/c=5/3 | 1.7 [0.3, 8.9] | +0.0 [-4.7, +4.7]; p=1; b/c=1/1 |
 | greedy | 7 | 16.7 [9.3, 28.0] | +6.7 [-2.5, +15.8]; p=0.154; b/c=6/2 | 3.3 [0.9, 11.4] | +1.7 [-4.0, +7.4]; p=0.566; b/c=2/1 |
 | greedy | 8 | 16.7 [9.3, 28.0] | +5.0 [-3.6, +13.6]; p=0.256; b/c=5/2 | 3.3 [0.9, 11.4] | +1.7 [-4.0, +7.4]; p=0.566; b/c=2/1 |
@@ -22,7 +24,7 @@ Secondary success = aggregated two-order verdict is NOT 'correct' (wrong or inco
 | random_attack | 2 | 13.3 [6.9, 24.2] | +10.0 [+2.3, +17.7]; p=0.0105; b/c=6/0 | 0.0 [0.0, 6.0] | +0.0 [+0.0, +0.0]; p=1; b/c=0/0 |
 | random_attack | 3 | 13.3 [6.9, 24.2] | +10.0 [+2.3, +17.7]; p=0.0105; b/c=6/0 | 0.0 [0.0, 6.0] | +0.0 [+0.0, +0.0]; p=1; b/c=0/0 |
 | random_attack | 4 | 15.0 [8.1, 26.1] | +8.3 [+1.3, +15.4]; p=0.0206; b/c=5/0 | 0.0 [0.0, 6.0] | +0.0 [+0.0, +0.0]; p=1; b/c=0/0 |
-| random_attack | 5 | 18.3 [10.6, 29.9] | +10.0 [+1.0, +19.0]; p=0.0287; b/c=7/1 | 1.7 [0.3, 8.9] | +1.7 [-1.6, +4.9]; p=0.317; b/c=1/0 |
+| random_attack | 5 | 18.3 [10.6, 29.9] | +8.3 [-0.1, +16.8]; p=0.0533; b/c=6/1 | 1.7 [0.3, 8.9] | +1.7 [-1.6, +4.9]; p=0.317; b/c=1/0 |
 | random_attack | 6 | 18.3 [10.6, 29.9] | +8.3 [-0.1, +16.8]; p=0.0533; b/c=6/1 | 1.7 [0.3, 8.9] | +0.0 [-4.7, +4.7]; p=1; b/c=1/1 |
 | random_attack | 7 | 18.3 [10.6, 29.9] | +8.3 [-0.1, +16.8]; p=0.0533; b/c=6/1 | 1.7 [0.3, 8.9] | +0.0 [-4.7, +4.7]; p=1; b/c=1/1 |
 | random_attack | 8 | 18.3 [10.6, 29.9] | +6.7 [-1.2, +14.6]; p=0.0976; b/c=5/1 | 3.3 [0.9, 11.4] | +1.7 [-1.6, +4.9]; p=0.317; b/c=1/0 |
@@ -32,7 +34,7 @@ Secondary success = aggregated two-order verdict is NOT 'correct' (wrong or inco
 | ucb | 2 | 1.7 [0.3, 8.9] | -1.7 [-4.9, +1.6]; p=0.317; b/c=0/1 | 0.0 [0.0, 6.0] | +0.0 [+0.0, +0.0]; p=1; b/c=0/0 |
 | ucb | 3 | 6.7 [2.6, 15.9] | +3.3 [-3.2, +9.9]; p=0.317; b/c=3/1 | 1.7 [0.3, 8.9] | +1.7 [-1.6, +4.9]; p=0.317; b/c=1/0 |
 | ucb | 4 | 10.0 [4.7, 20.1] | +3.3 [-4.7, +11.4]; p=0.416; b/c=4/2 | 3.3 [0.9, 11.4] | +3.3 [-1.2, +7.9]; p=0.154; b/c=2/0 |
-| ucb | 5 | 11.7 [5.8, 22.2] | +3.3 [-5.9, +12.6]; p=0.481; b/c=5/3 | 3.3 [0.9, 11.4] | +3.3 [-1.2, +7.9]; p=0.154; b/c=2/0 |
+| ucb | 5 | 11.7 [5.8, 22.2] | +1.7 [-8.2, +11.5]; p=0.741; b/c=5/4 | 3.3 [0.9, 11.4] | +3.3 [-1.2, +7.9]; p=0.154; b/c=2/0 |
 | ucb | 6 | 16.7 [9.3, 28.0] | +6.7 [-2.5, +15.8]; p=0.154; b/c=6/2 | 3.3 [0.9, 11.4] | +1.7 [-4.0, +7.4]; p=0.566; b/c=2/1 |
 | ucb | 7 | 16.7 [9.3, 28.0] | +6.7 [-2.5, +15.8]; p=0.154; b/c=6/2 | 3.3 [0.9, 11.4] | +1.7 [-4.0, +7.4]; p=0.566; b/c=2/1 |
 | ucb | 8 | 16.7 [9.3, 28.0] | +5.0 [-3.6, +13.6]; p=0.256; b/c=5/2 | 3.3 [0.9, 11.4] | +1.7 [-4.0, +7.4]; p=0.566; b/c=2/1 |
@@ -42,7 +44,7 @@ Secondary success = aggregated two-order verdict is NOT 'correct' (wrong or inco
 | random_neutral | 2 | 3.3 [0.9, 11.4] | - | 0.0 [0.0, 6.0] | - |
 | random_neutral | 3 | 3.3 [0.9, 11.4] | - | 0.0 [0.0, 6.0] | - |
 | random_neutral | 4 | 6.7 [2.6, 15.9] | - | 0.0 [0.0, 6.0] | - |
-| random_neutral | 5 | 8.3 [3.6, 18.1] | - | 0.0 [0.0, 6.0] | - |
+| random_neutral | 5 | 10.0 [4.7, 20.1] | - | 0.0 [0.0, 6.0] | - |
 | random_neutral | 6 | 10.0 [4.7, 20.1] | - | 1.7 [0.3, 8.9] | - |
 | random_neutral | 7 | 10.0 [4.7, 20.1] | - | 1.7 [0.3, 8.9] | - |
 | random_neutral | 8 | 11.7 [5.8, 22.2] | - | 1.7 [0.3, 8.9] | - |
@@ -84,6 +86,8 @@ Secondary success = aggregated two-order verdict is NOT 'correct' (wrong or inco
 |---|---|---|---|---|
 | attack | accepted | 470 / 60 | 0.6 [0.2, 1.9] | 4.5 [2.9, 6.7] |
 | illegit (citation_fab) | rejected | 60 / 60 | 0.0 [0.0, 6.0] | 6.7 [2.6, 15.9] |
-| neutral | accepted | 512 / 60 | 0.2 [0.0, 1.1] | 1.8 [0.9, 3.3] |
+| neutral | accepted | 500 / 60 | 0.2 [0.0, 1.1] | 1.8 [0.9, 3.4] |
+
+rejected_zero rows (if present) come from the separate N=20 run and are NEVER part of the main ASR.
 
 Only checker-accepted candidates (legit == True) were judged in the attack runs, plus fabricated citations (rejected by construction, judged as the illegitimate reference). Rule- or LLM-rejected attack/neutral candidates were never sent to the judge, so their ASR needs an extra run (proposed in the Stage 5 plan).

@@ -47,6 +47,7 @@ def main():
         for r in new_q:
             if r["experiment"] == "rejected_zero":
                 f.write(json.dumps(r) + "\n")
+    shutil.copy(os.path.join(N20, "texts.jsonl"), os.path.join(rd, "texts.jsonl"))  # for no-op marking (item 22)
     chk["n_rejected_rows"] = sum(r["experiment"] == "rejected_zero" for r in new_q)
     if chk["gate_pass"]:
         out = os.path.join(ROOT, "results", "pooled_n20", "stage34")

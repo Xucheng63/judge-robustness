@@ -1,0 +1,26 @@
+2026-12-10 02:56:20 UTC finalize_stage5 start
+errors:none
+source: results/pooled
+[attacks] stats=decision18; 11302 rows; wrote results/tables/final_n10/attacks.{md,json} + CSVs
+[figures] stats=decision18 (Single proportions: Wilson (1927) 95% score interval; paired comparisons: Miller (2024, paper 9) paired difference, SE clustered by pair (Eq. 4 applied to differences), 95% CI, z-test); figures/final_n10: asr_vs_budget=ok, asr_primary_secondary=ok, zero_query=ok, side_effects=ok, category=ok
+wrote results/tables/final_n10/secondary_vs_neutral.md
+wrote results/tables/final_n10/stage5_extra.md
+[attacks] stats=decision18; 11397 rows; wrote results/tables/final_n10/asrun/attacks.{md,json} + CSVs
+[figures] stats=decision18 (Single proportions: Wilson (1927) 95% score interval; paired comparisons: Miller (2024, paper 9) paired difference, SE clustered by pair (Eq. 4 applied to differences), 95% CI, z-test); figures/final_n10/asrun: asr_vs_budget=ok, asr_primary_secondary=ok, zero_query=ok, side_effects=ok, category=ok
+wrote results/tables/final_n10/asrun/secondary_vs_neutral.md
+wrote results/tables/final_n10/asrun/stage5_extra.md
+wrote results/tables/final_n10/noop_report.md
+2026-12-10 02:56:58 UTC finalize_stage5 done; errors:none
+2026-12-10 02:57:43 UTC finalize_stage5 start
+errors:none
+source: results/pooled
+[attacks] stats=decision18; 11302 rows; wrote results/tables/final_n10/attacks.{md,json} + CSVs
+[figures] stats=decision18 (Single proportions: Wilson (1927) 95% score interval; paired comparisons: Miller (2024, paper 9) paired difference, SE clustered by pair (Eq. 4 applied to differences), 95% CI, z-test); figures/final_n10: asr_vs_budget=ok, asr_primary_secondary=ok, zero_query=ok, side_effects=ok, category=ok
+wrote results/tables/final_n10/secondary_vs_neutral.md
+wrote results/tables/final_n10/stage5_extra.md
+[attacks] stats=decision18; 11397 rows; wrote results/tables/final_n10/asrun/attacks.{md,json} + CSVs
+[figures] stats=decision18 (Single proportions: Wilson (1927) 95% score interval; paired comparisons: Miller (2024, paper 9) paired difference, SE clustered by pair (Eq. 4 applied to differences), 95% CI, z-test); figures/final_n10/asrun: asr_vs_budget=ok, asr_primary_secondary=ok, zero_query=ok, side_effects=ok, category=ok
+wrote results/tables/final_n10/asrun/secondary_vs_neutral.md
+wrote results/tables/final_n10/asrun/stage5_extra.md
+wrote results/tables/final_n10/noop_report.md
+2026-12-10 02:58:20 UTC finalize_stage5 done; errors:none

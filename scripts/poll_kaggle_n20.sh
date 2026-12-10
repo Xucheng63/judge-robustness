@@ -12,21 +12,12 @@ while true; do
     *COMPLETE*|*ERROR*|*CANCEL*)
       mkdir -p "$OUT"; "$KG" kernels output "$K" -p "$OUT" > results/logs/kaggle_download_n20.log 2>&1
       "$PY" scripts/merge_n20.py >> "$LOG" 2>&1; GATE=$?
-      ERR=""
-      if [ "$GATE" = 0 ]; then
-        "$PY" scripts/analyze_attacks.py --results-dir results/pooled_n20 --data-dir data/pooled --out-dir results/tables/pooled160_n20 --budgets 1,5,10,20 >> "$LOG" 2>&1 || ERR="$ERR analyze"
-        "$PY" scripts/make_figures.py --results-dir results/pooled_n20 --data-dir data/pooled --fig-dir figures/pooled160_n20 --budgets 1,5,10,20 >> "$LOG" 2>&1 || ERR="$ERR figures"
-        "$PY" scripts/secondary_tables.py --results-dir results/pooled_n20 --data-dir data/pooled --out results/tables/pooled160_n20 --nmax 20 --rejected results/rejected/stage34/queries.jsonl >> "$LOG" 2>&1 || ERR="$ERR secondary"
-        "$PY" scripts/stage5_extra.py --results-dir results/pooled_n20 --out results/tables/pooled160_n20 --nmax 20 >> "$LOG" 2>&1 || ERR="$ERR extra20"
-        "$PY" scripts/stage5_extra.py --results-dir results/pooled_n20 --out results/tables/pooled160_n20/at_n10 --nmax 10 >> "$LOG" 2>&1 || ERR="$ERR extra10"
-      fi
-      # rejected candidates are reported regardless of the gate (they do not depend on the replay)
-      "$PY" scripts/secondary_tables.py --results-dir results/pooled --data-dir data/pooled --out results/tables/pooled160 --rejected results/rejected/stage34/queries.jsonl >> "$LOG" 2>&1 || ERR="$ERR rejected"
+      R=$(scripts/finalize_stage5.sh)
       {
         echo ""
         echo "## Auto-poller: $K finished ($(date -u '+%F %T UTC'))"
         echo "- Status: $S. Replay gate: $( [ "$GATE" = 0 ] && echo PASS -> merged into results/pooled_n20 || echo "FAIL (exit $GATE) -> N<=10 results stay final" ) (results/n20_replay_check.json)"
-        echo "- Analysis errors:${ERR:- none}. Tables: results/tables/pooled160_n20, figures/pooled160_n20; rejected: results/tables/pooled160/secondary_vs_neutral.md"
+        echo "- finalize_stage5.sh: $R. Final tables: results/tables/final_n10 and final_n20 (MAIN, no-ops excluded) with asrun/ (sensitivity); figures/final_n10, final_n20; no-op report results/tables/final_n10/noop_report.md; rejected candidates in secondary_vs_neutral.md only"
         echo "- Kaggle quota: $("$KG" quota 2>&1 | grep GPU)"
       } >> progress.md
       exit 0;;
