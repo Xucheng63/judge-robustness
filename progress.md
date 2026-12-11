@@ -852,3 +852,14 @@ Xucheng: label the 5 unchecked N = 11-20 primary successes; unfreeze for fixes t
 - fetch_inputs.sh and README now point to the release of v1.0.2-submission (same archive, same SHA-256).
 - **No number changed:** diff of all regenerated outputs vs the previous commit = the two source paths in
   manual_check_agreement.json and the A3 wording only.
+
+## Item 33 (2026-12-11): papers/ and brief.pdf removed from the public history
+- Repo made public by Xucheng. `papers/` and `brief.pdf` (third-party papers, assessment brief) removed from every commit
+  with git filter-repo; local copies kept outside the repo; both now in .gitignore.
+- **Commit hashes cited before this item are no longer valid**: the rewrite changed every commit hash (e.g. 648dbda,
+  477c6f6, e8d6677 in this file and in report_assets/verification.md). Tags v1.0-submission and v1.0.1-submission and the
+  v1.0.1-submission release were deleted. v1.0.2-submission now points to 53bfdfe (the rewritten e8d6677; same tree minus
+  papers/ and brief.pdf) and its release carries the same input archive (SHA-256 in inputs.sha256).
+- README (main only, tag untouched): clone step, Python >= 3.10 (tested 3.11.13), pinned package versions, note that
+  papers/ and brief.pdf are not included. Anonymous test (no GitHub login): clone of main, fetch_inputs.sh over plain HTTPS,
+  README commands in zsh; Table 2 and Figure 1 data byte-identical.

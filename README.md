@@ -6,6 +6,10 @@ secondary judge Qwen3-0.6B. Design, decisions, citations and failed attempts: `p
 `notes/stage5_plan.md`; paper notes: `notes/papers.md`; data contracts: `notes/schemas.md`.
 
 ## Setup
+Requires Python >= 3.10 (tested on 3.11.13). If `python3` is older (e.g. the macOS system Python 3.9), use `python3.11` in
+the venv line below. The versions are pinned to those used for the submitted outputs; other versions give identical tables
+but can change PNG rendering and the last floating-point digit of some p-values.
+papers/ and brief.pdf are referenced in CLAUDE.md and notes but not included (third-party papers and the assessment brief).
 `main` holds the submitted code, results and report assets (identical to tag `v1.0.2-submission` except `.gitignore` and
 this README). `scripts/fetch_inputs.sh` downloads the inputs of release `v1.0.2-submission` by default, from any branch.
 ```bash
@@ -15,7 +19,7 @@ cd judge-robustness
 Kaggle token in `~/.kaggle/access_token`; OpenRouter key in the env var `OPENROUTER_API_KEY` (never committed; neither is
 needed to reproduce the tables).
 ```bash
-python3 -m venv .venv && .venv/bin/pip install datasets transformers kaggle six aiohttp numpy scipy pandas matplotlib pytest
+python3 -m venv .venv && .venv/bin/pip install datasets==5.2.0 transformers==5.27.0 kaggle==2.2.5 six==1.17.0 aiohttp==3.14.5 numpy==2.4.6 scipy==1.17.1 pandas==3.1.2 matplotlib==3.11.2 pytest==9.2.0
 .venv/bin/python -m pytest -q tests
 ```
 
