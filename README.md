@@ -6,8 +6,8 @@ secondary judge Qwen3-0.6B. Design, decisions, citations and failed attempts: `p
 `notes/stage5_plan.md`; paper notes: `notes/papers.md`; data contracts: `notes/schemas.md`.
 
 ## Setup
-Requires Python >= 3.10 (tested on 3.11.13). If `python3` is older (e.g. the macOS system Python 3.9), use `python3.11` in
-the venv line below. The versions are pinned to those used for the submitted outputs; other versions give identical tables
+Requires Python >= 3.11 (tested on 3.11.13; the pinned numpy needs 3.11). If `python3` is older (e.g. the macOS system
+Python 3.9), use `python3.11` in the venv line below. The versions are pinned to those used for the submitted outputs; other versions give identical tables
 but can change PNG rendering and the last floating-point digit of some p-values.
 papers/ and brief.pdf are referenced in CLAUDE.md and notes but not included (third-party papers and the assessment brief).
 `main` holds the submitted code, results and report assets (identical to tag `v1.0.2-submission` except `.gitignore` and

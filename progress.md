@@ -860,6 +860,6 @@ Xucheng: label the 5 unchecked N = 11-20 primary successes; unfreeze for fixes t
   477c6f6, e8d6677 in this file and in report_assets/verification.md). Tags v1.0-submission and v1.0.1-submission and the
   v1.0.1-submission release were deleted. v1.0.2-submission now points to 53bfdfe (the rewritten e8d6677; same tree minus
   papers/ and brief.pdf) and its release carries the same input archive (SHA-256 in inputs.sha256).
-- README (main only, tag untouched): clone step, Python >= 3.10 (tested 3.11.13), pinned package versions, note that
+- README (main only, tag untouched): clone step, Python >= 3.11 (tested 3.11.13; the pinned numpy 2.4.6 requires 3.11, found when the pinned install failed on 3.10.11), pinned package versions, note that
   papers/ and brief.pdf are not included. Anonymous test (no GitHub login): clone of main, fetch_inputs.sh over plain HTTPS,
   README commands in zsh; Table 2 and Figure 1 data byte-identical.
