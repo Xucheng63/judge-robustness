@@ -6,6 +6,12 @@ secondary judge Qwen3-0.6B. Design, decisions, citations and failed attempts: `p
 `notes/stage5_plan.md`; paper notes: `notes/papers.md`; data contracts: `notes/schemas.md`.
 
 ## Setup
+`main` holds the submitted code, results and report assets (identical to tag `v1.0.2-submission` except `.gitignore` and
+this README). `scripts/fetch_inputs.sh` downloads the inputs of release `v1.0.2-submission` by default, from any branch.
+```bash
+git clone https://github.com/Xucheng63/judge-robustness
+cd judge-robustness
+```
 Kaggle token in `~/.kaggle/access_token`; OpenRouter key in the env var `OPENROUTER_API_KEY` (never committed; neither is
 needed to reproduce the tables).
 ```bash
