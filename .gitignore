@@ -11,3 +11,6 @@ kaggle_data/
 results/*_download/
 results/openrouter_cache.jsonl
 judge-robustness-inputs.tar.gz
+# not redistributable: task brief and reference papers (kept locally only)
+papers/
+brief.pdf
